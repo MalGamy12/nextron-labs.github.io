@@ -28,6 +28,16 @@ export function formatMonth(iso?: string): string | null {
   return date.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })
 }
 
+/** "December 15, 2026" for a YYYY-MM-DD date, independent of the build machine's time zone. */
+export function formatDay(date: string): string {
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  })
+}
+
 export function formatStars(stars?: number): string | null {
   if (stars === undefined || stars === null) return null
   if (stars >= 1000) return `${(stars / 1000).toFixed(stars >= 10000 ? 0 : 1)}k`

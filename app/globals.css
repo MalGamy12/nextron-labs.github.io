@@ -331,6 +331,89 @@
   color: var(--color-text-muted);
 }
 
+/* Elements that only blog posts use (components/blog/post-content.tsx) */
+.prose-post :is(h2, h3, h4) {
+  color: var(--color-text-primary);
+  line-height: 1.2;
+  scroll-margin-top: 6rem;
+}
+.prose-post h2 {
+  font-family: var(--font-instrument), ui-serif, Georgia, serif;
+  font-size: 2rem;
+  margin-top: 1.6em;
+}
+.prose-post h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 1.8em;
+}
+.prose-post h4 {
+  font-weight: 600;
+}
+.prose-post img {
+  height: auto;
+  max-width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+.prose-post hr {
+  border-color: var(--color-border-strong);
+  margin-block: 2.5em;
+}
+.prose-post .prose-table {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+.prose-post table {
+  width: 100%;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.prose-post :is(th, td) {
+  padding: 0.65rem 1rem;
+  text-align: left;
+  vertical-align: top;
+}
+.prose-post th {
+  color: var(--color-text-primary);
+  font-weight: 600;
+  background: var(--color-accent-soft);
+}
+.prose-post td {
+  border-top: 1px solid var(--color-border);
+}
+.prose-post ul.contains-task-list > li::before {
+  content: none;
+}
+.prose-post ul.contains-task-list > li {
+  padding-left: 0;
+}
+.prose-post input[type="checkbox"] {
+  accent-color: var(--color-accent);
+  margin-right: 0.5em;
+}
+
+/* Code highlighting (highlight.js class names) */
+.prose-post :is(.hljs-comment, .hljs-quote, .hljs-meta) {
+  color: var(--color-text-muted);
+}
+.prose-post :is(.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-deletion) {
+  color: #f0a8a0;
+}
+.prose-post :is(.hljs-string, .hljs-regexp, .hljs-addition) {
+  color: #c9e7a1;
+}
+.prose-post :is(.hljs-number, .hljs-symbol, .hljs-bullet, .hljs-variable) {
+  color: #f0cf95;
+}
+.prose-post :is(.hljs-attr, .hljs-attribute, .hljs-built_in, .hljs-type, .hljs-name) {
+  color: #8fc9e6;
+}
+.prose-post :is(.hljs-title, .hljs-section) {
+  color: var(--color-accent);
+}
+
 @keyframes rise {
   from {
     opacity: 0;

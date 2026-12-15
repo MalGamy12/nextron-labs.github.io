@@ -205,12 +205,17 @@ function readSvgSize(file: string): { width: number; height: number } | null {
   return null
 }
 
+/** Pixel size of an image under public/, e.g. "/images/blog/chart.png"; null when it is missing or unreadable. */
+export function getImageSize(src: string): { width: number; height: number } | null {
+  const file = path.join(process.cwd(), "public", src)
+  if (!fs.existsSync(file)) return null
+  return /\.svg$/i.test(src) ? readSvgSize(file) : readImageSize(file)
+}
+
 function resolveGallery(items: Project["gallery"]): GalleryImage[] {
   const images: GalleryImage[] = []
   for (const item of items ?? []) {
-    const file = path.join(process.cwd(), "public", item.src)
-    if (!fs.existsSync(file)) continue
-    const size = item.src.endsWith(".svg") ? readSvgSize(file) : readImageSize(file)
+    const size = getImageSize(item.src)
     if (!size) continue
     images.push({ src: item.src, ...size, ...(item.caption ? { caption: item.caption } : {}) })
   }

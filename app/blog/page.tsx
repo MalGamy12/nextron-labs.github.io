@@ -1,68 +1,89 @@
-import Link from "next/link"
-import { getBlogPosts } from "@/lib/blog"
+import type { CSSProperties } from "react"
+import type { Metadata } from "next"
 import Image from "next/image"
+import Link from "next/link"
+import { Rss } from "lucide-react"
+import { Reveal } from "@/components/fx/reveal"
+import { PageBackdrop } from "@/components/page-backdrop"
+import { getBlogPosts } from "@/lib/blog"
+import { formatDay } from "@/lib/format"
 
-export const metadata = {
-  title: "Blog | Nextron Labs",
-  description: "Security research, tool updates, and threat intelligence",
+export const metadata: Metadata = {
+  title: "Blog",
+  description: "Notes from the Nextron Research team: tools, detection engineering and things we learned along the way.",
+  alternates: { types: { "application/rss+xml": "/blog/feed.xml" } },
 }
 
-export default async function BlogPage() {
-  const posts = await getBlogPosts()
+export default function BlogPage() {
+  const posts = getBlogPosts()
 
   return (
-    <div className="max-w-3xl mx-auto px-6 pt-32 pb-12">
-      <header className="mb-10">
-        <h1 className="font-serif text-5xl tracking-tight text-[var(--color-text-primary)]">Blog</h1>
-        <p className="mt-2 text-[var(--color-text-secondary)]">Research, updates, and insights from the lab.</p>
-      </header>
+    <div className="relative isolate">
+      <PageBackdrop position="50% 20%" />
+      <div className="mx-auto max-w-4xl px-4 pb-12 pt-36 sm:px-6">
+        <header className="mb-14">
+          <p className="rise font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--color-accent)]">Blog</p>
+          <h1
+            className="rise mt-5 font-serif text-5xl leading-[0.95] tracking-tight text-[var(--color-text-primary)] sm:text-7xl"
+            style={{ "--delay": "80ms" } as CSSProperties}
+          >
+            Notes from <span className="italic text-sheen">the lab</span>
+          </h1>
+          <div className="rise mt-6 flex flex-wrap items-end justify-between gap-6" style={{ "--delay": "160ms" } as CSSProperties}>
+            <p className="max-w-xl text-lg leading-relaxed text-[var(--color-text-secondary)]">
+              Tools, detection engineering and things we learned along the way.
+            </p>
+            <a
+              href="/blog/feed.xml"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-black/40 px-3.5 py-1.5 text-sm text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-accent)]/40 hover:text-[var(--color-accent)]"
+            >
+              <Rss className="h-3.5 w-3.5" />
+              RSS
+            </a>
+          </div>
+        </header>
 
-      <div className="space-y-6">
-        {posts.length > 0 ? (
-          posts.map((post) => (
-            <Link key={post.slug} href={`/blog/${post.slug}`} className="block group">
-              <article className="bg-[var(--color-panel)] border border-[var(--color-border)] rounded overflow-hidden hover:border-[var(--color-accent)]/50 hover:shadow-[0_0_24px_var(--color-accent-glow)] transition-all duration-300">
+        {posts.length === 0 && <p className="py-12 text-[var(--color-text-muted)]">No posts yet.</p>}
+
+        <div className="space-y-5">
+          {posts.map((post) => (
+            <Reveal key={post.slug} as="article">
+              <Link
+                href={`/blog/${post.slug}`}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-panel)]/80 transition-colors duration-500 hover:border-[var(--color-border-strong)] sm:flex-row"
+              >
                 {post.titleImage && (
-                  <div className="relative aspect-video w-full overflow-hidden border-b border-[var(--color-border)]">
+                  <div className="relative aspect-video shrink-0 overflow-hidden sm:aspect-auto sm:w-64">
                     <Image
                       src={post.titleImage}
-                      alt={post.title}
+                      alt=""
                       fill
-                      sizes="(min-width: 768px) 720px, 100vw"
-                      className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                      sizes="(min-width: 640px) 256px, 100vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-panel)] to-transparent opacity-40" />
                   </div>
                 )}
-                <div className="p-6">
-                  <time className="text-xs text-[var(--color-text-muted)]">
-                    {new Date(post.date).toLocaleDateString("en-US", {
-                      month: "long",
-                      day: "numeric",
-                      year: "numeric",
-                    })}
-                  </time>
-                  <h2 className="mt-2 text-lg font-medium text-[var(--color-text-primary)] group-hover:text-[var(--color-accent)] transition-colors">
+                <div className="min-w-0 flex-1 p-6 sm:p-7">
+                  <p className="font-mono text-xs text-[var(--color-text-muted)]">
+                    <time dateTime={post.date}>{formatDay(post.date)}</time> · {post.readingMinutes} min
+                    {post.draft && <span className="text-[var(--color-accent)]"> · Draft</span>}
+                  </p>
+                  <h2 className="mt-3 font-serif text-3xl leading-tight text-[var(--color-text-primary)] transition-colors group-hover:text-[var(--color-accent)]">
                     {post.title}
                   </h2>
-                  <p className="mt-2 text-[var(--color-text-secondary)] text-sm leading-relaxed">{post.summary}</p>
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {post.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-xs px-2 py-0.5 bg-[var(--color-background-light)] text-[var(--color-text-muted)] rounded"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                  {post.summary && (
+                    <p className="mt-3 text-[15px] leading-relaxed text-[var(--color-text-secondary)]">{post.summary}</p>
+                  )}
+                  {post.tags.length > 0 && (
+                    <p className="mt-4 font-mono text-xs text-[var(--color-text-muted)]">
+                      {post.tags.map((tag) => `#${tag}`).join("  ")}
+                    </p>
+                  )}
                 </div>
-              </article>
-            </Link>
-          ))
-        ) : (
-          <p className="text-[var(--color-text-muted)] text-center py-12">No posts yet.</p>
-        )}
+              </Link>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </div>
   )
