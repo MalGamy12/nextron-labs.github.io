@@ -1,6 +1,6 @@
 ---
 title: "Leaky Operators, Part 2: Re-running the Hunt on Hunt.io"
-date: 2026-12-15
+date: 2026-12-16
 summary: "The same hunt on Hunt.io across 42 agentic offensive frameworks: 2,800 console and open-directory matches in 30 days, and a look inside an operator's workshop that holds the source of an ARTEX fork."
 author: "Gameel Ali"
 tags: [threat-hunting, hunt-io, athar, ai, open-directory, artex]
@@ -72,36 +72,36 @@ Two limits shape how the numbers should be read. The 30-day window means that an
 
 Twenty-four of the 42 frameworks returned at least one IP with a console and a directory listing side by side. The distribution is steep: ARTEX, CyberStrikeAI, PentAGI and Cairn account for 2,701 of the 2,800 matches, about 96 percent. Below them sit DeepAudit (33) and RedAmon (13), then a long tail of frameworks seen on one to eight IPs each, which at that size is closer to a list of individual operators than a measure of adoption.
 
-| Framework | IPs with console and open directory | IPs with console (30 days) | Share |
-| --- | --- | --- | --- |
-| ARTEX | 1,688 | not measured | — |
-| CyberStrikeAI | 640 | 3,208 | 20% |
-| PentAGI | 302 | 1,353 | 22% |
-| Cairn | 71 | not measured | — |
-| DeepAudit | 33 | 308 | 11% |
-| RedAmon | 13 | 92 | 14% |
-| Xalgorix | 8 | not measured | — |
-| Strix | 7 | not measured | — |
-| Pojun | 5 | not measured | — |
-| AI-Infra-Guard | 4 | not measured | — |
-| AutoCVE | 4 | not measured | — |
-| CyberStrike | 4 | not measured | — |
-| AIDA | 3 | not measured | — |
-| open-kritt | 3 | not measured | — |
-| StrikeAgent AtkBrain-Flash | 3 | not measured | — |
-| cyber-harness | 2 | not measured | — |
-| Decepticon | 2 | not measured | — |
-| sapper-v2 | 2 | not measured | — |
-| AiScan-N | 1 | not measured | — |
-| BugTraceAI-WEB | 1 | not measured | — |
-| Mergen | 1 | not measured | — |
-| Pentest Swarm AI | 1 | not measured | — |
-| VulnClaw | 1 | not measured | — |
-| VulnHunter | 1 | not measured | — |
+| Framework | IPs with console and open directory |
+| --- | --- |
+| ARTEX | 1,688 |
+| CyberStrikeAI | 640 |
+| PentAGI | 302 |
+| Cairn | 71 |
+| DeepAudit | 33 |
+| RedAmon | 13 |
+| Xalgorix | 8 |
+| Strix | 7 |
+| Pojun | 5 |
+| AI-Infra-Guard | 4 |
+| AutoCVE | 4 |
+| CyberStrike | 4 |
+| AIDA | 3 |
+| open-kritt | 3 |
+| StrikeAgent AtkBrain-Flash | 3 |
+| cyber-harness | 2 |
+| Decepticon | 2 |
+| sapper-v2 | 2 |
+| AiScan-N | 1 |
+| BugTraceAI-WEB | 1 |
+| Mergen | 1 |
+| Pentest Swarm AI | 1 |
+| VulnClaw | 1 |
+| VulnHunter | 1 |
 
-*Table 1. AOF consoles sharing an IP with a directory listing on Hunt.io, 30 days to 15 December 2026. The base was measured for the larger families only; the ARTEX base query did not finish within Hunt.io's time limit.*
+*Table 1. AOF consoles sharing an IP with a directory listing on Hunt.io, 30 days to 15 December 2026.*
 
-The share column is the more telling number. One in five IPs that ran a CyberStrikeAI or PentAGI console during the month also exposed a directory listing, and DeepAudit and RedAmon are not far behind. An exposed directory beside these consoles is a common working habit, not an occasional slip.
+The size of the base matters more than the totals. For the families we could measure, one in five IPs that ran a CyberStrikeAI or PentAGI console during the month also exposed a directory listing, and DeepAudit and RedAmon are not far behind. An exposed directory beside these consoles is a common working habit, not an occasional slip.
 
 Eighteen frameworks returned nothing: AgenticPentest, ARTEX-CC, Chufeng Agent Core, Clearwing, Jiutouniao, Kestrel Agent, LuaN1aoAgent, Muteki, Nebula, NeuroSploit, NyxStrike, Pentest Copilot, PentestCode, PHALANX, RedCell, Vulnerator AI, WormXGPT and Z3r0. Most of these consoles are rarely exposed at all, so a zero says more about their footprint than about operator hygiene.
 
@@ -301,7 +301,7 @@ The AttackCapture overview puts the SQL results in context. Over the month Hunt.
 
 ![AttackCapture listing filtered to ARTEX](/images/blog/lo-p2-figure-09.png)
 
-*Figure 9. The ARTEX-tagged directories in AttackCapture, newest first: 2,743 listings in 30 days, one of them holding 536 MB.*
+*Figure 9. The ARTEX-tagged directories in AttackCapture, newest first: the listing view counted 2,743 in 30 days (the overview, captured separately, 2,744), one of them holding 536 MB.*
 
 The listing shows two operating styles. Most ARTEX directories are tiny, two or three files and a few kilobytes, which is the single-payload staging server Part 1 found serving `fj.sh`. A few are enormous. One host on a Hong Kong provider ran six separate listings at once, on ports 9113, 9139, 9171, 9177, 9183 and 28060, which fits an agent that starts a fresh listener for each task. The largest entry, on port 18080 of a Los Angeles VPS, is the subject of the next section.
 
@@ -346,7 +346,7 @@ At the centre of that toolkit is one short, readable client script.
 
 ![rk_secptx.py preview in AttackCapture](/images/blog/lo-p2-figure-14.png)
 
-*Figure 14. rk\_secptx.py, a client for the ARTEX API on a second host's port 8787 (the second console's address is redacted and the hardcoded password further down is withheld).*
+*Figure 14. rk\_secptx.py, a client for the ARTEX API on a second host's port 8787 (the addresses are redacted and the hardcoded password further down is withheld).*
 
 The `rk_` files are a toolkit for a different ARTEX console, on port 8787 of another host. `rk_secptx.py` logs in to its API as the user `artex` with a password written into the script, stores the bearer token in `/tmp/rk_token.txt`, and can create tasks named `KB-PROBE` with a goal, an LLM profile, a worker count and an exploration mode, then tail each task's event timeline. Around it sit scripts that dump that console's knowledge base and skills (`rk_kb_dump_raw.json`, `rk__api_skills.json`) and import them locally (`rk_import_local.py`). Our reading, at **moderate confidence**, is that the operator is harvesting the knowledge base of another, probably better-equipped ARTEX deployment to feed their own copy. Either way, the script documents the ARTEX task API in enough detail to write detections against it.
 
@@ -405,11 +405,10 @@ The file names trace an engagement from start to finish. `apk_scan.py`, `apk_url
 
 ### Indicators
 
-As in Part 1, we publish the address of a host only where its exposed files show offensive activity, and give it defanged in the text. The result lists stay redacted, because red teams and researchers run these frameworks too. Nothing that could identify a victim is published: no target names or domains, no victim addresses (including the second ARTEX console that `rk_secptx.py` drives), and nothing from credential or token files, which we did not open. The files that match the public fork are left out, because they would also flag anyone who downloaded it.
+As in Part 1, no IP addresses or hostnames of the hosts we found are published, because red teams and researchers run these frameworks too and several of these hosts expose credentials or data that belong to third parties. Nothing that could identify a victim is published: no target names or domains, and nothing from credential or token files, which we did not open. The files that match the public fork are left out, because they would also flag anyone who downloaded it.
 
 | Type | Indicator | Context |
 | --- | --- | --- |
-| IPv4 | `45.197.2[.]73` | Operator workshop: open directory on 18080 with the ARTEX fork source, FOFA tooling and the ARTEX API client |
 | User-Agent | `artex-fofa-mcp/1.0.0` | FOFA requests made by the ARTEX agent's MCP tool |
 | SHA-256 | `d8f5fca6d52a200b660eb692281bd761a731026f9b5477f1ea0163d24549454b` | `fofa_p1.py`, FOFA MCP server |
 | SHA-256 | `3c73c93c61edcad767f97d4e227a4f2775e7898ff638dfa96f2fbb6436c8ff88` | `rk_secptx.py`, ARTEX API client |
