@@ -18,7 +18,7 @@ Using passive [Censys](https://platform.censys.io) data and console fingerprints
 
 **Key judgments**
 
-- We assess with **high confidence** that ARTEX is the most exposed AOF family in this dataset, accounting for 66 of the 90 hosts in the first pass and 130 of the 171 in the second pass.
+- We assess with **high confidence** that ARTEX is the most exposed AOF family in this dataset, accounting for 130 of the 171 hosts (76%) found on 16 December 2026.
 - We assess with **moderate confidence** that ARTEX, AntiFox and ScopeWeaver are rebrands of a single codebase. All three share a title template, and ARTEX and AntiFox also share a listening port and front-end stack, while ARTEX shares a favicon with ScopeWeaver. Athar's rule set already groups all three as one family.
 - We assess with **moderate confidence** that at least one AntiFox deployment supports live offensive operations rather than testing, based on the volume, naming and recency of files in its exposed home directory.
 - We assess with **moderate confidence** that CyberStrikeAI operators are pointing the framework at AI and Java platforms, including MLflow, Langflow, Dify and Nacos, based on scan targets, exploit scripts and payloads across several hosts.
