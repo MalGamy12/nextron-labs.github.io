@@ -347,7 +347,7 @@ At the centre of that toolkit is one short, readable client script.
 
 ![rk_secptx.py preview in AttackCapture](/images/blog/lo-p2-figure-14.png)
 
-*Figure 14. rk\_secptx.py, a client for the ARTEX API on a second host's port 8787 (the addresses are redacted and the hardcoded password further down is withheld).*
+*Figure 14. rk\_secptx.py, a client for the ARTEX API on a second host's port 8787 (the hardcoded password further down is withheld).*
 
 The `rk_` files are a toolkit for a different ARTEX console, on port 8787 of another host. `rk_secptx.py` logs in to its API as the user `artex` with a password written into the script, stores the bearer token in `/tmp/rk_token.txt`, and can create tasks named `KB-PROBE` with a goal, an LLM profile, a worker count and an exploration mode, then tail each task's event timeline. Around it sit scripts that dump that console's knowledge base and skills (`rk_kb_dump_raw.json`, `rk__api_skills.json`) and import them locally (`rk_import_local.py`). Our reading, at **moderate confidence**, is that the operator is harvesting the knowledge base of another, probably better-equipped ARTEX deployment to feed their own copy. Either way, the script documents the ARTEX task API in enough detail to write detections against it.
 
@@ -406,7 +406,7 @@ The file names trace an engagement from start to finish. `apk_scan.py`, `apk_url
 
 ### Indicators
 
-IP addresses are withheld, as in Part 1, because several of these hosts expose credentials or data that belong to third parties. The files that match the public fork are left out, because they would also flag anyone who downloaded it.
+The IP addresses of operator hosts are shown, because they are attacker infrastructure that defenders can block. Anything that would identify a victim is withheld: target names and domains, and the contents of credential and token files, which we did not open. The files that match the public fork are left out, because they would also flag anyone who downloaded it.
 
 | Type | Indicator | Context |
 | --- | --- | --- |
