@@ -14,7 +14,7 @@ draft: true
 
 [Part 1](/blog/leaky-operators-part-1-censys/) used Censys to find agentic offensive framework (AOF) consoles that share an IP address with an open directory. Part 2 runs the same hunt on [Hunt.io](https://hunt.io). We took every AOF rule in [Athar](https://github.com/Athar-HQ/Athar) that has a Hunt.io conversion, 42 frameworks in all, paired each one with an open-directory condition, and ran them through Hunt.io SQL over the 30 days to 15 December 2026.
 
-A month-long view changes the scale of the problem. Hunt.io returned **2,800 framework matches on IPs that also serve a directory listing**, spread across 24 of the 42 frameworks. ARTEX alone accounts for 1,688 IPs. CyberStrikeAI (640), PentAGI (302), Cairn (71) and DeepAudit (33) follow. Pojun appears on five such IPs, three of them with its console on port 8787, the port ARTEX consoles favour.
+Over the 30 days, Hunt.io returned **2,800 framework matches on IPs that also serve a directory listing**, spread across 24 of the 42 frameworks. ARTEX alone accounts for 1,688 IPs. CyberStrikeAI (640), PentAGI (302), Cairn (71) and DeepAudit (33) follow. Pojun appears on five such IPs, three of them with its console on port 8787, the port ARTEX consoles favour.
 
 **Key judgments**
 
@@ -303,7 +303,7 @@ The AttackCapture overview puts the SQL results in context. Over the month Hunt.
 
 *Figure 9. The ARTEX-tagged directories in AttackCapture, newest first: 2,743 listings in 30 days, one of them holding 536 MB.*
 
-The listing shows two operating styles. Most ARTEX directories are tiny, two or three files and a few kilobytes, which is the single-payload staging server Part 1 found serving `fj.sh`. A few are enormous. One host on a Hong Kong provider ran six separate listings at once, on ports 9113, 9139, 9171, 9177, 9183 and 28060, which fits an agent that starts a fresh listener for each task. The largest entry, on port 18080 of a Los Angeles VPS, is the subject of the next section.
+The listing shows two operating styles. Most ARTEX directories are tiny, two or three files and a few kilobytes, which is the single-payload staging server Part 1 found serving `fj.sh`. A few are enormous. One host on a Hong Kong provider ran six separate listings, on ports 9113, 9139, 9171, 9177, 9183 and 28060, which fits an agent that starts a fresh listener for each task. The largest entry, on port 18080 of a Los Angeles VPS, is the subject of the next section.
 
 ### ARTEX: an operator's workshop, source code included
 
@@ -348,7 +348,7 @@ At the centre of that toolkit is one short, readable client script.
 
 *Figure 14. rk\_secptx.py, a client for the ARTEX API on a second host's port 8787 (the addresses are redacted and the hardcoded password further down is withheld).*
 
-The `rk_` files are a toolkit for a different ARTEX console, on port 8787 of another host. `rk_secptx.py` logs in to its API as the user `artex` with a password written into the script, stores the bearer token in `/tmp/rk_token.txt`, and can create tasks named `KB-PROBE` with a goal, an LLM profile, a worker count and an exploration mode, then tail each task's event timeline. Around it sit scripts that dump that console's knowledge base and skills (`rk_kb_dump_raw.json`, `rk__api_skills.json`) and import them locally (`rk_import_local.py`). Our reading, at **moderate confidence**, is that the operator is harvesting the knowledge base of another, probably better-equipped ARTEX deployment to feed their own copy. Either way, the script documents the ARTEX task API in enough detail to write detections against it.
+The `rk_` files are a toolkit for a different ARTEX console, on port 8787 of another host. `rk_secptx.py` logs in to its API as the user `artex` with a password written into the script, stores the bearer token in `/tmp/rk_token.txt`, and can create tasks named `KB-PROBE` with a goal, an LLM profile, a worker count and an exploration mode, then tail each task's event timeline. Around it sit scripts that dump that console's knowledge base and skills (`rk_kb_dump_raw.json`, `rk__api_skills.json`) and import them locally (`rk_import_local.py`). Our reading, at **moderate confidence**, is that the operator is harvesting the knowledge base of another, probably better-equipped ARTEX deployment to feed their own copy. Whatever the purpose, the script documents the ARTEX task API in enough detail to write detections against it.
 
 ![Telegram daemon and reasoning log highlighted](/images/blog/lo-p2-figure-15.png)
 

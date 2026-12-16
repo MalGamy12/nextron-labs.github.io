@@ -14,11 +14,11 @@ draft: true
 
 Agentic offensive frameworks (AOFs) are LLM-driven consoles that automate reconnaissance, exploitation and reporting. They are no longer only research projects: ARTEX, for example, has been [used in intrusions against South Korean financial organisations](https://hunt.io/blog/artex-south-korea-bank-infrastructure). Their infrastructure is now observable at internet scale, and so are their operators' mistakes.
 
-Using passive [Censys](https://platform.censys.io) data and console fingerprints from the open-source [Athar](https://github.com/Athar-HQ/Athar) rule collection, we looked for hosts that serve an AOF console and an open directory from the same IP address. A first pass with favicon fingerprints for 13 frameworks found **90 hosts** across five families. Re-running the hunt with Athar's full rule set for all 42 AOF families, the same rules [Part 2](/blog/leaky-operators-part-2-huntio/) uses on Hunt.io, found **171 hosts** across seven families. On the hosts we examined in depth, the exposed directories revealed [tunnelling tools, out-of-band callback listeners, a file named as validated tokens and what is probably a TLS private key](#antifox-an-operators-entire-working-directory-exposed). They also showed [a post-exploitation beacon aimed at Java applications](#artex-one-script-that-profiles-its-victim), [a step-by-step takeover of a Strapi CMS admin panel](#artex-inside-a-strapi-cms-takeover), [a Windows privilege-escalation kit](#cyberstrikeai-a-windows-post-exploitation-kit-on-standby), and [a full CyberStrikeAI backup with its database](#cyberstrikeai-the-whole-platform-up-for-download), mirrored on four hosts.
+Using passive [Censys](https://platform.censys.io) data and console fingerprints from the open-source [Athar](https://github.com/Athar-HQ/Athar) rule collection, we looked for hosts that serve an AOF console and an open directory from the same IP address. A first pass with favicon fingerprints for 13 frameworks found **90 hosts** across five families. A second pass with the same Athar rule selection [Part 2](/blog/leaky-operators-part-2-huntio/) uses on Hunt.io, 42 AOF frameworks, found **171 hosts** across seven families. On the hosts we examined in depth, the exposed directories revealed [tunnelling tools, out-of-band callback listeners, a file named as validated tokens and what is probably a TLS private key](#antifox-an-operators-entire-working-directory-exposed). They also showed [a post-exploitation beacon aimed at Java applications](#artex-one-script-that-profiles-its-victim), [a step-by-step takeover of a Strapi CMS admin panel](#artex-inside-a-strapi-cms-takeover), [a Windows privilege-escalation kit](#cyberstrikeai-a-windows-post-exploitation-kit-on-standby), and [what appears to be a full CyberStrikeAI backup and database dump](#cyberstrikeai-the-whole-platform-up-for-download), mirrored on four hosts.
 
 **Key judgments**
 
-- We assess with **high confidence** that ARTEX is the most exposed AOF family in this dataset, accounting for 66 of the 90 hosts in the first pass and 130 of the 171 in the full-rule pass.
+- We assess with **high confidence** that ARTEX is the most exposed AOF family in this dataset, accounting for 66 of the 90 hosts in the first pass and 130 of the 171 in the second pass.
 - We assess with **moderate confidence** that ARTEX, AntiFox and ScopeWeaver are rebrands of a single codebase. All three share a title template, and ARTEX and AntiFox also share a listening port and front-end stack, while ARTEX shares a favicon with ScopeWeaver. Athar's rule set already groups all three as one family.
 - We assess with **moderate confidence** that at least one AntiFox deployment supports live offensive operations rather than testing, based on the volume, naming and recency of files in its exposed home directory.
 - We assess with **moderate confidence** that CyberStrikeAI operators are pointing the framework at AI and Java platforms, including MLflow, Langflow, Dify and Nacos, based on scan targets, exploit scripts and payloads across several hosts.
@@ -61,7 +61,7 @@ Collection was passive, with two deliberate exceptions, both on 15 December 2026
 2. **Query conversion.** Each rule was converted to Censys Query Language with `athar convert -t censys`. The converted query covers both host services (`host.services`, discovered by IP) and web properties (`web.endpoints`, discovered by name), but Censys keeps the two as separate records, and the open-directory condition below can only be checked on hosts. A check on 16 December 2026 confirmed that the web-property half returns no results once that condition is added, so the queries in this post use the host half only.
 3. **Co-location filter.** One clause was appended to every query. It requires the same host to serve a page titled `Index of /` (Apache or nginx autoindex) or `Directory listing for /` (Python `http.server`).
 4. **Enrichment.** For selected hosts, we reviewed the HTTP response bodies that Censys stored at scan time. For a directory listing, the stored body is the listing itself, which allowed review at file level without contacting operator infrastructure.
-5. **Full-rule pass.** On 16 December 2026 we repeated the search with every AOF rule in Athar that has a Censys conversion, 42 frameworks in all. This is the same rule selection Part 2 uses on Hunt.io. Each framework's rules were joined with `or` and given the same co-location clause. Some of Athar's Censys conversions use regular expressions, which the free Censys tier does not accept, so a pattern that matches a whole field became an exact match and any other pattern became a substring match. Those matches are case-sensitive, and the substring matches are looser than the originals, so this pass may differ slightly from Athar's exact rules in either direction.
+5. **Second pass.** On 16 December 2026 we repeated the search with the same Athar rule selection Part 2 uses on Hunt.io: 42 AOF frameworks, leaving out the rules Part 2 drops as unsupported, too broad or low-confidence. Each framework's rules were joined with `or` and given the same co-location clause. Some of Athar's Censys conversions use regular expressions, which the free Censys tier does not accept, so a pattern that matches a whole field became an exact match and any other pattern became a substring match. Those matches are case-sensitive, and the substring matches are looser than the originals, so this pass may differ slightly from Athar's exact rules in either direction.
 
 The generic query template:
 
@@ -73,19 +73,19 @@ and (host.services.endpoints.http.html_title: "Index of /"
 
 Censys also offers an `OPEN_DIRECTORY` label to all Platform users. Customers with the Adversary Investigation module also get parsed listing metadata (`open_directory.files.*`) and a **Suspicious Directory** threat tag ([Censys docs](https://docs.censys.com/docs/platform-open-directory-data-threats)). Both passes match on page titles because they are transparent and available on every account tier. A variant based on the label is planned.
 
-First-pass counts were collected on 14 December 2026 and full-rule counts on 16 December 2026. No IP addresses or hostnames of the hosts we found are published in either part of this series: red teams and researchers run these frameworks too, and some of the hosts expose data that belongs to third parties. The screenshots are redacted accordingly. Nothing that could identify a victim is published either: no target names or domains, and nothing from credential or token files, which we did not open.
+First-pass counts were collected on 14 December 2026 and second-pass counts on 16 December 2026. No IP addresses or hostnames of the hosts we found are published in either part of this series: red teams and researchers run these frameworks too, and some of the hosts expose data that belongs to third parties. The screenshots are redacted accordingly. Nothing that could identify a victim is published either: no target names or domains, and nothing from credential or token files, which we did not open.
 
 ## Findings
 
 In the first pass, five of the 13 frameworks returned at least one co-located host. Eight returned none: RedAmon, AutoCVE, ScopeWeaver, VulnClaw, Strix, Decepticon, DeepAudit and NeuroSploit.
 
-### Full-rule pass: all 42 AOF families
+### Second pass: 42 AOF frameworks
 
-Athar's full rule set casts a wider net than the favicon fingerprints. It adds title, page-body and certificate rules, follows ARTEX rebrands through the family's title rule, and covers frameworks the first pass did not test. On 16 December 2026 it returned 171 co-located hosts across seven of the 42 frameworks.
+The second pass casts a wider net than the favicon fingerprints. It adds title, page-body and certificate rules, follows ARTEX rebrands through the family's title rule, and covers frameworks the first pass did not test. On 16 December 2026 it returned 171 co-located hosts across seven of the 42 frameworks.
 
-![ARTEX accounts for most AOF hosts exposing an open directory (Censys, 16 Dec 2026, Athar's full rule set for 42 frameworks)](/images/blog/lo-p1-figure-02.png)
+![ARTEX accounts for most AOF hosts exposing an open directory (Censys, 16 Dec 2026, Athar rules for 42 frameworks)](/images/blog/lo-p1-figure-02.png)
 
-*Figure 2. Hosts serving an AOF console and an open directory on the same IP, by framework, using Athar's full rule set for all 42 AOF families (Censys, 16 December 2026).*
+*Figure 2. Hosts serving an AOF console and an open directory on the same IP, by framework, using Athar's rules for 42 AOF frameworks (Censys, 16 December 2026).*
 
 | Framework | Hosts with console and open directory (16 Dec 2026) |
 | --- | --- |
@@ -99,17 +99,17 @@ Athar's full rule set casts a wider net than the favicon fingerprints. It adds t
 | 35 other frameworks | 0 |
 | **Total** | **171** |
 
-*Hosts serving an AOF console and an open directory on the same IP, using Athar's full rule set (Censys, 16 December 2026). AntiFox and the other ARTEX rebrands are counted within ARTEX. The total is summed per framework, so a host that matched two families would be counted twice; a combined query to remove duplicates was longer than Censys accepts.*
+*Hosts serving an AOF console and an open directory on the same IP, second pass (Censys, 16 December 2026). AntiFox and the other ARTEX rebrands are counted within ARTEX. The total is summed per framework, so a host that matched two families would be counted twice; a combined query to remove duplicates was longer than Censys accepts.*
 
 Against the first pass, part of the increase is time rather than rules: the ARTEX favicon query alone had grown from 66 to 94 hosts by 16 December. The rest comes from the title, body and certificate clauses in Athar's ARTEX family rule. The other 35 frameworks returned no co-located host. Pojun, NyxStrike and RedCell are not examined further here; Pojun is covered in Part 2.
 
 These counts are a snapshot. Censys shows each host as it looks at the moment of the search, and open directories are often short-lived: an operator starts `python3 -m http.server`, copies a few files and stops it a few hours later, and the directory drops out of the next scan.
 
-The full-rule queries are the Censys conversions in [Athar's query browser](https://athar-hq.github.io/Athar/#t=censys&c=offensive-tool), with the co-location clause from the methodology appended. As with the first pass, only their host half can match; the web-property half returns nothing once the clause is added.
+The second-pass queries are the Censys conversions in [Athar's query browser](https://athar-hq.github.io/Athar/#t=censys&c=offensive-tool), with the co-location clause from the methodology appended. As with the first pass, only their host half can match; the web-property half returns nothing once the clause is added.
 
 ## Framework walkthrough
 
-The walkthrough uses the first-pass result cards from 14 December, so its counts (67 ARTEX hosts, for example) differ from the full-rule totals above; every count in this post comes from the free Censys tier on the day stated. Each family with hits in the first pass is covered in the same order: the top Censys result, our reading of it, and the exact rule that produced it. The result cards show Censys labels, detected software, exposed services and the fields that matched. By 15 December ARTEX and CyberStrikeAI had each gained hosts, and CyberStrikeAI had reached 16. That churn is itself a finding.
+The walkthrough uses the first-pass result cards from 14 December, so its counts (67 ARTEX hosts, for example) differ from the second-pass totals above; every count in this post comes from the free Censys tier on the day stated. Each family with hits in the first pass is covered in the same order: the top Censys result, our reading of it, and the exact rule that produced it. The result cards show Censys labels, detected software, exposed services and the fields that matched. By 15 December ARTEX and CyberStrikeAI had each gained hosts, and CyberStrikeAI had reached 16. That churn is itself a finding.
 
 **ARTEX** returned 67 co-located hosts, by far the largest share of the dataset. Figure 3 shows the top result.
 
@@ -174,7 +174,7 @@ By 15 December 2026 the CyberStrikeAI result set had grown to 16 hosts. We revie
 Four patterns stand out across the family:
 
 - **Concentration.** Eleven of the 16 hosts sit in Hong Kong or mainland China.
-- **Mirrored clusters.** Two groups of adjacent addresses serve byte-identical listings. Operators clearly deploy CyberStrikeAI in small fleets rather than one box at a time.
+- **Mirrored clusters.** Two groups of adjacent addresses serve byte-identical listings. Some operators deploy CyberStrikeAI in small fleets rather than one box at a time.
 - **A spectrum of intent.** The matches range from empty listings and a personal developer server to full intrusion workspaces. A fingerprint match is a lead, not a verdict, and each host needs triage.
 - **AI and Java infrastructure as targets.** MLflow, Langflow, Dify and Nacos on one host, and JDWP, Groovy, Struts2 and remote class loading across several, echo the Java focus of the ARTEX `fj.sh` script. AI-driven tooling is being pointed at AI and Java platforms.
 
@@ -251,7 +251,7 @@ AntiFox returned only one host, but it turned out to be the most revealing machi
 
 *Figure 8. AntiFox host summary on 14 December 2026: 12 exposed services on a US virtual private server (IP and domains redacted).*
 
-The host's forward DNS includes a cryptocurrency-themed domain. On 14 December the AntiFox console listened on port 8787, and a Python `SimpleHTTP/0.6` server on Python 3.13.5 published the same directory on ports 80 and 443 (both listings had the same body hash), and port 8080 carried a further open-directory label. The SMTP service on port 25 identified itself as `sink`, which points to a mail sink built to capture inbound email rather than a real mail server.
+The host's forward DNS includes a cryptocurrency-themed domain. On 14 December the AntiFox console listened on port 8787. A Python `SimpleHTTP/0.6` server on Python 3.13.5 published the same directory on ports 80 and 443 (both listings had the same body hash), and port 8080 carried a further open-directory label. The SMTP service on port 25 identified itself as `sink`, which points to a mail sink built to capture inbound email rather than a real mail server.
 
 ![The AntiFox open directory with tunnelling tools and crack, dump and exfil folders highlighted](/images/blog/lo-p1-figure-09.png)
 
@@ -278,7 +278,7 @@ When we requested the AntiFox listing on port 80 directly on 15 December 2026 to
 
 ### ARTEX: one script that profiles its victim
 
-Not every exposed directory is a sprawling workspace. The top ARTEX host shares exactly one file, and that restraint is telling in itself: this server exists to hand a single payload to compromised machines and collect what comes back.
+Not every exposed directory is a sprawling workspace. The top ARTEX host shares exactly one file, and that restraint is telling in itself: this server appears to exist to hand a single payload to compromised machines.
 
 ![The ARTEX open directory with fj.sh highlighted](/images/blog/lo-p1-figure-11.png)
 
@@ -354,7 +354,7 @@ A second ARTEX host shows what an agent's working directory looks like in the mi
 | Admin API reconnaissance | `api_enum.json`, `admin_bundle.js`, `marketplace_chunk.js`, `superadmin_endpoints.json` | Admin routes mapped from the front-end bundles |
 | Privilege probing | `probe_admin-tokens.json`, `probe_api-tokens.json`, `probe_roles.json`, `probe_users.json`, `me_perms.json` | Testing which tokens, roles and users the session can reach |
 | Password-reset abuse | `reset_headers.txt` to `reset_headers3.txt`, `reset_resp.json` to `reset_resp3.json` | Repeated attempts at the reset flow |
-| Token capture | `admin_jwt.txt`, `sa_jwt.txt`, `sa_tokens.json`, `new_token.json`, `token_hits.json` | Admin and super-admin sessions obtained |
+| Token capture | `admin_jwt.txt`, `sa_jwt.txt`, `sa_tokens.json`, `new_token.json`, `token_hits.json` | Admin and super-admin sessions that appear to have been obtained |
 | Content and plugin enumeration | `p2_content-manager_content-types.json`, `p2_webhooks.json`, `p2_upload.json`, `mk_plugins_install.json` | Mapping what an admin can change, install or upload |
 | Email-template tampering | `email_templates_backup.json`, `put_templates_noop.json`, `put_templates_ssti.json`, `up_users-permissions_email-templates.json` | Server-side template injection through email templates |
 | Rehearsal and rollback | `original_state.json`, `put_noop_resp.json`, `put_empty.json` | Writes tested first, and the original state saved for restoration |
@@ -363,7 +363,7 @@ A second ARTEX host shows what an agent's working directory looks like in the mi
 
 *Figure 14. The ARTEX CMS-takeover workspace, part 2: privilege probing, template writes, password resets and super-admin tokens.*
 
-Read in order, the files form an attack playbook. The agent enumerated the admin API, probed which tokens and roles it could reach, worked the password-reset flow and captured admin and super-admin JWTs. It then moved to email templates. Strapi's users-permissions email templates have a history of server-side template injection that leads to code execution ([CVE-2023-22621](https://nvd.nist.gov/vuln/detail/CVE-2023-22621), affecting Strapi through 4.5.5), and `put_templates_ssti.json` names that technique directly. Two habits look distinctly agent-driven: every write was rehearsed with a no-op request first, and the original state was saved before any change, so it could be put back to avoid notice.
+Read in order, the files form an attack playbook. The agent enumerated the admin API, probed which tokens and roles it could reach, worked the password-reset flow and appears to have captured admin and super-admin JWTs. It then moved to email templates. Strapi's users-permissions email templates have a history of server-side template injection that leads to code execution ([CVE-2023-22621](https://nvd.nist.gov/vuln/detail/CVE-2023-22621), affecting Strapi through 4.5.5), and `put_templates_ssti.json` names that technique directly. Two habits look distinctly agent-driven: writes appear to have been rehearsed with a no-op request first, and the original state was saved before any change, so it could be put back to avoid notice.
 
 We assess with **moderate confidence** that this workspace reflects an intrusion attempt against a production Strapi deployment rather than a lab. A file named `live_prod.log` and the use of super-admin tokens both point to a live target. Files such as `admin_jwt.txt` and `sa_tokens.json` probably hold working credentials for that victim. We did not open them.
 
@@ -375,7 +375,7 @@ Two files are enough to reconstruct an attack chain. This CyberStrikeAI host kee
 
 *Figure 15. A CyberStrikeAI host staging JuicyPotato.exe and an ASPX web shell on port 8081, beside the console on port 8090 (IP redacted).*
 
-The host, on a Beijing data-centre network, serves a two-file listing on port 8081, next to its console on 8090: `JuicyPotato.exe` and `zz_9f3a.aspx`. JuicyPotato is a well-known Windows privilege-escalation tool that abuses service-account token impersonation to reach SYSTEM. The randomly named `.aspx` file is consistent with a web shell staged for IIS. Together they describe a classic chain: plant an ASPX web shell on an IIS server, land as the low-privilege application-pool identity, then run JuicyPotato to escalate to SYSTEM. The Linux host is only the staging point; the targets are Windows web servers.
+The host, on a Beijing data-centre network, serves a two-file listing on port 8081, next to its console on 8090: `JuicyPotato.exe` and `zz_9f3a.aspx`. JuicyPotato is a well-known Windows privilege-escalation tool that abuses service-account token impersonation to reach SYSTEM. The randomly named `.aspx` file is consistent with a web shell staged for IIS. Together they describe a classic chain: plant an ASPX web shell on an IIS server, land as the low-privilege application-pool identity, then run JuicyPotato to escalate to SYSTEM. The Linux host is only the staging point; the targets are probably Windows web servers.
 
 ### CyberStrikeAI: the whole platform up for download
 
@@ -407,9 +407,9 @@ Athar's query browser makes the family explicit. Its ARTEX entry lists AntiFox, 
 
 AI is compressing the time it takes to run an offensive operation, but it has not improved operator discipline. Many operators, most of them running ARTEX, serve their working files from the same host as their console. For hunters, that is a passive signal that few hosts match at any one moment, and it turns an infrastructure fingerprint into visibility of what these frameworks are actually used for. Portable, tested rules such as Athar's make that visibility repeatable across search engines and durable across rebrands.
 
-*Continued in [Leaky Operators, Part 2: Re-running the Hunt on Hunt.io](/blog/leaky-operators-part-2-huntio/), which runs all 42 AOF families in Athar through Hunt.io, covers Pojun and Nebula, and uses Hunt.io's AttackCapture copies to look inside the directories, including the full source of an ARTEX fork.*
+*Continued in [Leaky Operators, Part 2: Re-running the Hunt on Hunt.io](/blog/leaky-operators-part-2-huntio/), which runs 42 AOF frameworks from Athar through Hunt.io, covers Pojun, and uses Hunt.io's AttackCapture copies to look inside the directories, including the full source of an ARTEX fork.*
 
-## Appendix: console fingerprints
+## Appendix: first-pass console fingerprints
 
 The open-directory clause from the methodology section is added to every fingerprint below.
 
