@@ -41,7 +41,7 @@ No scanner sees the whole internet. Each one probes a different set of ports, on
 
 Collection was passive throughout. Every number and figure below comes from Hunt.io's stored scan data; none of the hosts, consoles or directories was visited for this part.
 
-1. **Pull the rules.** We exported Athar's Hunt.io conversions for every service tagged `aof`, the agentic offensive framework tag, added AI-Infra-Guard, which Athar tags `security-tool`, and grouped them by framework.
+1. **Pull the rules.** We exported Athar's Hunt.io conversions for every rule whose name carries Athar's `aof_` prefix, and grouped them by framework. All of those rules are tagged `aof`, the agentic offensive framework tag, except the two AI-Infra-Guard rules, which Athar tags `security-tool`.
 2. **Combine per framework.** Each rule went inside its own `same_port()` clause, and the clauses for one framework were joined with `OR`, so a host matching any of that framework's fingerprints counts once.
 3. **Add the open-directory condition.** A second `same_port()` clause, joined with `AND`, asks for a service on the same IP whose page title is a directory listing. Because the two clauses are scoped separately, they can match different ports, which is exactly the co-location this series is about.
 4. **Run and count.** Each of the 42 queries ran in Hunt.io SQL with the default 30-day window (scans after 15 November 2026). The count Hunt.io reports is unique IPs.
@@ -302,7 +302,7 @@ The AttackCapture overview puts the SQL results in context. Over the month Hunt.
 
 ![AttackCapture listing filtered to ARTEX](/images/blog/lo-p2-figure-09.png)
 
-*Figure 9. The ARTEX-tagged directories in AttackCapture, newest first: 2,743 listings in 30 days, one of them holding 2,650 files and 536 MB.*
+*Figure 9. The ARTEX-tagged directories in AttackCapture, newest first: 2,743 listings in 30 days, one of them holding 536 MB.*
 
 The listing shows two operating styles. Most ARTEX directories are tiny, two or three files and a few kilobytes, which is the single-payload staging server Part 1 found serving `fj.sh`. A few are enormous. One host on a Hong Kong provider ran six separate listings at once, on ports 9113, 9139, 9171, 9177, 9183 and 28060, which fits an agent that starts a fresh listener for each task. The largest entry, on port 18080 of a Los Angeles VPS, is the subject of the next section.
 
@@ -312,9 +312,9 @@ The largest ARTEX directory is not a staging server. It is the working folder of
 
 ![ARTEX workshop in the AttackCapture file manager](/images/blog/lo-p2-figure-10.png)
 
-*Figure 10. The ARTEX workshop in AttackCapture: 1,555 files in 202 folders, 536 MB, with the ARTEX source tree, NetExec and a 310 MB tool cache at the top.*
+*Figure 10. The ARTEX workshop in AttackCapture: 1,555 downloaded files in 202 folders, 536 MB, with the ARTEX source tree, NetExec and a 310 MB tool cache at the top.*
 
-The listing holds 1,555 files, and their names fall into clear groups:
+AttackCapture indexed 2,339 files in this directory and downloaded 1,555 of them. Its file manager shows only downloaded files by default, while the count in the listing view (2,650) and the item counts on each folder also include entries it did not download. The names fall into clear groups:
 
 | Activity | Example file and folder names |
 | --- | --- |
@@ -359,9 +359,9 @@ The Telegram files close the loop. `tg_file_<id>_1797283619_doc_…` follows the
 
 ### Inside the ARTEX fork
 
-`artex_src/` holds a complete development tree called `ARTEX-laowei-ours`, 1,728 items covering a Go back end, Next.js front end and PostgreSQL schema, with its build scripts, Dockerfiles, installers and marketing posters.
+`artex_src/` holds a complete development tree called `ARTEX-laowei-ours`, 1,728 indexed items, not all of them downloaded, covering a Go back end, Next.js front end and PostgreSQL schema, with its build scripts, Dockerfiles, installers and marketing posters.
 
-Much of it is not private code. The folder holds a derivative of the public fork [panda0x123/artex-ymh](https://github.com/panda0x123/artex-ymh), published on GitHub in September 2026: the two files we compared, `README-FORK.md` and `honeydetect/signatures.json`, are byte-identical to the public versions. What is specific to this copy is what the public repository lacks, including the `c2/`, `desktop/`, `licensing/`, `mcpx/` and `notify/` folders. We have not established who wrote those additions.
+Much of it is not private code. The folder holds a derivative of the public fork [panda0x123/artex-ymh](https://github.com/panda0x123/artex-ymh), published on GitHub in September 2026: the two files we compared, `README-FORK.md` and `honeydetect/signatures.json`, are byte-identical to the public versions. What is specific to this copy is what the public repository lacks, including the `c2/`, `desktop/`, `goaltext/`, `kb/`, `launcher/`, `licensing/`, `mcpx/`, `migration/`, `notify/`, `poster-out/` and `redteam/` folders, compared against the public repository's latest commit of 20 September 2026. We have not established who wrote those additions.
 
 ![ARTEX-laowei-ours source tree](/images/blog/lo-p2-figure-16.png)
 

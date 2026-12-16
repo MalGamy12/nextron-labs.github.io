@@ -55,18 +55,17 @@ An open directory on the same host is often the clearest answer. On operator inf
 
 ## Methodology
 
-Collection was passive, with one deliberate exception. Apart from reading a single script as plain text from a live host, no discovered host was contacted, and no file was downloaded or executed.
+Collection was passive, with two deliberate exceptions, both on 15 December 2026. We opened the directory listing on one ARTEX host and read a single script from it, `fj.sh`, as plain text. We also requested the AntiFox host's listing on port 80, which no longer answered. No other discovered host was contacted, and no file was downloaded or executed.
 
 1. **Fingerprint selection.** Console fingerprints for 13 AOFs were taken from Athar's `rules/offensive-tool/` collection. Most key on the console's Shodan-style favicon hash (MurmurHash3). ScopeWeaver, VulnClaw and Decepticon key on the HTML title, with body content added for VulnClaw. The ARTEX rule excludes ScopeWeaver's title because the two share a favicon.
-2. **Query conversion.** Each rule was converted to Censys Query Language with `athar convert -t censys`. The converted query covers both host services (`host.services`, discovered by IP) and web properties (`web.endpoints`, discovered by name).
+2. **Query conversion.** Each rule was converted to Censys Query Language with `athar convert -t censys`. The converted query covers both host services (`host.services`, discovered by IP) and web properties (`web.endpoints`, discovered by name), but Censys keeps the two as separate records, and the open-directory condition below can only be checked on hosts. A check on 16 December 2026 confirmed that the web-property half returns no results once that condition is added, so the queries in this post use the host half only.
 3. **Co-location filter.** One clause was appended to every query. It requires the same host to serve a page titled `Index of /` (Apache or nginx autoindex) or `Directory listing for /` (Python `http.server`).
 4. **Enrichment.** For selected hosts, we reviewed the HTTP response bodies that Censys stored at scan time. For a directory listing, the stored body is the listing itself, which allowed review at file level without contacting operator infrastructure.
 
 The generic query template:
 
 ```
-(host.services.endpoints.http.favicons.hash_shodan = "<FAVICON_HASH>"
-  or web.endpoints.http.favicons.hash_shodan = "<FAVICON_HASH>")
+host.services.endpoints.http.favicons.hash_shodan = "<FAVICON_HASH>"
 and (host.services.endpoints.http.html_title: "Index of /"
   or host.services.endpoints.http.html_title: "Directory listing for /")
 ```
@@ -95,15 +94,13 @@ Each family with hits is covered in the same order: the top Censys result, our r
 
 ARTEX is the largest and most dispersed cluster in the dataset, with hosts across North America, Europe, the Middle East and East and Southeast Asia. The top result is representative. It runs SSH, a Python `SimpleHTTP` listing on port 8000 and the ARTEX console on port 8787, and Censys labels it `AI` and `OPEN_DIRECTORY`. The matched fields show three independent signals on one host: the favicon hash and console title on 8787, and the directory listing on 8000. The geographic spread points to a broad, uncoordinated user base rather than a single operator.
 
-**Hunting query (Censys CenQL).** The query below reproduces this result set and can be dropped into your own tooling. [Run it in Censys ↗](https://platform.censys.io/search?q=%28host.services%3A%20%28%28endpoints.http.favicons.hash_shodan%20%3D%20%22-576220750%22%20or%20endpoints.http.favicons.hash_shodan%20%3D%20%22-1898746557%22%29%20and%20not%20endpoints.http.html_title%3A%20%22ScopeWeaver%22%29%20or%20%28%28web.endpoints.http.favicons.hash_shodan%20%3D%20%22-576220750%22%20or%20web.endpoints.http.favicons.hash_shodan%20%3D%20%22-1898746557%22%29%20and%20not%20web.endpoints.http.html_title%3A%20%22ScopeWeaver%22%29%29%20and%20%28host.services.endpoints.http.html_title%3A%20%22Index%20of%20/%22%20or%20host.services.endpoints.http.html_title%3A%20%22Directory%20listing%20for%20/%22%29)
+**Hunting query (Censys CenQL).** The query below reproduces this result set and can be dropped into your own tooling. [Run it in Censys ↗](https://platform.censys.io/search?q=%28host.services%3A%20%28%28endpoints.http.favicons.hash_shodan%20%3D%20%22-576220750%22%20or%20endpoints.http.favicons.hash_shodan%20%3D%20%22-1898746557%22%29%20and%20not%20endpoints.http.html_title%3A%20%22ScopeWeaver%22%29%29%20and%20%28host.services.endpoints.http.html_title%3A%20%22Index%20of%20/%22%20or%20host.services.endpoints.http.html_title%3A%20%22Directory%20listing%20for%20/%22%29)
 
 ```
-(host.services: ((endpoints.http.favicons.hash_shodan = "-576220750"
+host.services: (
+  (endpoints.http.favicons.hash_shodan = "-576220750"
     or endpoints.http.favicons.hash_shodan = "-1898746557")
-    and not endpoints.http.html_title: "ScopeWeaver")
-  or ((web.endpoints.http.favicons.hash_shodan = "-576220750"
-    or web.endpoints.http.favicons.hash_shodan = "-1898746557")
-    and not web.endpoints.http.html_title: "ScopeWeaver"))
+  and not endpoints.http.html_title: "ScopeWeaver")
 and (
   host.services.endpoints.http.html_title: "Index of /"
   or host.services.endpoints.http.html_title: "Directory listing for /"
@@ -118,13 +115,12 @@ and (
 
 CyberStrikeAI's hosts are concentrated in East and Southeast Asia, with a single deployment in North America. The top result is a Linux VPS at a Vietnamese hosting provider. It matches the console favicon on port 8080 and a Python directory listing on port 8888, behind an HAProxy front end and a login page. Server location does not show where the users are, so this says more about hosting choices than about who runs the platform.
 
-**Hunting query (Censys CenQL).** The query below reproduces this result set and can be dropped into your own tooling. [Run it in Censys ↗](https://platform.censys.io/search?q=%28host.services%3A%20%28endpoints.http.favicons.hash_shodan%20%3D%20%22-1349384020%22%20or%20endpoints.http.favicons.hash_shodan%20%3D%20%22-1938875522%22%29%20or%20%28web.endpoints.http.favicons.hash_shodan%20%3D%20%22-1349384020%22%20or%20web.endpoints.http.favicons.hash_shodan%20%3D%20%22-1938875522%22%29%29%20and%20%28host.services.endpoints.http.html_title%3A%20%22Index%20of%20/%22%20or%20host.services.endpoints.http.html_title%3A%20%22Directory%20listing%20for%20/%22%29)
+**Hunting query (Censys CenQL).** The query below reproduces this result set and can be dropped into your own tooling. [Run it in Censys ↗](https://platform.censys.io/search?q=%28host.services%3A%20%28endpoints.http.favicons.hash_shodan%20%3D%20%22-1349384020%22%20or%20endpoints.http.favicons.hash_shodan%20%3D%20%22-1938875522%22%29%29%20and%20%28host.services.endpoints.http.html_title%3A%20%22Index%20of%20/%22%20or%20host.services.endpoints.http.html_title%3A%20%22Directory%20listing%20for%20/%22%29)
 
 ```
-(host.services: (endpoints.http.favicons.hash_shodan = "-1349384020"
-    or endpoints.http.favicons.hash_shodan = "-1938875522")
-  or (web.endpoints.http.favicons.hash_shodan = "-1349384020"
-    or web.endpoints.http.favicons.hash_shodan = "-1938875522"))
+host.services: (
+  endpoints.http.favicons.hash_shodan = "-1349384020"
+  or endpoints.http.favicons.hash_shodan = "-1938875522")
 and (
   host.services.endpoints.http.html_title: "Index of /"
   or host.services.endpoints.http.html_title: "Directory listing for /"
@@ -138,7 +134,7 @@ By 15 December 2026 the CyberStrikeAI result set had grown to 16 hosts. We revie
 | Hosts | Location and network | Console port | Listing port(s) | What the open directory holds | Our read |
 | --- | --- | --- | --- | --- | --- |
 | 4 | Hong Kong, CTG Server (adjacent addresses) | 443 | 8899 | `csai-<timestamp>.tgz` (148 MB) and `csai-db-<timestamp>.db.gz` (129 MB) | Apparently a full platform backup and database dump, mirrored by one operator |
-| 1 | Hong Kong, UCloud | 8080 | 80, 8000, 8001, 8088, 8448, 18080 | 315 files: beacons and implants, FOFA queries for MLflow servers, Nacos scanners and a note titled "Nacos 3.2.4 0day vulnerability report", JDWP exploitation scripts, a Groovy RCE proof of concept, a CVE-2024-36104 script, Dify and Langflow reconnaissance, CTF flag files | The busiest workspace in the family, aimed largely at AI and Java infrastructure |
+| 1 | Hong Kong, UCloud | 8080 | 80, 8000, 8001, 8088, 8448, 18080 | 315 files: beacons and implants, FOFA queries for MLflow servers, Nacos scanners and a note describing an unpublished Nacos vulnerability, JDWP exploitation scripts, a Groovy RCE proof of concept, a CVE-2024-36104 script, Dify and Langflow reconnaissance, CTF flag files | The busiest workspace in the family, aimed largely at AI and Java infrastructure |
 | 1 | Singapore, Alibaba Cloud | 8080 | 80, 8000, 8123, 8899 | 101 files: subdomain and directory brute-forcing, JWT forging, SQL injection probing, a Spring Boot Actuator environment dump, a Struts2 test suite, captcha samples and two finished penetration-test reports | An active web-application intrusion workspace |
 | 2 | Hong Kong, NetSec (adjacent addresses) | 8080 | 80 and 9090 | 25 files: one web shell saved under many names that evade upload filters (`zz.php.`, `zz.php%20`, `zz.php5`, `zz.phtml`, `zz.asp`, `zz.aspx`), a `web.config` and an image probe | An upload-bypass fuzzing kit, mirrored on two hosts |
 | 1 | Beijing, China Telecom IDC | 8090 | 8081 | `JuicyPotato.exe` and `zz_9f3a.aspx` | Windows privilege escalation and web-shell staging |
@@ -167,15 +163,13 @@ We did not open any of these files. The personal documents on the Shanghai host 
 
 PentAGI's six hosts sit in south-eastern Europe, mainland China and the Singapore and Indonesia region. The top result serves the console on port 443 behind nginx and its directory listing on high port 28106, a choice that evades scans limited to common web ports. At this volume, each host is best treated as an individual lead rather than evidence of a trend.
 
-**Hunting query (Censys CenQL).** The query below reproduces this result set and can be dropped into your own tooling. [Run it in Censys ↗](https://platform.censys.io/search?q=%28host.services%3A%20%28endpoints.http.favicons.hash_shodan%20%3D%20%221567951828%22%20or%20endpoints.http.favicons.hash_shodan%20%3D%20%22535491455%22%20or%20endpoints.http.favicons.hash_shodan%20%3D%20%22-1596753120%22%29%20or%20%28web.endpoints.http.favicons.hash_shodan%20%3D%20%221567951828%22%20or%20web.endpoints.http.favicons.hash_shodan%20%3D%20%22535491455%22%20or%20web.endpoints.http.favicons.hash_shodan%20%3D%20%22-1596753120%22%29%29%20and%20%28host.services.endpoints.http.html_title%3A%20%22Index%20of%20/%22%20or%20host.services.endpoints.http.html_title%3A%20%22Directory%20listing%20for%20/%22%29)
+**Hunting query (Censys CenQL).** The query below reproduces this result set and can be dropped into your own tooling. [Run it in Censys ↗](https://platform.censys.io/search?q=%28host.services%3A%20%28endpoints.http.favicons.hash_shodan%20%3D%20%221567951828%22%20or%20endpoints.http.favicons.hash_shodan%20%3D%20%22535491455%22%20or%20endpoints.http.favicons.hash_shodan%20%3D%20%22-1596753120%22%29%29%20and%20%28host.services.endpoints.http.html_title%3A%20%22Index%20of%20/%22%20or%20host.services.endpoints.http.html_title%3A%20%22Directory%20listing%20for%20/%22%29)
 
 ```
-(host.services: (endpoints.http.favicons.hash_shodan = "1567951828"
-    or endpoints.http.favicons.hash_shodan = "535491455"
-    or endpoints.http.favicons.hash_shodan = "-1596753120")
-  or (web.endpoints.http.favicons.hash_shodan = "1567951828"
-    or web.endpoints.http.favicons.hash_shodan = "535491455"
-    or web.endpoints.http.favicons.hash_shodan = "-1596753120"))
+host.services: (
+  endpoints.http.favicons.hash_shodan = "1567951828"
+  or endpoints.http.favicons.hash_shodan = "535491455"
+  or endpoints.http.favicons.hash_shodan = "-1596753120")
 and (
   host.services.endpoints.http.html_title: "Index of /"
   or host.services.endpoints.http.html_title: "Directory listing for /"
@@ -190,11 +184,10 @@ and (
 
 Cairn's three hosts are split between Central Europe and Singapore. The top result sits on a large cloud provider's network and runs a dense mix of services. The console is on port 8000 and `Index of /` listings are on 80 and 443, alongside L2TP, IKE and NTP. Censys labels it `AI`, `REMOTE_ACCESS`, `VPN` and `WEAK_KEY_EXCHANGE`. That profile fits a general-purpose cloud host as well as dedicated attack infrastructure, so ownership of the listing should be confirmed before drawing conclusions.
 
-**Hunting query (Censys CenQL).** The query below reproduces this result set and can be dropped into your own tooling. [Run it in Censys ↗](https://platform.censys.io/search?q=%28host.services.endpoints.http.favicons.hash_shodan%20%3D%20%22762324858%22%20or%20web.endpoints.http.favicons.hash_shodan%20%3D%20%22762324858%22%29%20and%20%28host.services.endpoints.http.html_title%3A%20%22Index%20of%20/%22%20or%20host.services.endpoints.http.html_title%3A%20%22Directory%20listing%20for%20/%22%29)
+**Hunting query (Censys CenQL).** The query below reproduces this result set and can be dropped into your own tooling. [Run it in Censys ↗](https://platform.censys.io/search?q=%28host.services.endpoints.http.favicons.hash_shodan%20%3D%20%22762324858%22%29%20and%20%28host.services.endpoints.http.html_title%3A%20%22Index%20of%20/%22%20or%20host.services.endpoints.http.html_title%3A%20%22Directory%20listing%20for%20/%22%29)
 
 ```
-(host.services.endpoints.http.favicons.hash_shodan = "762324858"
-  or web.endpoints.http.favicons.hash_shodan = "762324858")
+host.services.endpoints.http.favicons.hash_shodan = "762324858"
 and (
   host.services.endpoints.http.html_title: "Index of /"
   or host.services.endpoints.http.html_title: "Directory listing for /"
@@ -209,11 +202,10 @@ and (
 
 AntiFox returned a single host, on a low-cost US VPS provider. The console on port 8787 and Python listings on ports 80 and 443 share the machine with nine further services. One match cannot characterise AntiFox operators as a group, but it is the highest-yield lead in the dataset and is examined in detail below.
 
-**Hunting query (Censys CenQL).** The query below reproduces this result set and can be dropped into your own tooling. [Run it in Censys ↗](https://platform.censys.io/search?q=%28host.services.endpoints.http.favicons.hash_shodan%20%3D%20%22-1356779733%22%20or%20web.endpoints.http.favicons.hash_shodan%20%3D%20%22-1356779733%22%29%20and%20%28host.services.endpoints.http.html_title%3A%20%22Index%20of%20/%22%20or%20host.services.endpoints.http.html_title%3A%20%22Directory%20listing%20for%20/%22%29)
+**Hunting query (Censys CenQL).** The query below reproduces this result set and can be dropped into your own tooling. [Run it in Censys ↗](https://platform.censys.io/search?q=%28host.services.endpoints.http.favicons.hash_shodan%20%3D%20%22-1356779733%22%29%20and%20%28host.services.endpoints.http.html_title%3A%20%22Index%20of%20/%22%20or%20host.services.endpoints.http.html_title%3A%20%22Directory%20listing%20for%20/%22%29)
 
 ```
-(host.services.endpoints.http.favicons.hash_shodan = "-1356779733"
-  or web.endpoints.http.favicons.hash_shodan = "-1356779733")
+host.services.endpoints.http.favicons.hash_shodan = "-1356779733"
 and (
   host.services.endpoints.http.html_title: "Index of /"
   or host.services.endpoints.http.html_title: "Directory listing for /"
@@ -222,7 +214,7 @@ and (
 
 ## Deep dive: inside the open directories
 
-Censys stores the HTTP response body it captures during each scan, so for a directory listing the stored body *is* the listing. We used those stored responses to examine the hosts below without touching operator infrastructure. A direct visit discloses the analyst's IP address to the operator and risks loading hostile content, so we made only one, deliberate exception: we read the ARTEX fj.sh script as plain text from the live host. Nothing was saved or executed. Elsewhere, the analysis rests on file and folder names, which show what operators are doing but not what the files contain.
+Censys stores the HTTP response body it captures during each scan, so for a directory listing the stored body *is* the listing. We used those stored responses to examine the hosts below without touching operator infrastructure. A direct visit discloses the analyst's IP address to the operator and risks loading hostile content, so we made only two, deliberate exceptions on 15 December 2026: we opened the ARTEX listing and read its `fj.sh` script as plain text, and we requested the AntiFox listing on port 80, which no longer answered. Nothing was saved or executed. Elsewhere, the analysis rests on file and folder names, which show what operators are doing but not what the files contain.
 
 In the screenshots that follow, the yellow highlights with red outlines are ours. They mark the lines discussed in the text.
 
@@ -257,7 +249,7 @@ Three details stand out. First, most files carry an `i<number>_` prefix, which l
 
 *Figure 10. The AntiFox console on port 8787, titled "AntiFox — 自主渗透测试控制台" (IP redacted).*
 
-When we returned on 15 December 2026 to review the AntiFox scripts, the listing on port 80 no longer answered. The host had gone quiet within a day of the Censys scan, which is typical of this infrastructure and is why the stored responses matter.
+When we requested the AntiFox listing on port 80 directly on 15 December 2026 to review its scripts, it no longer answered. The host had gone quiet within a day of the Censys scan, which is typical of this infrastructure and is why the stored responses matter.
 
 ### ARTEX: one script that profiles its victim
 
