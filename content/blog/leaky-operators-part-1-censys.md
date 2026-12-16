@@ -1,7 +1,7 @@
 ---
 title: "Leaky Operators, Part 1: Hunting AI Red-Team Consoles That Expose Open Directories"
 date: 2026-12-14
-summary: "Using Athar's console fingerprints on Censys, we found 90 AI red-team consoles that serve an open directory from the same IP, and read what those directories reveal about their operators."
+summary: "Using Athar's console fingerprints on Censys, we found 171 hosts where an AI red-team console and an open directory share an IP, across seven frameworks, and read what those directories reveal about their operators."
 author: "Gameel Ali"
 tags: [threat-hunting, censys, athar, ai, open-directory, artex]
 titleImage: /images/blog/lo-p1-title.png
@@ -14,11 +14,11 @@ draft: true
 
 Agentic offensive frameworks (AOFs) are LLM-driven consoles that automate reconnaissance, exploitation and reporting. They are no longer only research projects: ARTEX, for example, has been [used in intrusions against South Korean financial organisations](https://hunt.io/blog/artex-south-korea-bank-infrastructure). Their infrastructure is now observable at internet scale, and so are their operators' mistakes.
 
-Using passive [Censys](https://platform.censys.io) data and console fingerprints from the open-source [Athar](https://github.com/Athar-HQ/Athar) rule collection, we identified **90 hosts** across five AOF families that serve the framework console and an open directory from the same IP address. On the hosts we examined in depth, the exposed directories revealed [tunnelling tools, out-of-band callback listeners, credential-validation output and a TLS private key](#antifox-an-operators-entire-working-directory-exposed). They also showed [a post-exploitation beacon aimed at Java applications](#artex-one-script-that-profiles-its-victim), [a step-by-step takeover of a Strapi CMS admin panel](#artex-inside-a-strapi-cms-takeover), [a Windows privilege-escalation kit](#cyberstrikeai-a-windows-post-exploitation-kit-on-standby), and [a full CyberStrikeAI backup with its database](#cyberstrikeai-the-whole-platform-up-for-download), mirrored on four hosts.
+Using passive [Censys](https://platform.censys.io) data and console fingerprints from the open-source [Athar](https://github.com/Athar-HQ/Athar) rule collection, we looked for hosts that serve an AOF console and an open directory from the same IP address. A first pass with favicon fingerprints for 13 frameworks found **90 hosts** across five families. Re-running the hunt with Athar's full rule set for all 42 AOF families, the same rules [Part 2](/blog/leaky-operators-part-2-huntio/) uses on Hunt.io, found **171 hosts** across seven families. On the hosts we examined in depth, the exposed directories revealed [tunnelling tools, out-of-band callback listeners, credential-validation output and a TLS private key](#antifox-an-operators-entire-working-directory-exposed). They also showed [a post-exploitation beacon aimed at Java applications](#artex-one-script-that-profiles-its-victim), [a step-by-step takeover of a Strapi CMS admin panel](#artex-inside-a-strapi-cms-takeover), [a Windows privilege-escalation kit](#cyberstrikeai-a-windows-post-exploitation-kit-on-standby), and [a full CyberStrikeAI backup with its database](#cyberstrikeai-the-whole-platform-up-for-download), mirrored on four hosts.
 
 **Key judgments**
 
-- We assess with **high confidence** that ARTEX is the most exposed AOF family in this dataset, accounting for 66 of the 90 hosts.
+- We assess with **high confidence** that ARTEX is the most exposed AOF family in this dataset, accounting for 66 of the 90 hosts in the first pass and 130 of the 171 in the full-rule pass.
 - We assess with **moderate confidence** that ARTEX, AntiFox and ScopeWeaver are rebrands of a single codebase. All three share a title template, and ARTEX and AntiFox also share a listening port and front-end stack, while ARTEX shares a favicon with ScopeWeaver. Athar's rule set already groups all three as one family.
 - We assess with **moderate confidence** that at least one AntiFox deployment supports live offensive operations rather than testing, based on the volume, naming and recency of files in its exposed home directory.
 - We assess with **moderate confidence** that CyberStrikeAI operators are pointing the framework at AI and Java platforms, including MLflow, Langflow, Dify and Nacos, based on scan targets, exploit scripts and payloads across several hosts.
@@ -57,10 +57,11 @@ An open directory on the same host is often the clearest answer. On operator inf
 
 Collection was passive, with two deliberate exceptions, both on 15 December 2026. We opened the directory listing on one ARTEX host and read a single script from it, `fj.sh`, as plain text. We also requested the AntiFox host's listing on port 80, which no longer answered. No other discovered host was contacted, and no file was downloaded or executed.
 
-1. **Fingerprint selection.** Console fingerprints for 13 AOFs were taken from Athar's `rules/offensive-tool/` collection. Most key on the console's Shodan-style favicon hash (MurmurHash3). ScopeWeaver, VulnClaw and Decepticon key on the HTML title, with body content added for VulnClaw. The ARTEX rule excludes ScopeWeaver's title because the two share a favicon.
+1. **Fingerprint selection.** For the first pass, console fingerprints for 13 AOFs were taken from Athar's `rules/offensive-tool/` collection. Most key on the console's Shodan-style favicon hash (MurmurHash3). ScopeWeaver, VulnClaw and Decepticon key on the HTML title, with body content added for VulnClaw. The ARTEX rule excludes ScopeWeaver's title because the two share a favicon.
 2. **Query conversion.** Each rule was converted to Censys Query Language with `athar convert -t censys`. The converted query covers both host services (`host.services`, discovered by IP) and web properties (`web.endpoints`, discovered by name), but Censys keeps the two as separate records, and the open-directory condition below can only be checked on hosts. A check on 16 December 2026 confirmed that the web-property half returns no results once that condition is added, so the queries in this post use the host half only.
 3. **Co-location filter.** One clause was appended to every query. It requires the same host to serve a page titled `Index of /` (Apache or nginx autoindex) or `Directory listing for /` (Python `http.server`).
 4. **Enrichment.** For selected hosts, we reviewed the HTTP response bodies that Censys stored at scan time. For a directory listing, the stored body is the listing itself, which allowed review at file level without contacting operator infrastructure.
+5. **Full-rule pass.** On 16 December 2026 we repeated the search with every AOF rule in Athar that has a Censys conversion, 42 frameworks in all. This is the same rule selection Part 2 uses on Hunt.io, so the two engines can be compared on equal terms. Each framework's rules were joined with `or` and given the same co-location clause. Some of Athar's Censys conversions use regular expressions, which the free Censys tier does not accept, so a pattern that matches a whole field became an exact match and any other pattern became a substring match. Those matches are case-sensitive, so this pass may slightly undercount.
 
 The generic query template:
 
@@ -72,19 +73,43 @@ and (host.services.endpoints.http.html_title: "Index of /"
 
 Censys also offers an `OPEN_DIRECTORY` label to all Platform users. Customers with the Adversary Investigation module also get parsed listing metadata (`open_directory.files.*`) and a **Suspicious Directory** threat tag ([Censys docs](https://docs.censys.com/docs/platform-open-directory-data-threats)). This first pass matched on page titles because they are transparent and available on every account tier. A variant based on the label is planned.
 
-Counts were collected on 14 December 2026. No IP addresses or hostnames of the hosts we found are published in either part of this series, because some of them expose data that belongs to third parties. The screenshots are redacted accordingly.
+First-pass counts were collected on 14 December 2026 and full-rule counts on 16 December 2026. No IP addresses or hostnames of the hosts we found are published in either part of this series, because some of them expose data that belongs to third parties. The screenshots are redacted accordingly.
 
 ## Findings
 
-Five of the 13 frameworks returned at least one co-located host. Eight returned none: RedAmon, AutoCVE, ScopeWeaver, VulnClaw, Strix, Decepticon, DeepAudit and NeuroSploit.
+In the first pass, five of the 13 frameworks returned at least one co-located host. Eight returned none: RedAmon, AutoCVE, ScopeWeaver, VulnClaw, Strix, Decepticon, DeepAudit and NeuroSploit.
 
 ![ARTEX accounts for most AOF hosts exposing an open directory (Censys Platform search result counts, 14 Dec 2026 · 13 frameworks)](/images/blog/lo-p1-figure-02.png)
 
 *Figure 2. Hosts serving an AOF console and an open directory on the same IP, by framework (Censys, 14 December 2026).*
 
+### Full-rule pass: all 42 AOF families
+
+Athar's full rule set casts a wider net than the favicon fingerprints. It adds title, page-body and certificate rules, follows ARTEX rebrands through the family's title rule, and covers frameworks the first pass did not test. On 16 December 2026 it returned 171 co-located hosts across seven of the 42 frameworks.
+
+| Framework | First pass, favicon rules (14 Dec) | Full rule set (16 Dec) |
+| --- | --- | --- |
+| ARTEX | 66 | 130 |
+| CyberStrikeAI | 14 | 25 |
+| PentAGI | 6 | 7 |
+| Cairn | 3 | 4 |
+| Pojun | not tested | 3 |
+| NyxStrike | not tested | 1 |
+| RedCell | not tested | 1 |
+| AntiFox | 1 | counted within ARTEX |
+| **Total** | **90** | **171** |
+
+*Hosts serving an AOF console and an open directory on the same IP, by pass (Censys). The full-rule total is summed per framework, so a host that matched two families would be counted twice; a combined query to remove duplicates was longer than Censys accepts.*
+
+Part of the growth is time rather than rules: the ARTEX favicon query alone had grown from 66 to 94 hosts by 16 December. The rest comes from the title, body and certificate clauses in Athar's ARTEX family rule. The other 35 frameworks returned no co-located host on Censys, including DeepAudit, RedAmon, Strix and Xalgorix, which do appear on Hunt.io in Part 2. The gap does not run only one way: NyxStrike and RedCell each have a co-located host on Censys and none on Hunt.io.
+
+These counts are far below Hunt.io's for the same rules. Censys shows each host as it looks at the moment of the search, while Hunt.io's table holds every service seen on an IP over the past 30 days. Open directories are often short-lived: an operator starts `python3 -m http.server`, copies a few files and stops it a few hours later. Hunt.io still counts that directory after it has gone, and Censys does not.
+
+The full-rule queries are the Censys conversions in [Athar's query browser](https://athar-hq.github.io/Athar/#t=censys&c=offensive-tool), with the co-location clause from the methodology appended.
+
 ## Framework walkthrough
 
-Each family with hits is covered in the same order: the top Censys result, our reading of it, and the exact rule that produced it. The result cards show Censys labels, detected software, exposed services and the fields that matched. They were captured about 35 minutes after the main count, by which time ARTEX and CyberStrikeAI had each gained one host; by the next day CyberStrikeAI had reached 16. That churn is itself a finding.
+Each family with hits in the first pass is covered in the same order: the top Censys result, our reading of it, and the exact rule that produced it. The result cards show Censys labels, detected software, exposed services and the fields that matched. They were captured about 35 minutes after the main count, by which time ARTEX and CyberStrikeAI had each gained one host; by the next day CyberStrikeAI had reached 16. That churn is itself a finding.
 
 **ARTEX** returned 67 co-located hosts, by far the largest share of the dataset. Figure 3 shows the top result.
 
@@ -411,4 +436,4 @@ The open-directory clause from the methodology section is added to every fingerp
 - [Censys: Open Directory Data and Threats](https://docs.censys.com/docs/platform-open-directory-data-threats)
 - [Hunt.io: ARTEX infrastructure in the South Korean financial-sector intrusions](https://hunt.io/blog/artex-south-korea-bank-infrastructure)
 - [NVD: CVE-2023-22621](https://nvd.nist.gov/vuln/detail/CVE-2023-22621)
-- Censys Platform search results and stored host records, collected 14 and 15 December 2026
+- Censys Platform search results and stored host records, collected 14 to 16 December 2026

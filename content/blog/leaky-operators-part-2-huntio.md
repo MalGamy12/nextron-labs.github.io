@@ -12,15 +12,15 @@ draft: true
 
 ## Executive summary
 
-[Part 1](/blog/leaky-operators-part-1-censys/) used Censys to find agentic offensive framework (AOF) consoles that share an IP address with an open directory, and found 90 such hosts across five frameworks. Part 2 runs the same hunt on [Hunt.io](https://hunt.io). We took every AOF rule in [Athar](https://github.com/Athar-HQ/Athar) that has a Hunt.io conversion, 42 frameworks in all, paired each one with an open-directory condition, and ran them through Hunt.io SQL over the 30 days to 15 December 2026.
+[Part 1](/blog/leaky-operators-part-1-censys/) used Censys to find agentic offensive framework (AOF) consoles that share an IP address with an open directory, and found 90 such hosts across five frameworks with favicon fingerprints, and 171 across seven when re-run with the rule set used here. Part 2 runs the same hunt on [Hunt.io](https://hunt.io). We took every AOF rule in [Athar](https://github.com/Athar-HQ/Athar) that has a Hunt.io conversion, 42 frameworks in all, paired each one with an open-directory condition, and ran them through Hunt.io SQL over the 30 days to 15 December 2026.
 
-A month-long view with a broader set of fingerprints changes the scale of the problem. Hunt.io returned **2,800 framework matches on IPs that also serve a directory listing**, spread across 24 of the 42 frameworks. ARTEX alone accounts for 1,688 IPs, against 66 on Censys in Part 1. CyberStrikeAI (640), PentAGI (302), Cairn (71) and DeepAudit (33) follow. Pojun, a framework Part 1 could not cover, appears on five such IPs, three of them with its console on port 8787, the port ARTEX consoles favour.
+A month-long view changes the scale of the problem. Hunt.io returned **2,800 framework matches on IPs that also serve a directory listing**, spread across 24 of the 42 frameworks. ARTEX alone accounts for 1,688 IPs, against 130 on Censys with the same rules. CyberStrikeAI (640), PentAGI (302), Cairn (71) and DeepAudit (33) follow. Pojun appears on five such IPs (three on Censys), three of them with its console on port 8787, the port ARTEX consoles favour.
 
 **Key judgments**
 
 - Open directories next to AOF consoles are routine, not rare. Where we measured the base, about one CyberStrikeAI or PentAGI IP in five also lists a directory (640 of 3,208 and 302 of 1,353).
 - The ARTEX directories are almost all Python's built-in web server. Among the ARTEX consoles we matched by title, 1,178 IPs serve a `Directory listing for /` page and only 55 serve `Index of /`. That matches the tradecraft in Part 1, where `python3 -m http.server` delivered `fj.sh` and caught its output.
-- The two engines answer different questions. Part 1's Censys counts describe hosts as Censys saw them at the time of the search on 14 and 15 December, while the Hunt.io counts gather every service seen on an IP over 30 days. The rules differ too: Part 1 searched for these families by favicon only, while Part 2 adds title, page-body and certificate rules. Hunt.io returns 24 to 50 times more co-located IPs for the four largest families, but that factor mixes the longer window with the broader rules. With the favicon rule alone, the ARTEX factor drops from about 26 to about 15.
+- The two engines answer different questions. Censys shows each host as it looked at the moment of the search, while the Hunt.io counts gather every service seen on an IP over 30 days. Run with the same Athar rules, Hunt.io returns about 13 to 43 times more co-located IPs than Censys for the four largest families, so the gap comes from how each engine collects its data, not from the rules.
 - Pojun runs its console on 8787 on three of its five hosts. On its own that is a weak link to ARTEX, but enough to track the two together.
 - Hunt.io's AttackCapture holds copies of these directories, and one of them contains the full source of a modified ARTEX, derived from the public fork [panda0x123/artex-ymh](https://github.com/panda0x123/artex-ymh). That fork adds web-shell sessions, tunnelling, honeypot detection and a disguise gate built to hide the console from FOFA and Shodan, which would blind the title-based rules this series relies on.
 - Eighteen frameworks, Nebula among them, returned no co-located hosts. For most of them the console itself is rare on the internet.
@@ -104,13 +104,13 @@ Twenty-four of the 42 frameworks returned at least one IP with a console and a d
 
 The share column is the more telling number. One in five IPs that ran a CyberStrikeAI or PentAGI console during the month also exposed a directory listing, and DeepAudit and RedAmon are not far behind. An exposed directory beside these consoles is a common working habit, not the occasional slip that the Censys snapshot suggested.
 
-Eighteen frameworks returned nothing: AgenticPentest, ARTEX-CC, Chufeng Agent Core, Clearwing, Jiutouniao, Kestrel Agent, LuaN1aoAgent, Muteki, Nebula, NeuroSploit, NyxStrike, Pentest Copilot, PentestCode, PHALANX, RedCell, Vulnerator AI, WormXGPT and Z3r0. Most of these consoles are rarely exposed at all, so a zero says more about their footprint than about operator hygiene.
+Eighteen frameworks returned nothing: AgenticPentest, ARTEX-CC, Chufeng Agent Core, Clearwing, Jiutouniao, Kestrel Agent, LuaN1aoAgent, Muteki, Nebula, NeuroSploit, NyxStrike, Pentest Copilot, PentestCode, PHALANX, RedCell, Vulnerator AI, WormXGPT and Z3r0. Most of these consoles are rarely exposed at all, so a zero says more about their footprint than about operator hygiene. Two of them, NyxStrike and RedCell, each had one co-located host on Censys (Part 1).
 
 ## Framework walkthrough
 
 Each family below follows the format of Part 1: the result as Hunt.io shows it, what it says about the operators behind it, and the query that reproduces it. The figures show the console service for each IP; the directory listing sits on another port of the same IP.
 
-**ARTEX** returned 1,688 IPs, the largest result in either part of this series and about 26 times the 66 hosts Censys showed in Part 1. The favicon pair that Part 1 used accounts for 983 of them, about 15 times the Censys count; the title, body and certificate clauses in Athar's family rule find the rest.
+**ARTEX** returned 1,688 IPs, the largest result in either part of this series and about 13 times the 130 hosts the same family rule returned on Censys on 16 December. The favicon pair that Part 1's first pass used accounts for 983 of them; the title, body and certificate clauses in Athar's family rule find the rest.
 
 ![ARTEX consoles co-located with directory listings in Hunt.io SQL results](/images/blog/lo-p2-figure-01.png)
 
@@ -141,7 +141,7 @@ WHERE (
       )
 ```
 
-**CyberStrikeAI** returned 640 IPs, out of 3,208 that ran its console during the month. Part 1 counted 14 on Censys.
+**CyberStrikeAI** returned 640 IPs, out of 3,208 that ran its console during the month. The same rules found 25 on Censys (Part 1).
 
 ![CyberStrikeAI consoles co-located with directory listings in Hunt.io SQL results](/images/blog/lo-p2-figure-02.png)
 
@@ -167,7 +167,7 @@ WHERE (
       )
 ```
 
-**PentAGI** returned 302 IPs, out of 1,353 consoles, against six on Censys in Part 1.
+**PentAGI** returned 302 IPs, out of 1,353 consoles, against seven on Censys with the same rules.
 
 ![PentAGI consoles co-located with directory listings in Hunt.io SQL results](/images/blog/lo-p2-figure-03.png)
 
@@ -193,7 +193,7 @@ WHERE (
       )
 ```
 
-**Cairn** returned 71 IPs, up from three on Censys.
+**Cairn** returned 71 IPs, against four on Censys.
 
 ![Cairn consoles co-located with directory listings in Hunt.io SQL results](/images/blog/lo-p2-figure-04.png)
 
@@ -268,7 +268,7 @@ WHERE (
       )
 ```
 
-**Pojun** is one of the two families Part 1 left out. It returned five IPs.
+**Pojun** is one of the two families Part 1's favicon pass left out. It returned five IPs here, and three on Censys with the same rule.
 
 ![Pojun consoles co-located with directory listings in Hunt.io SQL results](/images/blog/lo-p2-figure-07.png)
 
@@ -417,19 +417,25 @@ IP addresses are withheld, as in Part 1, because several of these hosts expose c
 
 ## Hunt.io beside Censys
 
-The four families measured in Part 1 return far larger numbers on Hunt.io. The two counts cover different periods and use different rules, though, so they belong side by side rather than in a contest.
+To compare the engines on equal terms, Part 1 re-ran the same Athar rules on Censys on 16 December 2026: all 42 frameworks, with the same open-directory condition. The rules now match, but the time windows do not, so the counts belong side by side rather than in a contest.
 
-| Framework | Censys, Part 1 (14 Dec 2026) | Hunt.io, Part 2 (30 days to 15 Dec 2026) |
-| --- | --- | --- |
-| ARTEX | 66 | 1,688 |
-| CyberStrikeAI | 14 | 640 |
-| PentAGI | 6 | 302 |
-| Cairn | 3 | 71 |
-| AntiFox | 1 | counted within ARTEX |
+| Framework | Censys, same rules (16 Dec 2026) | Hunt.io (30 days to 15 Dec 2026) | Hunt.io ÷ Censys |
+| --- | --- | --- | --- |
+| ARTEX | 130 | 1,688 | about 13 |
+| CyberStrikeAI | 25 | 640 | about 26 |
+| PentAGI | 7 | 302 | about 43 |
+| Cairn | 4 | 71 | about 18 |
+| Pojun | 3 | 5 | — |
+| NyxStrike | 1 | 0 | Censys only |
+| RedCell | 1 | 0 | Censys only |
+| DeepAudit | 0 | 33 | Hunt.io only |
+| RedAmon | 0 | 13 | Hunt.io only |
+| 17 other frameworks | 0 | 1 to 8 each | Hunt.io only |
+| **Total** | **171** | **2,800** | about 16 |
 
-*Table 2. Co-located hosts per framework on each engine. The Censys figures are a point-in-time search; the Hunt.io figures cover 30 days and use more fingerprints per framework.*
+*Table 2. Co-located hosts per framework on each engine, using the same Athar rules and open-directory condition. The Censys figures are a point-in-time search; the Hunt.io figures cover 30 days. Part 1's first pass, with favicon rules only, found 90 hosts on Censys on 14 December.*
 
-Four things explain the gap. The first is the rules. Part 1 searched for these families by favicon only, while Part 2 also matches titles, page content and certificates. For ARTEX, the favicon rule alone returns 983 IPs on Hunt.io rather than 1,688. The second is time. Censys shows each host as it looks at the moment of the search, while Hunt.io's `ip.current` holds every service seen on an IP over the past 30 days. Open directories are often short-lived: an operator starts `python3 -m http.server`, copies a few files and stops it a few hours later. Hunt.io still counts that directory after it has gone, and Censys does not. For the same reason, Hunt.io can count a console and a directory as co-located even if the two were never up at the same moment. The third is port coverage. Many of the Python listeners in the ARTEX result sit on ports such as 18099 and 28488, which no scanner probes on every pass. The fourth is the shape of the data: Hunt.io keeps all of an IP's services together, so co-location is one query rather than a join across hosts.
+With the rules and the open-directory titles held equal, two things explain the gap. The first is time. Censys shows each host as it looks at the moment of the search, while Hunt.io's `ip.current` holds every service seen on an IP over the past 30 days. Open directories are often short-lived: an operator starts `python3 -m http.server`, copies a few files and stops it a few hours later. Hunt.io still counts that directory after it has gone, and Censys does not. For the same reason, Hunt.io can count a console and a directory as co-located even if the two were never up at the same moment. The second is port coverage. Many of the Python listeners in the ARTEX result sit on ports such as 18099 and 28488, which no scanner probes on every pass. One smaller factor works against Censys. Its free tier does not accept regular expressions, so Athar's patterns were replaced with case-sensitive matches. The gap does not run only one way, though: NyxStrike and RedCell each had a co-located host on Censys and none on Hunt.io.
 
 Neither number is the true one. Censys is the better guide to what is exposed right now; Hunt.io is the better guide to how widespread the habit is. We did not intersect the two IP sets, so we cannot yet say how many of the Censys hosts Hunt.io also saw.
 
