@@ -12,15 +12,14 @@ draft: true
 
 ## Executive summary
 
-[Part 1](/blog/leaky-operators-part-1-censys/) used Censys to find agentic offensive framework (AOF) consoles that share an IP address with an open directory, and found 90 such hosts across five frameworks with favicon fingerprints, and 171 across seven when re-run with the rule set used here. Part 2 runs the same hunt on [Hunt.io](https://hunt.io). We took every AOF rule in [Athar](https://github.com/Athar-HQ/Athar) that has a Hunt.io conversion, 42 frameworks in all, paired each one with an open-directory condition, and ran them through Hunt.io SQL over the 30 days to 15 December 2026.
+[Part 1](/blog/leaky-operators-part-1-censys/) used Censys to find agentic offensive framework (AOF) consoles that share an IP address with an open directory. Part 2 runs the same hunt on [Hunt.io](https://hunt.io). We took every AOF rule in [Athar](https://github.com/Athar-HQ/Athar) that has a Hunt.io conversion, 42 frameworks in all, paired each one with an open-directory condition, and ran them through Hunt.io SQL over the 30 days to 15 December 2026.
 
-A month-long view changes the scale of the problem. Hunt.io returned **2,800 framework matches on IPs that also serve a directory listing**, spread across 24 of the 42 frameworks. ARTEX alone accounts for 1,688 IPs, against 130 on Censys with the same rules. CyberStrikeAI (640), PentAGI (302), Cairn (71) and DeepAudit (33) follow. Pojun appears on five such IPs (three on Censys), three of them with its console on port 8787, the port ARTEX consoles favour.
+A month-long view changes the scale of the problem. Hunt.io returned **2,800 framework matches on IPs that also serve a directory listing**, spread across 24 of the 42 frameworks. ARTEX alone accounts for 1,688 IPs. CyberStrikeAI (640), PentAGI (302), Cairn (71) and DeepAudit (33) follow. Pojun appears on five such IPs, three of them with its console on port 8787, the port ARTEX consoles favour.
 
 **Key judgments**
 
 - Open directories next to AOF consoles are routine, not rare. Where we measured the base, about one CyberStrikeAI or PentAGI IP in five also lists a directory (640 of 3,208 and 302 of 1,353).
 - The ARTEX directories are almost all Python's built-in web server. Among the ARTEX consoles we matched by title, 1,178 IPs serve a `Directory listing for /` page and only 55 serve `Index of /`. That matches the tradecraft in Part 1, where `python3 -m http.server` delivered `fj.sh` and caught its output.
-- The two engines answer different questions. Censys shows each host as it looked at the moment of the search, while the Hunt.io counts gather every service seen on an IP over 30 days. Run with the same Athar rules, Hunt.io returns about 13 to 43 times more co-located IPs than Censys for the four largest families, so the gap comes from how each engine collects its data, not from the rules.
 - Pojun runs its console on 8787 on three of its five hosts. On its own that is a weak link to ARTEX, but enough to track the two together.
 - Hunt.io's AttackCapture holds copies of these directories, and one of them contains the full source of a modified ARTEX, derived from the public fork [panda0x123/artex-ymh](https://github.com/panda0x123/artex-ymh). That fork adds web-shell sessions, tunnelling, honeypot detection and a disguise gate built to hide the console from FOFA and Shodan, which would blind the title-based rules this series relies on.
 - Eighteen frameworks, Nebula among them, returned no co-located hosts. For most of them the console itself is rare on the internet.
@@ -29,7 +28,7 @@ A month-long view changes the scale of the problem. Hunt.io returned **2,800 fra
 
 ### Why a second engine
 
-No scanner sees the whole internet. Each one probes a different set of ports, on its own schedule, and keeps results for a different length of time, so a count from one engine says as much about that engine as about the operators behind it. Athar's own testing shows how wide the gap can be: on 25 November 2026 the same ARTEX rule matched 243 hosts on Censys and about 525 results on ZoomEye. The query matters as much as the engine: two days later, the broader ARTEX family query matched 1,879 hosts on Censys.
+No scanner sees the whole internet. Each one probes a different set of ports, on its own schedule, and keeps results for a different length of time, so running the same rules on a second engine shows another slice of the same infrastructure.
 
 ### Hunt.io and Athar
 
@@ -67,7 +66,7 @@ We left out rules that could not carry their weight on Hunt.io. Five have no Hun
 
 Two checks back the counts. First, we took the first ten IPs from the ARTEX result and queried each one for a directory listing alone. All ten had one, on a different port from the console. Second, for the largest families we re-ran the query without the open-directory clause to get the size of the base it was drawn from.
 
-Two limits shape how the numbers should be read. The 30-day window is wider than the Censys snapshot in Part 1, so an IP that hosted a console early in the month and a directory late in the month still counts, even if the two never ran together. And Hunt.io's SQL tables do not keep the page body of a directory listing, so the counts show where open directories sit; the deep dive turns to Hunt.io's AttackCapture copies to see what they hold.
+Two limits shape how the numbers should be read. The 30-day window means that an IP that hosted a console early in the month and a directory late in the month still counts, even if the two never ran together. And Hunt.io's SQL tables do not keep the page body of a directory listing, so the counts show where open directories sit; the deep dive turns to Hunt.io's AttackCapture copies to see what they hold.
 
 ## Findings
 
@@ -102,15 +101,15 @@ Twenty-four of the 42 frameworks returned at least one IP with a console and a d
 
 *Table 1. AOF consoles sharing an IP with a directory listing on Hunt.io, 30 days to 15 December 2026. The base was measured for the larger families only; the ARTEX base query did not finish within Hunt.io's time limit.*
 
-The share column is the more telling number. One in five IPs that ran a CyberStrikeAI or PentAGI console during the month also exposed a directory listing, and DeepAudit and RedAmon are not far behind. An exposed directory beside these consoles is a common working habit, not the occasional slip that the Censys snapshot suggested.
+The share column is the more telling number. One in five IPs that ran a CyberStrikeAI or PentAGI console during the month also exposed a directory listing, and DeepAudit and RedAmon are not far behind. An exposed directory beside these consoles is a common working habit, not an occasional slip.
 
-Eighteen frameworks returned nothing: AgenticPentest, ARTEX-CC, Chufeng Agent Core, Clearwing, Jiutouniao, Kestrel Agent, LuaN1aoAgent, Muteki, Nebula, NeuroSploit, NyxStrike, Pentest Copilot, PentestCode, PHALANX, RedCell, Vulnerator AI, WormXGPT and Z3r0. Most of these consoles are rarely exposed at all, so a zero says more about their footprint than about operator hygiene. Two of them, NyxStrike and RedCell, each had one co-located host on Censys (Part 1).
+Eighteen frameworks returned nothing: AgenticPentest, ARTEX-CC, Chufeng Agent Core, Clearwing, Jiutouniao, Kestrel Agent, LuaN1aoAgent, Muteki, Nebula, NeuroSploit, NyxStrike, Pentest Copilot, PentestCode, PHALANX, RedCell, Vulnerator AI, WormXGPT and Z3r0. Most of these consoles are rarely exposed at all, so a zero says more about their footprint than about operator hygiene.
 
 ## Framework walkthrough
 
 Each family below follows the format of Part 1: the result as Hunt.io shows it, what it says about the operators behind it, and the query that reproduces it. The figures show the console service for each IP; the directory listing sits on another port of the same IP.
 
-**ARTEX** returned 1,688 IPs, the largest result in either part of this series and about 13 times the 130 hosts the same family rule returned on Censys on 16 December. The favicon pair that Part 1's first pass used accounts for 983 of them; the title, body and certificate clauses in Athar's family rule find the rest.
+**ARTEX** returned 1,688 IPs, the largest result in this report. The ARTEX favicon pair accounts for 983 of them; the title, body and certificate clauses in Athar's family rule find the rest.
 
 ![ARTEX consoles co-located with directory listings in Hunt.io SQL results](/images/blog/lo-p2-figure-01.png)
 
@@ -141,7 +140,7 @@ WHERE (
       )
 ```
 
-**CyberStrikeAI** returned 640 IPs, out of 3,208 that ran its console during the month. The same rules found 25 on Censys (Part 1).
+**CyberStrikeAI** returned 640 IPs, out of 3,208 that ran its console during the month.
 
 ![CyberStrikeAI consoles co-located with directory listings in Hunt.io SQL results](/images/blog/lo-p2-figure-02.png)
 
@@ -167,7 +166,7 @@ WHERE (
       )
 ```
 
-**PentAGI** returned 302 IPs, out of 1,353 consoles, against seven on Censys with the same rules.
+**PentAGI** returned 302 IPs, out of 1,353 consoles.
 
 ![PentAGI consoles co-located with directory listings in Hunt.io SQL results](/images/blog/lo-p2-figure-03.png)
 
@@ -193,13 +192,13 @@ WHERE (
       )
 ```
 
-**Cairn** returned 71 IPs, against four on Censys.
+**Cairn** returned 71 IPs.
 
 ![Cairn consoles co-located with directory listings in Hunt.io SQL results](/images/blog/lo-p2-figure-04.png)
 
 *Figure 4. Cairn consoles sharing an IP with a directory listing on Hunt.io: 71 IPs in 30 days.*
 
-The consoles run on port 8000 under the `Cairn` title. A few rows in the full result carry no page title at all and were matched through the certificate or favicon clauses, so those IPs deserve a second look before they are counted as Cairn. Even allowing for that, the jump from three hosts to several dozen is the clearest case in this report of how much a month-long window and broader rules add for a small family whose hosts come and go quickly.
+The consoles run on port 8000 under the `Cairn` title. A few rows in the full result carry no page title at all and were matched through the certificate or favicon clauses, so those IPs deserve a second look before they are counted as Cairn. Even allowing for that, Cairn shows how many short-lived hosts a month-long window collects for a small family whose hosts come and go quickly.
 
 **Hunting query (Hunt.io SQL).** The query below reproduces this result over Hunt.io's default 30-day window. [Run it in Hunt.io ↗](https://portal.hunt.io/sql?sql=SELECT%20ip%2C%20service.port%2C%20html.head.title%20FROM%20ip.current%20WHERE%20%28same_port%28html.body.content%20LIKE%20%27%25x-data%3D%22cairnApp%28%29%22%25%27%29%20OR%20same_port%28tls.cert.subject.common_name%20LIKE%20%27%25Cairn%20auto-generated%20TLS%20certificate%25%27%29%20OR%20same_port%28tls.cert.subject.organization%20%3D%3D%20%27Cairn%20Platform%27%29%20OR%20same_port%28html.body.content%20LIKE%20%27%25%2Fstatic%2Ffavicon.svg%25%27%20AND%20html.body.content%20LIKE%20%27%25%2Fstatic%2Fvendor%2Fcytoscape-klay.js%25%27%20AND%20html.head.title%20%3D%3D%20%27Cairn%27%29%20OR%20same_port%28favicon.hash.mmh3%20%3D%3D%20762324858%29%20OR%20same_port%28html.head.title%20%3D%3D%20%27%E8%A1%8D%E8%BF%B9%20%C2%B7%20%E8%87%AA%E4%B8%BB%E6%8E%A2%E7%B4%A2%E5%B7%A5%E4%BD%9C%E5%8F%B0%27%20OR%20html.head.title%20%3D%3D%20%27%E8%A1%8D%E8%BF%B9%20%C2%B7%20%E6%84%8F%E5%9B%BE%E9%A9%B1%E5%8A%A8%E6%8E%A8%E7%90%86%E5%B7%A5%E4%BD%9C%E5%8F%B0%27%29%29%20AND%20same_port%28html.head.title%20%3D%3D%20%27Index%20of%20%2F%27%20OR%20html.head.title%20%3D%3D%20%27Directory%20listing%20for%20%2F%27%29&run=true&page=0&size=25&tf=30&tab=results)
 
@@ -268,13 +267,13 @@ WHERE (
       )
 ```
 
-**Pojun** is one of the two families Part 1's favicon pass left out. It returned five IPs here, and three on Censys with the same rule.
+**Pojun** returned five IPs.
 
 ![Pojun consoles co-located with directory listings in Hunt.io SQL results](/images/blog/lo-p2-figure-07.png)
 
 *Figure 7. Pojun consoles sharing an IP with a directory listing on Hunt.io: five IPs in 30 days.*
 
-Pojun hides well from casual hunting: its page title is the generic `Console`, and the reliable marker is a `pojun-build` meta tag in the page body, which is what Athar's rule matches. Three of the five consoles answer on 8787, the port ARTEX and AntiFox consoles use, and the other two on 9000 and 11004. A shared port is weak evidence of shared tooling, but it is enough to hunt Pojun alongside the ARTEX family. Nebula, the other family Part 1 left out, returned no co-located IPs on Hunt.io.
+Pojun hides well from casual hunting: its page title is the generic `Console`, and the reliable marker is a `pojun-build` meta tag in the page body, which is what Athar's rule matches. Three of the five consoles answer on 8787, the port ARTEX and AntiFox consoles use, and the other two on 9000 and 11004. A shared port is weak evidence of shared tooling, but it is enough to hunt Pojun alongside the ARTEX family. Nebula returned no co-located IPs.
 
 **Hunting query (Hunt.io SQL).** The query below reproduces this result over Hunt.io's default 30-day window. [Run it in Hunt.io ↗](https://portal.hunt.io/sql?sql=SELECT%20ip%2C%20service.port%2C%20html.head.title%20FROM%20ip.current%20WHERE%20%28same_port%28html.body.content%20LIKE%20%27%25%3Cmeta%20name%3D%22pojun-build%22%25%27%29%29%20AND%20same_port%28html.head.title%20%3D%3D%20%27Index%20of%20%2F%27%20OR%20html.head.title%20%3D%3D%20%27Directory%20listing%20for%20%2F%27%29&run=true&page=0&size=25&tf=30&tab=results)
 
@@ -292,7 +291,7 @@ WHERE same_port(html.body.content LIKE '%<meta name="pojun-build"%')
 
 Hunt.io's SQL tables do not keep the body of a directory listing, but its AttackCapture module does. AttackCapture crawls open directories that look malicious, keeps a copy of the listing and of the files inside it, and adds a hash, a secret scan and a short machine summary for each file. Everything below comes from those stored copies, so no operator host was contacted for this part. We read operator tooling and documentation only. Files that by name hold tokens, keys or credentials were left closed, and victim names are withheld.
 
-In the figures that follow, the yellow highlights with red outlines are ours. They mark the files discussed in the text.
+In the figures that follow, the yellow highlights with amber outlines are ours. They mark the files discussed in the text.
 
 ![AttackCapture overview with ARTEX and CyberStrikeAI among scanned C2 families](/images/blog/lo-p2-figure-08.png)
 
@@ -347,7 +346,7 @@ At the centre of that toolkit is one short, readable client script.
 
 ![rk_secptx.py preview in AttackCapture](/images/blog/lo-p2-figure-14.png)
 
-*Figure 14. rk\_secptx.py, a client for the ARTEX API on a second host's port 8787 (the hardcoded password further down is withheld).*
+*Figure 14. rk\_secptx.py, a client for the ARTEX API on a second host's port 8787 (the second console's address is redacted and the hardcoded password further down is withheld).*
 
 The `rk_` files are a toolkit for a different ARTEX console, on port 8787 of another host. `rk_secptx.py` logs in to its API as the user `artex` with a password written into the script, stores the bearer token in `/tmp/rk_token.txt`, and can create tasks named `KB-PROBE` with a goal, an LLM profile, a worker count and an exploration mode, then tail each task's event timeline. Around it sit scripts that dump that console's knowledge base and skills (`rk_kb_dump_raw.json`, `rk__api_skills.json`) and import them locally (`rk_import_local.py`). Our reading, at **moderate confidence**, is that the operator is harvesting the knowledge base of another, probably better-equipped ARTEX deployment to feed their own copy. Either way, the script documents the ARTEX task API in enough detail to write detections against it.
 
@@ -402,42 +401,19 @@ The CyberStrikeAI directories in AttackCapture are smaller, but one shows the pl
 
 *Figure 20. A CyberStrikeAI working directory aimed at one company: access tokens, cloud credentials, a mobile-app binary and a brute-force script (rows naming the target are redacted).*
 
-The file names trace an engagement from start to finish. `apk_scan.py`, `apk_urls.txt`, an 83 MB ELF named `app.bin`, its 12.6 MB string dump and a disassembly (`ds.asm`) point to reverse engineering of the target's mobile app. Certificate-transparency pulls and subdomain lists, named after the target, map its internet footprint. `brute.py` sits beside two brute-force result files, also named after the target. Further down, numbered `exp.py`, `exp_url.txt`, `exp1.pdf` to `exp3.pdf` and `env1.pdf` look like repeated tests against a document-export feature, and `aws_creds.xml`, `access_token.txt` and `cookies.txt` sit at the top. Our reading, at **low to moderate confidence** because it rests on names alone, is a server-side request forgery through a PDF renderer that reached the cloud metadata service. We did not open the credential files. The target is a consumer technology company; we have withheld its name, and it should be told through its hosting provider or a CERT.
+The file names trace an engagement from start to finish. `apk_scan.py`, `apk_urls.txt`, an 83 MB ELF named `app.bin`, its 12.6 MB string dump and a disassembly (`ds.asm`) point to reverse engineering of the target's mobile app. Certificate-transparency pulls and subdomain lists, named after the target, map its internet footprint. `brute.py` sits beside two brute-force result files, also named after the target. Further down, numbered `exp.py`, `exp_url.txt`, `exp1.pdf` to `exp3.pdf` and `env1.pdf` look like repeated tests against a document-export feature, and `aws_creds.xml`, `access_token.txt` and `cookies.txt` sit at the top. Our reading, at **low to moderate confidence** because it rests on names alone, is a server-side request forgery through a PDF renderer that reached the cloud metadata service. We did not open the credential files. The target is a consumer technology company; we have withheld its name.
 
 ### Indicators
 
-The IP addresses of operator hosts are shown, because they are attacker infrastructure that defenders can block. Anything that would identify a victim is withheld: target names and domains, and the contents of credential and token files, which we did not open. The files that match the public fork are left out, because they would also flag anyone who downloaded it.
+As in Part 1, we publish the address of a host only where its exposed files show offensive activity, and give it defanged in the text. The result lists stay redacted, because red teams and researchers run these frameworks too. Nothing that could identify a victim is published: no target names or domains, no victim addresses (including the second ARTEX console that `rk_secptx.py` drives), and nothing from credential or token files, which we did not open. The files that match the public fork are left out, because they would also flag anyone who downloaded it.
 
 | Type | Indicator | Context |
 | --- | --- | --- |
+| IPv4 | `45.197.2[.]73` | Operator workshop: open directory on 18080 with the ARTEX fork source, FOFA tooling and the ARTEX API client |
 | User-Agent | `artex-fofa-mcp/1.0.0` | FOFA requests made by the ARTEX agent's MCP tool |
 | SHA-256 | `d8f5fca6d52a200b660eb692281bd761a731026f9b5477f1ea0163d24549454b` | `fofa_p1.py`, FOFA MCP server |
 | SHA-256 | `3c73c93c61edcad767f97d4e227a4f2775e7898ff638dfa96f2fbb6436c8ff88` | `rk_secptx.py`, ARTEX API client |
 | URL path | `/api/auth/login`, `/api/tasks`, `/api/tasks/<id>/timeline` | ARTEX task API used by the client |
-
-## Hunt.io beside Censys
-
-To compare the engines on equal terms, Part 1 re-ran the same Athar rules on Censys on 16 December 2026: all 42 frameworks, with the same open-directory condition. The rules now match, but the time windows do not, so the counts belong side by side rather than in a contest.
-
-| Framework | Censys, same rules (16 Dec 2026) | Hunt.io (30 days to 15 Dec 2026) | Hunt.io ÷ Censys |
-| --- | --- | --- | --- |
-| ARTEX | 130 | 1,688 | about 13 |
-| CyberStrikeAI | 25 | 640 | about 26 |
-| PentAGI | 7 | 302 | about 43 |
-| Cairn | 4 | 71 | about 18 |
-| Pojun | 3 | 5 | — |
-| NyxStrike | 1 | 0 | Censys only |
-| RedCell | 1 | 0 | Censys only |
-| DeepAudit | 0 | 33 | Hunt.io only |
-| RedAmon | 0 | 13 | Hunt.io only |
-| 17 other frameworks | 0 | 1 to 8 each | Hunt.io only |
-| **Total** | **171** | **2,800** | about 16 |
-
-*Table 2. Co-located hosts per framework on each engine, using the same Athar rules and open-directory condition. The Censys figures are a point-in-time search; the Hunt.io figures cover 30 days. Part 1's first pass, with favicon rules only, found 90 hosts on Censys on 14 December.*
-
-With the rules and the open-directory titles held equal, two things explain the gap. The first is time. Censys shows each host as it looks at the moment of the search, while Hunt.io's `ip.current` holds every service seen on an IP over the past 30 days. Open directories are often short-lived: an operator starts `python3 -m http.server`, copies a few files and stops it a few hours later. Hunt.io still counts that directory after it has gone, and Censys does not. For the same reason, Hunt.io can count a console and a directory as co-located even if the two were never up at the same moment. The second is port coverage. Many of the Python listeners in the ARTEX result sit on ports such as 18099 and 28488, which no scanner probes on every pass. One smaller factor works against Censys. Its free tier does not accept regular expressions, so Athar's patterns were replaced with case-sensitive matches. The gap does not run only one way, though: NyxStrike and RedCell each had a co-located host on Censys and none on Hunt.io.
-
-Neither number is the true one. Censys is the better guide to what is exposed right now; Hunt.io is the better guide to how widespread the habit is. We did not intersect the two IP sets, so we cannot yet say how many of the Censys hosts Hunt.io also saw.
 
 ## Conclusion
 
@@ -447,7 +423,7 @@ The ARTEX result says the most about why. More than a thousand ARTEX IPs ran Pyt
 
 The deep dive adds a warning about where this goes next. One ARTEX operator's folder held a derivative of a public fork that adds web-shell sessions, tunnelling, a credential store, honeypot detection and a disguise gate written specifically to hide the console from FOFA and Shodan. The habits that made this hunt possible, a recognisable title and an open folder next to it, are exactly what that fork is built to remove. Hunting will have to lean on the parts an agent still cannot hide, such as the scratch web servers it needs to move files and the tools it calls by name.
 
-For hunters the method carries over directly. Any Athar rule can be wrapped in `same_port()` and paired with the open-directory clause, and the result is a short list of attacker infrastructure that is likely to be exposing its own tooling. Running the same rule on more than one engine, and over more than one time window, gives the fuller picture: a point-in-time search shows what is exposed now, and a month of history shows how common the habit is.
+For hunters the method carries over directly. Any Athar rule can be wrapped in `same_port()` and paired with the open-directory clause, and the result is a short list of attacker infrastructure that is likely to be exposing its own tooling. A month of history shows how common the habit is, and the AttackCapture copies show what each directory holds.
 
 ## Sources
 
