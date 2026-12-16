@@ -14,7 +14,7 @@ draft: true
 
 Agentic offensive frameworks (AOFs) are LLM-driven consoles that automate reconnaissance, exploitation and reporting. They are no longer only research projects: ARTEX, for example, has been [used in intrusions against South Korean financial organisations](https://hunt.io/blog/artex-south-korea-bank-infrastructure). Their infrastructure is now observable at internet scale, and so are their operators' mistakes.
 
-Using passive [Censys](https://platform.censys.io) data and console fingerprints from the open-source [Athar](https://github.com/Athar-HQ/Athar) rule collection, we looked for hosts that serve an AOF console and an open directory from the same IP address. A first pass with favicon fingerprints for 13 frameworks found **90 hosts** across five families. A second pass with the same Athar rule selection [Part 2](/blog/leaky-operators-part-2-huntio/) uses on Hunt.io, 42 AOF frameworks, found **171 hosts** across seven families. On the hosts we examined in depth, the exposed directories revealed [tunnelling tools, out-of-band callback listeners, a file named as validated tokens and what is probably a TLS private key](#antifox-an-operators-entire-working-directory-exposed). They also showed [a post-exploitation beacon aimed at Java applications](#artex-one-script-that-profiles-its-victim), [a step-by-step takeover of a Strapi CMS admin panel](#artex-inside-a-strapi-cms-takeover), [a Windows privilege-escalation kit](#cyberstrikeai-a-windows-post-exploitation-kit-on-standby), and [what appears to be a full CyberStrikeAI backup and database dump](#cyberstrikeai-the-whole-platform-up-for-download), mirrored on four hosts.
+Using passive [Censys](https://platform.censys.io) data and console fingerprints from the open-source [Athar](https://github.com/Athar-HQ/Athar) rule collection, we looked for hosts that serve an AOF console and an open directory from the same IP address. A first pass with favicon fingerprints for 13 frameworks found **90 hosts** across five families. A second pass with the same Athar rule selection [Part 2](/blog/leaky-operators-part-2-huntio/) uses on Hunt.io, 42 AOF frameworks, found **171 hosts** across seven families. On the hosts we examined in depth, the exposed directories revealed [tunnelling tools, out-of-band callback listeners, a file named as validated tokens and what is probably a TLS private key](#antifox-an-operators-entire-working-directory-exposed). They also showed [a post-exploitation beacon aimed at Java applications](#artex-one-script-that-profiles-its-victim), [a Windows privilege-escalation kit](#cyberstrikeai-a-windows-post-exploitation-kit-on-standby), and [what appears to be a full CyberStrikeAI backup and database dump](#cyberstrikeai-the-whole-platform-up-for-download), mirrored on four hosts.
 
 **Key judgments**
 
@@ -341,39 +341,13 @@ It is a post-exploitation triage beacon, not malware in the persistent sense. It
 | URL pattern | `http://<C2>:8000/out/<base64>` | Exfiltration of the triage report |
 | Process chain | `java` → `sh` or `bash` → `curl` | Execution after remote code execution |
 
-### ARTEX: inside a Strapi CMS takeover
-
-A second ARTEX host shows what an agent's working directory looks like in the middle of an operation. Its Python listing on port 8000 holds 107 files, and nearly every name maps to a step against the admin panel of a Strapi headless CMS. The same host runs the ARTEX console on port 8787 and a small Python listener for server-side request forgery (SSRF) callbacks on another port.
-
-![Strapi takeover listing, part 1, with template backup, live_prod.log, plugin install and original_state highlighted](/images/blog/lo-p1-figure-13.png)
-
-*Figure 13. The ARTEX CMS-takeover workspace, part 1: admin API reconnaissance and email-template and plugin enumeration.*
-
-| Stage | Example files | What it indicates |
-| --- | --- | --- |
-| Admin API reconnaissance | `api_enum.json`, `admin_bundle.js`, `marketplace_chunk.js`, `superadmin_endpoints.json` | Admin routes mapped from the front-end bundles |
-| Privilege probing | `probe_admin-tokens.json`, `probe_api-tokens.json`, `probe_roles.json`, `probe_users.json`, `me_perms.json` | Testing which tokens, roles and users the session can reach |
-| Password-reset abuse | `reset_headers.txt` to `reset_headers3.txt`, `reset_resp.json` to `reset_resp3.json` | Repeated attempts at the reset flow |
-| Token capture | `admin_jwt.txt`, `sa_jwt.txt`, `sa_tokens.json`, `new_token.json`, `token_hits.json` | Admin and super-admin sessions that appear to have been obtained |
-| Content and plugin enumeration | `p2_content-manager_content-types.json`, `p2_webhooks.json`, `p2_upload.json`, `mk_plugins_install.json` | Mapping what an admin can change, install or upload |
-| Email-template tampering | `email_templates_backup.json`, `put_templates_noop.json`, `put_templates_ssti.json`, `up_users-permissions_email-templates.json` | Server-side template injection through email templates |
-| Rehearsal and rollback | `original_state.json`, `put_noop_resp.json`, `put_empty.json` | Writes tested first, and the original state saved for restoration |
-
-![Strapi takeover listing, part 2, with token probing, the SSTI template write and super-admin tokens highlighted](/images/blog/lo-p1-figure-14.png)
-
-*Figure 14. The ARTEX CMS-takeover workspace, part 2: privilege probing, template writes, password resets and super-admin tokens.*
-
-Read in order, the files form an attack playbook. The agent enumerated the admin API, probed which tokens and roles it could reach, worked the password-reset flow and appears to have captured admin and super-admin JWTs. It then moved to email templates. Strapi's users-permissions email templates have a history of server-side template injection that leads to code execution ([CVE-2023-22621](https://nvd.nist.gov/vuln/detail/CVE-2023-22621), affecting Strapi through 4.5.5), and `put_templates_ssti.json` names that technique directly. Two habits look distinctly agent-driven: writes appear to have been rehearsed with a no-op request first, and the original state was saved before any change, so it could be put back to avoid notice.
-
-We assess with **moderate confidence** that this workspace reflects an intrusion attempt against a production Strapi deployment rather than a lab. A file named `live_prod.log` and the use of super-admin tokens both point to a live target. Files such as `admin_jwt.txt` and `sa_tokens.json` probably hold working credentials for that victim. We did not open them.
-
 ### CyberStrikeAI: a Windows post-exploitation kit on standby
 
 Two files are enough to reconstruct an attack chain. This CyberStrikeAI host keeps its Windows tooling one port away from the console that drives it, ready to be pulled onto a compromised web server.
 
-![CyberStrikeAI listing with JuicyPotato.exe and the ASPX web shell highlighted](/images/blog/lo-p1-figure-15.png)
+![CyberStrikeAI listing with JuicyPotato.exe and the ASPX web shell highlighted](/images/blog/lo-p1-figure-13.png)
 
-*Figure 15. A CyberStrikeAI host staging JuicyPotato.exe and an ASPX web shell on port 8081, beside the console on port 8090 (IP redacted).*
+*Figure 13. A CyberStrikeAI host staging JuicyPotato.exe and an ASPX web shell on port 8081, beside the console on port 8090 (IP redacted).*
 
 The host, on a Beijing data-centre network, serves a two-file listing on port 8081, next to its console on 8090: `JuicyPotato.exe` and `zz_9f3a.aspx`. JuicyPotato is a well-known Windows privilege-escalation tool that abuses service-account token impersonation to reach SYSTEM. The randomly named `.aspx` file is consistent with a web shell staged for IIS. Together they describe a classic chain: plant an ASPX web shell on an IIS server, land as the low-privilege application-pool identity, then run JuicyPotato to escalate to SYSTEM. The Linux host is only the staging point; the targets are probably Windows web servers.
 
@@ -381,9 +355,9 @@ The host, on a Beijing data-centre network, serves a two-file listing on port 80
 
 The most consequential exposure in the dataset is also the simplest listing: two archives, four hosts and no access control of any kind.
 
-![CyberStrikeAI backup listing with the platform archive and database dump highlighted](/images/blog/lo-p1-figure-16.png)
+![CyberStrikeAI backup listing with the platform archive and database dump highlighted](/images/blog/lo-p1-figure-14.png)
 
-*Figure 16. The identical listing served by four CyberStrikeAI hosts: a 148 MB platform backup and a 129 MB database dump (IP and file timestamps redacted).*
+*Figure 14. The identical listing served by four CyberStrikeAI hosts: a 148 MB platform backup and a 129 MB database dump (IP and file timestamps redacted).*
 
 Four CyberStrikeAI hosts in the same /24 on one provider serve an identical `Index of /` listing on port 8899. It holds two files dated 5 December 2026: `csai-<timestamp>.tgz` (148 MB) and `csai-db-<timestamp>.db.gz` (129 MB). The names point to a full CyberStrikeAI installation backup and a dump of its database, both taken on 4 December. The console assets on these hosts carry version strings dated as late as 15 November 2026, for features such as a vulnerability workspace and a domain browser.
 
@@ -399,9 +373,9 @@ host.services.endpoints.http.html_title: "自主渗透测试控制台"
 
 Athar's query browser makes the family explicit. Its ARTEX entry lists AntiFox, OPX and ScopeWeaver as members of the ARTEX family, alongside an ARTEX access gateway and an ARTEX-associated TLS certificate. The family query matches the console title in Chinese, Korean, English, Portuguese, Russian, Japanese and Vietnamese.
 
-![The ARTEX family entry in Athar's query browser](/images/blog/lo-p1-figure-17.png)
+![The ARTEX family entry in Athar's query browser](/images/blog/lo-p1-figure-15.png)
 
-*Figure 17. The ARTEX family entry in Athar's query browser: 16 Censys queries, covering AntiFox, OPX, ScopeWeaver and the console title in seven languages.*
+*Figure 15. The ARTEX family entry in Athar's query browser: 16 Censys queries, covering AntiFox, OPX, ScopeWeaver and the console title in seven languages.*
 
 ## Conclusion
 

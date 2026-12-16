@@ -393,16 +393,6 @@ The disguise gate matters most to hunters. A gated console answers with the ngin
 
 The fork also checks whether its targets are honeypots. `honeydetect/signatures.json` matches the default SSH, FTP, HTTP and MySQL banners and TLS certificates of six open-source honeypots, and each entry cites its source, from the Cowrie and OpenCanary default configs to academic measurement papers and a 360 Quake survey of honeypot fingerprints. According to the README, a match raises the asset's honeypot score. A single signal only reduces interaction, and it takes two to block a direction; the planner is told not to deliver payloads to, brute-force or exploit a suspected honeypot. The same section describes defences against traps built to catch AI agents: injected instructions in target content, tarpits, and attempts to make the agent reveal itself. For defenders the lesson is direct: a honeypot left on its default banner can be recognised by this agent and may see little of what it does, so deception aimed at AOFs needs custom fingerprints.
 
-### CyberStrikeAI: an engagement against one company
-
-The CyberStrikeAI directories in AttackCapture are smaller, but one shows the platform aimed at a single named target. It sits on a cloud host in Southeast Asia and holds 984 files and 111 MB, six of which Hunt.io's scanners flag as malicious.
-
-![CyberStrikeAI engagement folder with target-named rows redacted](/images/blog/lo-p2-figure-20.png)
-
-*Figure 20. A CyberStrikeAI working directory aimed at one company: access tokens, cloud credentials, a mobile-app binary and a brute-force script (rows naming the target are redacted).*
-
-The file names trace an engagement from start to finish. `apk_scan.py`, `apk_urls.txt`, an 83 MB ELF named `app.bin`, its 12.6 MB string dump and a disassembly (`ds.asm`) point to reverse engineering of the target's mobile app. Certificate-transparency pulls and subdomain lists, named after the target, map its internet footprint. `brute.py` sits beside two brute-force result files, also named after the target. Further down, numbered `exp.py`, `exp_url.txt`, `exp1.pdf` to `exp3.pdf` and `env1.pdf` look like repeated tests against a document-export feature, and `aws_creds.xml`, `access_token.txt` and `cookies.txt` sit at the top. Our reading, at **low to moderate confidence** because it rests on names alone, is a server-side request forgery through a PDF renderer that reached the cloud metadata service. We did not open the credential files. The target is a consumer technology company; we have withheld its name.
-
 ### Indicators
 
 As in Part 1, no IP addresses or hostnames of the hosts we found are published, because red teams and researchers run these frameworks too and several of these hosts expose credentials or data that belong to third parties. Nothing that could identify a victim is published: no target names or domains, and nothing from credential or token files, which we did not open. The files that match the public fork are left out, because they would also flag anyone who downloaded it.
