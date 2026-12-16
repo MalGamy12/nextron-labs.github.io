@@ -172,7 +172,7 @@ WHERE (
 
 *Figure 3. PentAGI consoles sharing an IP with a directory listing on Hunt.io: 302 IPs in 30 days.*
 
-Almost every console in the result answers on 8443, PentAGI's default HTTPS port, under the stock `PentAGI` title. That uniformity points to deployments left as the installer set them up, which fits the 22 percent co-location rate: operators who do not change the defaults on the console are unlikely to lock down the scratch web server next to it. Part of the rule rests on PentAGI's own certificate authority and its `pentagi.local` certificate name, which unrelated services are unlikely to carry, so the result holds little noise.
+Almost every console in the result answers on 8443, PentAGI's default HTTPS port, under the stock `PentAGI` title. That uniformity points to deployments left as the installer set them up. One reading is that operators who do not change the defaults on the console are also unlikely to lock down the scratch web server next to it, which would fit the 22 percent co-location rate. Part of the rule rests on PentAGI's own certificate authority and its `pentagi.local` certificate name, which unrelated services are unlikely to carry, so the result holds little noise.
 
 **Hunting query (Hunt.io SQL).** The query below reproduces this result over Hunt.io's default 30-day window. [Run it in Hunt.io ↗](https://portal.hunt.io/sql?sql=SELECT%20ip%2C%20service.port%2C%20html.head.title%20FROM%20ip.current%20WHERE%20%28same_port%28tls.cert.issuer.common_name%20%3D%3D%20%27PentAGI%20CA%27%29%20OR%20same_port%28tls.cert.dns_names%20%3D%3D%20%27pentagi.local%27%29%20OR%20same_port%28favicon.hash.mmh3%20%3D%3D%201567951828%20OR%20favicon.hash.mmh3%20%3D%3D%20535491455%20OR%20favicon.hash.mmh3%20%3D%3D%20-1596753120%29%20OR%20same_port%28favicon.hash.sha256%20%3D%3D%20%272a620e3c5f7b49dfc6f5278352607f7931f8c38ef9d4689908af65538dd95366%27%20OR%20favicon.hash.sha256%20%3D%3D%20%27c3667d36ed782d868a693a16530bd91df49417b6ece9ab63f57a1cacdeebc773%27%20OR%20favicon.hash.sha256%20%3D%3D%20%27ec0eb56172d3c3fd926c7cee40c36624aee63369f3fab227408b5575756232bb%27%29%20OR%20same_port%28html.body.content%20LIKE%20%27%25%2Ffavicon%2Ffavicon-96x96.png%25%27%20AND%20html.body.content%20LIKE%20%27%25%2Ffavicon%2Fsite.webmanifest%25%27%20AND%20html.body.content%20LIKE%20%27%25%2Ffonts%2Finter-regular.woff2%25%27%20AND%20html.head.title%20%3D%3D%20%27PentAGI%27%29%29%20AND%20same_port%28html.head.title%20%3D%3D%20%27Index%20of%20%2F%27%20OR%20html.head.title%20%3D%3D%20%27Directory%20listing%20for%20%2F%27%29&run=true&page=0&size=25&tf=30&tab=results)
 
@@ -198,7 +198,7 @@ WHERE (
 
 *Figure 4. Cairn consoles sharing an IP with a directory listing on Hunt.io: 71 IPs in 30 days.*
 
-The consoles run on port 8000 under the `Cairn` title. A few rows in the full result carry no page title at all and were matched through the certificate or favicon clauses, so those IPs deserve a second look before they are counted as Cairn. Even allowing for that, Cairn shows how many short-lived hosts a month-long window collects for a small family whose hosts come and go quickly.
+The consoles run on port 8000 under the `Cairn` title. A few rows in the full result carry no page title at all and were matched through the certificate or favicon clauses, so those IPs deserve a second look before they are counted as Cairn.
 
 **Hunting query (Hunt.io SQL).** The query below reproduces this result over Hunt.io's default 30-day window. [Run it in Hunt.io ↗](https://portal.hunt.io/sql?sql=SELECT%20ip%2C%20service.port%2C%20html.head.title%20FROM%20ip.current%20WHERE%20%28same_port%28html.body.content%20LIKE%20%27%25x-data%3D%22cairnApp%28%29%22%25%27%29%20OR%20same_port%28tls.cert.subject.common_name%20LIKE%20%27%25Cairn%20auto-generated%20TLS%20certificate%25%27%29%20OR%20same_port%28tls.cert.subject.organization%20%3D%3D%20%27Cairn%20Platform%27%29%20OR%20same_port%28html.body.content%20LIKE%20%27%25%2Fstatic%2Ffavicon.svg%25%27%20AND%20html.body.content%20LIKE%20%27%25%2Fstatic%2Fvendor%2Fcytoscape-klay.js%25%27%20AND%20html.head.title%20%3D%3D%20%27Cairn%27%29%20OR%20same_port%28favicon.hash.mmh3%20%3D%3D%20762324858%29%20OR%20same_port%28html.head.title%20%3D%3D%20%27%E8%A1%8D%E8%BF%B9%20%C2%B7%20%E8%87%AA%E4%B8%BB%E6%8E%A2%E7%B4%A2%E5%B7%A5%E4%BD%9C%E5%8F%B0%27%20OR%20html.head.title%20%3D%3D%20%27%E8%A1%8D%E8%BF%B9%20%C2%B7%20%E6%84%8F%E5%9B%BE%E9%A9%B1%E5%8A%A8%E6%8E%A8%E7%90%86%E5%B7%A5%E4%BD%9C%E5%8F%B0%27%29%29%20AND%20same_port%28html.head.title%20%3D%3D%20%27Index%20of%20%2F%27%20OR%20html.head.title%20%3D%3D%20%27Directory%20listing%20for%20%2F%27%29&run=true&page=0&size=25&tf=30&tab=results)
 
@@ -301,7 +301,7 @@ The AttackCapture overview puts the SQL results in context. Over the month Hunt.
 
 ![AttackCapture listing filtered to ARTEX](/images/blog/lo-p2-figure-09.png)
 
-*Figure 9. The ARTEX-tagged directories in AttackCapture, newest first: the listing view counted 2,743 in 30 days (the overview, captured separately, 2,744), one of them holding 536 MB.*
+*Figure 9. The ARTEX-tagged directories in AttackCapture, newest first: 2,743 listings in 30 days, one of them holding 536 MB.*
 
 The listing shows two operating styles. Most ARTEX directories are tiny, two or three files and a few kilobytes, which is the single-payload staging server Part 1 found serving `fj.sh`. A few are enormous. One host on a Hong Kong provider ran six separate listings at once, on ports 9113, 9139, 9171, 9177, 9183 and 28060, which fits an agent that starts a fresh listener for each task. The largest entry, on port 18080 of a Los Angeles VPS, is the subject of the next section.
 
@@ -366,7 +366,7 @@ Much of it is not private code. The folder holds a derivative of the public fork
 
 *Figure 16. The ARTEX-laowei-ours source tree, with the C2, guard, honeypot-detection, intercept, licensing, LLM-pool and MCP packages highlighted.*
 
-The package names alone sketch the product: `agent/` and `llmpool/` for the model side, `c2/`, `tunnel/`, `session/` and `stage/` for post-exploitation, `guard/` and `intercept/` for scope control, `honeydetect/` for honeypot detection, `mcpx/` and `mcphttp/` for tool integration, and `licensing/`, `packaging/` and `selfupdate/` for shipping it as a product. The `licensing/` folder holds `priv.key` and `pub.key`. We did not open them, but a licence-signing private key in a public folder would let anyone mint licences for this build.
+The package names alone sketch the product: `agent/` and `llmpool/` for the model side, `c2/`, `tunnel/`, `session/` and `stage/` for post-exploitation, `guard/` and `intercept/` for scope control, `honeydetect/` for honeypot detection, `mcpx/` and `mcphttp/` for tool integration, and `licensing/`, `packaging/` and `selfupdate/` for shipping it as a product. The `licensing/` folder holds `priv.key` and `pub.key`. We did not open them, but if `priv.key` is the licence-signing key, anyone who downloads it could mint licences for this build.
 
 ![Design documents at the root of the ARTEX fork](/images/blog/lo-p2-figure-17.png)
 
