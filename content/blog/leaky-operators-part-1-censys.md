@@ -341,6 +341,8 @@ It is a post-exploitation triage beacon, not malware in the persistent sense. It
 | URL pattern | `http://<C2>:8000/out/<base64>` | Exfiltration of the triage report |
 | Process chain | `java` → `sh` or `bash` → `curl` | Execution after remote code execution |
 
+On another ARTEX host, the file names traced an attempt to take over the admin panel of a content management system, from mapping its API to what appear to be captured admin sessions. Some writes seem to have been rehearsed with harmless requests first, and the original state was saved so it could be restored. We leave out the details because the target appeared to be a live system.
+
 ### CyberStrikeAI: a Windows post-exploitation kit on standby
 
 Two files are enough to reconstruct an attack chain. This CyberStrikeAI host keeps its Windows tooling one port away from the console that drives it, ready to be pulled onto a compromised web server.
@@ -409,5 +411,4 @@ The open-directory clause from the methodology section is added to every fingerp
 - [Athar query browser, offensive tools on Censys](https://athar-hq.github.io/Athar/#t=censys&c=offensive-tool)
 - [Censys: Open Directory Data and Threats](https://docs.censys.com/docs/platform-open-directory-data-threats)
 - [Hunt.io: ARTEX infrastructure in the South Korean financial-sector intrusions](https://hunt.io/blog/artex-south-korea-bank-infrastructure)
-- [NVD: CVE-2023-22621](https://nvd.nist.gov/vuln/detail/CVE-2023-22621)
 - Censys Platform search results and stored host records, collected 14 to 16 December 2026
