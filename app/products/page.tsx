@@ -3,8 +3,8 @@ import type { Metadata } from "next"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { PageBackdrop } from "@/components/page-backdrop"
 import { Reveal } from "@/components/fx/reveal"
+import { CoverageMap } from "@/components/products/coverage-map"
 import { CoverageTimeline } from "@/components/products/coverage-timeline"
-import { ProductIndex } from "@/components/products/product-index"
 import { ProductSection } from "@/components/products/product-section"
 import { FREE_EDITIONS, PRODUCTS } from "@/lib/products"
 import { COMPANY_URL } from "@/lib/site"
@@ -44,24 +44,20 @@ export default function ProductsPage() {
     <div className="relative isolate">
       <PageBackdrop position="50% 24%" />
 
-      {/* ───────────── Intro and index ───────────── */}
-      <div className="mx-auto grid max-w-[75rem] items-center gap-x-14 gap-y-12 px-6 pb-24 pt-32 sm:pt-36 lg:grid-cols-[1fr_1.1fr] lg:pt-44">
-        <header>
+      {/* ───────────── Intro and coverage map ───────────── */}
+      <div className="mx-auto max-w-[75rem] px-6 pb-24 pt-32 sm:pt-36 lg:pt-40">
+        <header className="grid gap-x-16 gap-y-7 lg:grid-cols-[1.15fr_1fr] lg:items-end">
           <h1 className="rise font-serif text-5xl leading-[0.95] tracking-tight text-[var(--color-text-primary)] sm:text-7xl">
             Find what your EDR <span className="text-sheen italic">didn&apos;t see</span>
           </h1>
-          <p
-            className="rise mt-7 max-w-xl text-lg leading-relaxed text-[var(--color-text-secondary)]"
-            style={delay(100)}
-          >
+          <p className="rise max-w-xl text-lg leading-relaxed text-[var(--color-text-secondary)]" style={delay(100)}>
             The tools in this lab are free. They grew around the products we build at Nextron Systems: scanners, an
-            endpoint agent and rule feeds that look for traces of attackers. This page explains what each product does,
-            where it runs and what people often get wrong about it.
+            endpoint agent and rule feeds that look for traces of attackers. The map shows where your security stack
+            looks today, and which product covers the rest.
           </p>
         </header>
-        <div className="rise" style={delay(200)}>
-          <p className="mb-4 text-lg text-[var(--color-text-primary)]">Where do you need to look?</p>
-          <ProductIndex />
+        <div className="rise mt-12 lg:mt-14" style={delay(200)}>
+          <CoverageMap />
         </div>
       </div>
 
