@@ -7,19 +7,28 @@
 :root,
 .dark {
   /* Surfaces */
-  --color-background-deep: #060a0a;
-  --color-background-light: #0c1313;
-  --color-panel: #0f1817;
-  --color-panel-raised: #132020;
-  --color-border: rgba(170, 230, 210, 0.09);
-  --color-border-strong: rgba(170, 230, 210, 0.18);
+  --color-background-deep: #080a0a;
+  --color-background-light: #0e1111;
+  --color-panel: #121515;
+  --color-panel-raised: #181c1c;
+  --color-border: rgba(255, 255, 255, 0.085);
+  --color-border-strong: rgba(255, 255, 255, 0.17);
 
   /* Text */
-  --color-text-primary: #e9f1ee;
-  --color-text-secondary: #a2b4ae;
-  --color-text-muted: #6f837d;
+  --color-text-primary: #f3f2ec;
+  --color-text-secondary: #b4b6b0;
+  --color-text-muted: #82857f;
 
-  /* Accent – the green glow from the artwork */
+  /* Highlight – the yellow of the halo in the artwork. Marks what matters on a page: main buttons, links,
+     active filters, section labels, the italic word in big headlines and hits in the product diagrams.
+     Keep it to a few spots per screen. */
+  --color-highlight: #f4d35e;
+  --color-highlight-light: #fff3c4;
+  --color-highlight-ink: #171204;
+  --color-highlight-glow: rgba(244, 211, 94, 0.3);
+  --color-highlight-soft: rgba(244, 211, 94, 0.08);
+
+  /* Accent – the green glow from the artwork. Brand color: logo, glow, icons, surfaces */
   --color-accent: #8ee8d0;
   --color-accent-strong: #5fd4b0;
   --color-accent-deep: #1f6b57;
@@ -27,24 +36,24 @@
   --color-accent-soft: rgba(142, 232, 208, 0.08);
 
   /* shadcn tokens */
-  --background: #060a0a;
-  --foreground: #e9f1ee;
-  --card: #0f1817;
-  --card-foreground: #e9f1ee;
-  --popover: #0f1817;
-  --popover-foreground: #e9f1ee;
+  --background: #080a0a;
+  --foreground: #f3f2ec;
+  --card: #121515;
+  --card-foreground: #f3f2ec;
+  --popover: #121515;
+  --popover-foreground: #f3f2ec;
   --primary: #8ee8d0;
-  --primary-foreground: #060a0a;
-  --secondary: #0c1313;
-  --secondary-foreground: #e9f1ee;
-  --muted: #0c1313;
-  --muted-foreground: #6f837d;
+  --primary-foreground: #080a0a;
+  --secondary: #0e1111;
+  --secondary-foreground: #f3f2ec;
+  --muted: #0e1111;
+  --muted-foreground: #82857f;
   --accent: #8ee8d0;
-  --accent-foreground: #060a0a;
+  --accent-foreground: #080a0a;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: rgba(170, 230, 210, 0.09);
-  --input: rgba(170, 230, 210, 0.12);
+  --border: rgba(255, 255, 255, 0.085);
+  --input: rgba(255, 255, 255, 0.11);
   --ring: #8ee8d0;
   --chart-1: #8ee8d0;
   --chart-2: #5fd4b0;
@@ -52,13 +61,13 @@
   --chart-4: #c9e7a1;
   --chart-5: #6fb5d4;
   --radius: 0.75rem;
-  --sidebar: #0c1313;
-  --sidebar-foreground: #e9f1ee;
+  --sidebar: #0e1111;
+  --sidebar-foreground: #f3f2ec;
   --sidebar-primary: #8ee8d0;
-  --sidebar-primary-foreground: #060a0a;
-  --sidebar-accent: #132020;
-  --sidebar-accent-foreground: #e9f1ee;
-  --sidebar-border: rgba(170, 230, 210, 0.09);
+  --sidebar-primary-foreground: #080a0a;
+  --sidebar-accent: #181c1c;
+  --sidebar-accent-foreground: #f3f2ec;
+  --sidebar-border: rgba(255, 255, 255, 0.085);
   --sidebar-ring: #8ee8d0;
 }
 
@@ -125,7 +134,7 @@
     font-feature-settings: "ss01", "cv11";
   }
   ::selection {
-    background: rgba(142, 232, 208, 0.28);
+    background: rgba(244, 211, 94, 0.3);
     color: #fff;
   }
 
@@ -137,12 +146,12 @@
     background: var(--color-background-deep);
   }
   ::-webkit-scrollbar-thumb {
-    background: #1b2826;
+    background: #232727;
     border-radius: 999px;
     border: 2px solid var(--color-background-deep);
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #2a3b38;
+    background: #343939;
   }
 }
 
@@ -164,11 +173,11 @@
 .text-sheen {
   background: linear-gradient(
     100deg,
-    #e9f1ee 0%,
-    #8ee8d0 30%,
-    #d8fff3 45%,
-    #8ee8d0 60%,
-    #e9f1ee 100%
+    var(--color-highlight) 0%,
+    var(--color-highlight) 35%,
+    var(--color-highlight-light) 45%,
+    var(--color-highlight) 55%,
+    var(--color-highlight) 100%
   );
   background-size: 250% 100%;
   -webkit-background-clip: text;
@@ -268,14 +277,15 @@
   color: var(--color-text-primary);
   font-weight: 600;
 }
+/* Posts can have many links in one paragraph, so only the underline is yellow there */
 .prose-lab a {
-  color: var(--color-accent);
+  color: var(--color-text-primary);
   text-decoration: underline;
-  text-decoration-color: rgba(142, 232, 208, 0.35);
+  text-decoration-color: var(--color-highlight);
   text-underline-offset: 3px;
 }
 .prose-lab a:hover {
-  text-decoration-color: var(--color-accent);
+  color: var(--color-highlight);
 }
 .prose-lab ul {
   list-style: none;
@@ -314,7 +324,7 @@
 }
 .prose-lab pre {
   font-size: 0.85rem;
-  background: #081010;
+  background: #0b0e0e;
   border: 1px solid var(--color-border);
   padding: 1rem 1.25rem;
   border-radius: 12px;
@@ -405,7 +415,7 @@
   color: #c9e7a1;
 }
 .prose-post :is(.hljs-number, .hljs-symbol, .hljs-bullet, .hljs-variable) {
-  color: #f0cf95;
+  color: var(--color-highlight);
 }
 .prose-post :is(.hljs-attr, .hljs-attribute, .hljs-built_in, .hljs-type, .hljs-name) {
   color: #8fc9e6;

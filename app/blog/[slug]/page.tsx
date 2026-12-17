@@ -47,7 +47,7 @@ export default async function PostPage({ params }: PostPageProps) {
       <div className="mx-auto max-w-3xl px-4 pb-12 pt-32 sm:px-6">
         <Link
           href="/blog"
-          className="rise group inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-black/40 px-3.5 py-1.5 text-sm text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-accent)]/40 hover:text-[var(--color-accent)]"
+          className="rise group inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-black/40 px-3.5 py-1.5 text-sm text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-highlight)]/40 hover:text-[var(--color-highlight)]"
         >
           <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
           All posts
@@ -57,7 +57,7 @@ export default async function PostPage({ params }: PostPageProps) {
           <p className="rise font-mono text-xs text-[var(--color-text-muted)]" style={delay(60)}>
             <time dateTime={post.date}>{formatDay(post.date)}</time>
             {post.author && ` · ${post.author}`} · {post.readingMinutes} min read
-            {post.draft && <span className="text-[var(--color-accent)]"> · Draft, not published</span>}
+            {post.draft && <span className="text-[var(--color-highlight)]"> · Draft, not published</span>}
           </p>
           <h1
             className="rise mt-4 font-serif text-4xl leading-[1.05] tracking-tight text-[var(--color-text-primary)] sm:text-6xl"

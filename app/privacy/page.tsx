@@ -37,7 +37,7 @@ export default function PrivacyPage() {
               E-mail:{" "}
               <a
                 href="mailto:data.protection@nextron-systems.com"
-                className="text-[var(--color-accent)] hover:underline"
+                className="text-[var(--color-highlight)] hover:underline"
               >
                 data.protection@nextron-systems.com
               </a>
@@ -101,7 +101,7 @@ export default function PrivacyPage() {
             You can withdraw your consent to the sending of the newsletter at any time and unsubscribe from the
             newsletter. You can declare the withdrawal by clicking on the link provided in every newsletter email or by
             sending an email to{" "}
-            <a href="mailto:data.protection@nextron-systems.com" className="text-[var(--color-accent)] hover:underline">
+            <a href="mailto:data.protection@nextron-systems.com" className="text-[var(--color-highlight)] hover:underline">
               data.protection@nextron-systems.com
             </a>
             .

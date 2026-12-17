@@ -61,7 +61,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
       <div className="mx-auto max-w-6xl px-4 pb-12 pt-32 sm:px-6">
         <Link
           href="/projects"
-          className="rise group inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-black/40 px-3.5 py-1.5 text-sm text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-accent)]/40 hover:text-[var(--color-accent)]"
+          className="rise group inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-black/40 px-3.5 py-1.5 text-sm text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-highlight)]/40 hover:text-[var(--color-highlight)]"
         >
           <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
           All projects
@@ -70,7 +70,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
         {/* Header */}
         <header className="mt-10 grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:items-end">
           <div>
-            <p className="rise font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--color-accent)]" style={delay(60)}>
+            <p className="rise font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--color-highlight)]" style={delay(60)}>
               {project.category}
               {project.org && <span className="text-[var(--color-text-muted)]"> · {project.org}</span>}
             </p>
@@ -91,7 +91,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full bg-[var(--color-accent)] px-5 py-3 text-sm font-medium text-[#04110d] shadow-[0_0_40px_-5px_var(--color-accent-glow)] transition-all hover:shadow-[0_0_50px_0_var(--color-accent-glow)]"
+                className="group inline-flex items-center gap-2 rounded-full bg-[var(--color-highlight)] px-5 py-3 text-sm font-medium text-[var(--color-highlight-ink)] shadow-[0_0_40px_-5px_var(--color-highlight-glow)] transition-all hover:shadow-[0_0_50px_0_var(--color-highlight-glow)]"
               >
                 <Github className="h-4 w-4" />
                 View on GitHub
@@ -103,7 +103,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
                 href={project.docs}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border-strong)] px-5 py-3 text-sm text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)]"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border-strong)] px-5 py-3 text-sm text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-highlight)]/50 hover:text-[var(--color-highlight)]"
               >
                 <BookOpen className="h-4 w-4" />
                 {project.docsLabel ?? "Documentation"}
@@ -116,7 +116,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
         <Reveal className="mt-14">
           <div className="relative">
             <div className="absolute -inset-y-8 inset-x-0 -z-10 rounded-[3rem] sm:-inset-x-10 bg-[radial-gradient(ellipse_at_center,rgba(142,232,208,0.16),transparent_65%)] blur-2xl" />
-            <div className="overflow-hidden rounded-2xl border border-[var(--color-border-strong)] bg-[#050909] shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)]">
+            <div className="overflow-hidden rounded-2xl border border-[var(--color-border-strong)] bg-[#080a0a] shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)]">
               <div className="flex items-center gap-3 border-b border-[var(--color-border)] bg-white/[0.02] px-4 py-3">
                 <div className="flex gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-white/10" />
@@ -174,7 +174,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group mt-8 inline-flex items-center gap-2 text-sm text-[var(--color-accent)]"
+                className="group mt-8 inline-flex items-center gap-2 text-sm text-[var(--color-highlight)]"
               >
                 Read the full README on GitHub
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -205,7 +205,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
                       <Link
                         key={tag}
                         href={`/projects?q=${encodeURIComponent(tag)}`}
-                        className="rounded-full border border-[var(--color-border)] px-3 py-1 font-mono text-xs text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-accent)]/40 hover:text-[var(--color-accent)]"
+                        className="rounded-full border border-[var(--color-border)] px-3 py-1 font-mono text-xs text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-highlight)]/40 hover:text-[var(--color-highlight)]"
                       >
                         #{tag}
                       </Link>
@@ -223,12 +223,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
             <Reveal>
               <div className="mb-8 flex items-end justify-between border-b border-[var(--color-border)] pb-4">
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--color-accent)]">Keep exploring</p>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--color-highlight)]">Keep exploring</p>
                   <h2 className="mt-2 font-serif text-3xl tracking-tight text-[var(--color-text-primary)] sm:text-4xl">
                     Related projects
                   </h2>
                 </div>
-                <Link href="/projects" className="text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]">
+                <Link href="/projects" className="text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-highlight)]">
                   View all
                 </Link>
               </div>

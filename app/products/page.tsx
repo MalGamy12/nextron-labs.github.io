@@ -136,7 +136,7 @@ export default function ProductsPage() {
               href={`${COMPANY_URL}/2026/06/19/oss-artifact-scanning-at-scale/`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group mt-10 inline-flex items-center gap-2 text-[15px] text-[var(--color-accent)]"
+              className="group mt-10 inline-flex items-center gap-2 text-[15px] text-[var(--color-highlight)]"
             >
               How the pipeline works
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -160,7 +160,7 @@ export default function ProductsPage() {
               href={`${COMPANY_URL}/get-started/`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group mt-9 inline-flex items-center gap-2 rounded-full bg-[var(--color-accent)] px-6 py-3.5 text-sm font-medium text-[#04110d] shadow-[0_0_50px_-8px_var(--color-accent-glow)] transition-all duration-300 hover:shadow-[0_0_60px_0_var(--color-accent-glow)]"
+              className="group mt-9 inline-flex items-center gap-2 rounded-full bg-[var(--color-highlight)] px-6 py-3.5 text-sm font-medium text-[var(--color-highlight-ink)] shadow-[0_0_50px_-8px_var(--color-highlight-glow)] transition-all duration-300 hover:shadow-[0_0_60px_0_var(--color-highlight-glow)]"
             >
               Ask for a full version
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -177,12 +177,12 @@ export default function ProductsPage() {
                     className="group flex items-center justify-between gap-6 py-6"
                   >
                     <span>
-                      <span className="block font-serif text-3xl text-[var(--color-text-primary)] transition-colors group-hover:text-[var(--color-accent)]">
+                      <span className="block font-serif text-3xl text-[var(--color-text-primary)] transition-colors group-hover:text-[var(--color-highlight)]">
                         {edition.name}
                       </span>
                       <span className="mt-1 block text-[var(--color-text-secondary)]">{edition.text}</span>
                     </span>
-                    <ArrowUpRight className="h-5 w-5 shrink-0 text-[var(--color-text-muted)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--color-accent)]" />
+                    <ArrowUpRight className="h-5 w-5 shrink-0 text-[var(--color-text-muted)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--color-highlight)]" />
                   </a>
                 </li>
               ))}

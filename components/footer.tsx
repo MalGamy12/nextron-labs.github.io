@@ -51,7 +51,7 @@ export function Footer() {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group inline-flex items-center gap-1 text-sm text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-accent)]"
+                      className="group inline-flex items-center gap-1 text-sm text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-highlight)]"
                     >
                       {link.label}
                       <ArrowUpRight className="h-3 w-3 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
@@ -59,7 +59,7 @@ export function Footer() {
                   ) : (
                     <Link
                       href={link.href}
-                      className="text-sm text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-accent)]"
+                      className="text-sm text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-highlight)]"
                     >
                       {link.label}
                     </Link>

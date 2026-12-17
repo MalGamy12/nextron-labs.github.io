@@ -82,7 +82,7 @@ export function ProjectExplorer({ projects, categories }: ProjectExplorerProps) 
   return (
     <div>
       {/* Toolbar */}
-      <div className="sticky top-24 z-30 -mx-2 mb-12 rounded-2xl border border-[var(--color-border)] bg-[#081010]/75 p-2 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl">
+      <div className="sticky top-24 z-30 -mx-2 mb-12 rounded-2xl border border-[var(--color-border)] bg-[#0b0e0e]/75 p-2 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl">
         <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
           <label className="relative lg:w-60 lg:flex-none">
             <span className="sr-only">Search projects</span>
@@ -187,7 +187,7 @@ export function ProjectExplorer({ projects, categories }: ProjectExplorerProps) 
                 setQuery("")
                 setCategory(null)
               }}
-              className="mt-6 rounded-full border border-[var(--color-border-strong)] px-4 py-2 text-sm text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)]"
+              className="mt-6 rounded-full border border-[var(--color-border-strong)] px-4 py-2 text-sm text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-highlight)]/50 hover:text-[var(--color-highlight)]"
             >
               Reset filters
             </button>
@@ -206,12 +206,12 @@ function Chip({ active, onClick, label, count }: { active: boolean; onClick: () 
       aria-pressed={active}
       className={`flex h-10 shrink-0 items-center gap-1.5 rounded-xl px-3 text-sm transition-all duration-300 ${
         active
-          ? "bg-[var(--color-accent)] text-[#04110d] shadow-[0_0_24px_var(--color-accent-glow)]"
+          ? "bg-[var(--color-highlight)] text-[var(--color-highlight-ink)] shadow-[0_0_24px_var(--color-highlight-glow)]"
           : "text-[var(--color-text-secondary)] hover:bg-white/[0.04] hover:text-[var(--color-text-primary)]"
       }`}
     >
       {label}
-      <span className={`font-mono text-[10px] ${active ? "text-[#04110d]/60" : "text-[var(--color-text-muted)]"}`}>{count}</span>
+      <span className={`font-mono text-[10px] ${active ? "text-[var(--color-highlight-ink)]/60" : "text-[var(--color-text-muted)]"}`}>{count}</span>
     </button>
   )
 }
@@ -220,7 +220,7 @@ function SectionHeading({ id, eyebrow, title, count }: { id: string; eyebrow: st
   return (
     <div className="mb-8 flex items-end justify-between gap-4 border-b border-[var(--color-border)] pb-4">
       <div>
-        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--color-accent)]">{eyebrow}</p>
+        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--color-highlight)]">{eyebrow}</p>
         <h2 id={id} className="mt-2 font-serif text-3xl tracking-tight text-[var(--color-text-primary)] sm:text-4xl">
           {title}
         </h2>

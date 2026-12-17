@@ -63,7 +63,7 @@ export function ProjectGallery({ images, name }: { images: GalleryImage[]; name:
                 type="button"
                 onClick={() => open(i)}
                 aria-label={`Open screenshot: ${image.caption ?? `${name} ${i + 1}`}`}
-                className="relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-[var(--color-border)] bg-[#050909] transition-colors hover:border-[var(--color-accent)]/50 focus-visible:border-[var(--color-accent)] focus-visible:outline-none"
+                className="relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-[var(--color-border)] bg-[#080a0a] transition-colors hover:border-[var(--color-highlight)]/50 focus-visible:border-[var(--color-highlight)] focus-visible:outline-none"
               >
                 <Image
                   src={image.src}
@@ -124,7 +124,7 @@ export function ProjectGallery({ images, name }: { images: GalleryImage[]; name:
           type="button"
           onClick={close}
           aria-label="Close"
-          className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-border-strong)] bg-black/60 transition-colors hover:border-[var(--color-accent)]/60 hover:text-[var(--color-accent)]"
+          className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-border-strong)] bg-black/60 transition-colors hover:border-[var(--color-highlight)]/60 hover:text-[var(--color-highlight)]"
         >
           <X className="h-4 w-4" />
         </button>
@@ -134,7 +134,7 @@ export function ProjectGallery({ images, name }: { images: GalleryImage[]; name:
               type="button"
               onClick={() => step(-1)}
               aria-label="Previous screenshot"
-              className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--color-border-strong)] bg-black/60 transition-colors hover:border-[var(--color-accent)]/60 hover:text-[var(--color-accent)]"
+              className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--color-border-strong)] bg-black/60 transition-colors hover:border-[var(--color-highlight)]/60 hover:text-[var(--color-highlight)]"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -142,7 +142,7 @@ export function ProjectGallery({ images, name }: { images: GalleryImage[]; name:
               type="button"
               onClick={() => step(1)}
               aria-label="Next screenshot"
-              className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--color-border-strong)] bg-black/60 transition-colors hover:border-[var(--color-accent)]/60 hover:text-[var(--color-accent)]"
+              className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--color-border-strong)] bg-black/60 transition-colors hover:border-[var(--color-highlight)]/60 hover:text-[var(--color-highlight)]"
             >
               <ChevronRight className="h-5 w-5" />
             </button>

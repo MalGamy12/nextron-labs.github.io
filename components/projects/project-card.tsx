@@ -40,7 +40,7 @@ function Badges({ project }: { project: ProjectSummary }) {
       </span>
       {stars && project.stars! > 0 && (
         <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-black/65 px-2.5 py-1 font-mono text-[11px] text-[var(--color-text-primary)]">
-          <Star className="h-3 w-3 fill-[var(--color-accent)] text-[var(--color-accent)]" />
+          <Star className="h-3 w-3 fill-[var(--color-highlight)] text-[var(--color-highlight)]" />
           {stars}
         </span>
       )}
@@ -56,7 +56,7 @@ function GithubButton({ project }: { project: ProjectSummary }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${project.name} on GitHub`}
-      className="relative z-[4] flex h-8 w-8 items-center justify-center rounded-full border border-[var(--color-border)] text-[var(--color-text-muted)] transition-all duration-300 hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)]"
+      className="relative z-[4] flex h-8 w-8 items-center justify-center rounded-full border border-[var(--color-border)] text-[var(--color-text-muted)] transition-all duration-300 hover:border-[var(--color-highlight)]/50 hover:text-[var(--color-highlight)]"
     >
       <Github className="h-3.5 w-3.5" />
     </a>
@@ -70,11 +70,11 @@ export function ProjectCard({ project, variant = "default", priority = false }: 
         <Link href={`/projects/${project.id}`} className="absolute inset-0 z-[3]" aria-label={`Learn more about ${project.name}`} />
         <div className="absolute inset-0">
           <ProjectMedia project={project} sizes="(min-width: 1024px) 66vw, 100vw" priority={priority} />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#050909] from-20% via-[#050909]/85 via-50% to-[#050909]/10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#080a0a] from-20% via-[#080a0a]/85 via-50% to-[#080a0a]/10" />
         </div>
         <Badges project={project} />
         <div className="relative z-[2] flex h-full flex-col justify-end gap-4 p-6 sm:p-8">
-          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-accent)]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-highlight)]">
             Featured
           </span>
           <h3 className="font-serif text-4xl leading-none tracking-tight text-[var(--color-text-primary)] sm:text-5xl">
@@ -85,7 +85,7 @@ export function ProjectCard({ project, variant = "default", priority = false }: 
             <Meta project={project} />
             <div className="flex items-center gap-2">
               <GithubButton project={project} />
-              <span className="flex h-8 items-center gap-1.5 rounded-full bg-[var(--color-accent)] px-3.5 text-xs font-medium text-[#04110d] transition-transform duration-300 group-hover:translate-x-0.5">
+              <span className="flex h-8 items-center gap-1.5 rounded-full bg-[var(--color-highlight)] px-3.5 text-xs font-medium text-[var(--color-highlight-ink)] transition-transform duration-300 group-hover:translate-x-0.5">
                 Details
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </span>
@@ -106,10 +106,10 @@ export function ProjectCard({ project, variant = "default", priority = false }: 
       </div>
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-start justify-between gap-3">
-          <h3 className="text-[17px] font-medium tracking-tight text-[var(--color-text-primary)] transition-colors group-hover:text-[var(--color-accent)]">
+          <h3 className="text-[17px] font-medium tracking-tight text-[var(--color-text-primary)] transition-colors group-hover:text-[var(--color-highlight)]">
             {project.name}
           </h3>
-          <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-text-muted)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--color-accent)]" />
+          <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-text-muted)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--color-highlight)]" />
         </div>
         <p className="line-clamp-6 text-sm leading-relaxed text-[var(--color-text-secondary)]">
           {project.description || "Open-source project from the Nextron Research team."}

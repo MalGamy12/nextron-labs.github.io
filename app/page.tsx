@@ -89,8 +89,8 @@ export default function HomePage() {
           <div className="max-w-2xl">
             <p className="rise inline-flex items-center gap-2.5 rounded-full border border-[var(--color-border-strong)] bg-black/50 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--color-text-secondary)]">
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--color-accent)] opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--color-accent)]" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--color-highlight)] opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--color-highlight)]" />
               </span>
               Nextron Research Team
             </p>
@@ -115,7 +115,7 @@ export default function HomePage() {
             <div className="rise mt-10 flex flex-wrap items-center gap-3" style={delay(400)}>
               <Link
                 href="/projects"
-                className="group inline-flex items-center gap-2 rounded-full bg-[var(--color-accent)] px-6 py-3.5 text-sm font-medium text-[#04110d] shadow-[0_0_50px_-8px_var(--color-accent-glow)] transition-all duration-300 hover:shadow-[0_0_60px_0_var(--color-accent-glow)]"
+                className="group inline-flex items-center gap-2 rounded-full bg-[var(--color-highlight)] px-6 py-3.5 text-sm font-medium text-[var(--color-highlight-ink)] shadow-[0_0_50px_-8px_var(--color-highlight-glow)] transition-all duration-300 hover:shadow-[0_0_60px_0_var(--color-highlight-glow)]"
               >
                 Explore {stats.count} projects
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -124,7 +124,7 @@ export default function HomePage() {
                 href={GITHUB_ORGS[1].href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border-strong)] bg-black/45 px-6 py-3.5 text-sm text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)]"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border-strong)] bg-black/45 px-6 py-3.5 text-sm text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-highlight)]/50 hover:text-[var(--color-highlight)]"
               >
                 GitHub
                 <ArrowUpRight className="h-4 w-4" />
@@ -154,7 +154,7 @@ export default function HomePage() {
         <a
           href="#about"
           aria-label="Scroll to about"
-          className="rise absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-accent)] md:flex"
+          className="rise absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-highlight)] md:flex"
           style={delay(900)}
         >
           <span className="font-mono text-[10px] uppercase tracking-[0.3em]">Scroll</span>
@@ -180,7 +180,7 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-6xl items-center gap-16 lg:grid-cols-[1.15fr_1fr]">
           <div>
             <Reveal>
-              <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--color-accent)]">About</p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--color-highlight)]">About</p>
               <h2 className="mt-5 font-serif text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
                 A workshop,
                 <br />
@@ -200,10 +200,10 @@ export default function HomePage() {
                   sometimes a script that solves one very specific problem.
                 </p>
                 <p className="text-[15px] text-[var(--color-text-muted)]">
-                  These are not commercial products and they don&apos;t go through the release and QA process of our
+                  These are not commercial products and they don&apos;t go through the release and QA process of our{" "}
                   <Link
                     href="/products"
-                    className="text-[var(--color-text-secondary)] underline decoration-[var(--color-border-strong)] underline-offset-4 transition-colors hover:text-[var(--color-accent)]"
+                    className="text-[var(--color-text-secondary)] underline decoration-[var(--color-border-strong)] underline-offset-4 transition-colors hover:text-[var(--color-highlight)]"
                   >
                     main products
                   </Link>
@@ -274,7 +274,7 @@ export default function HomePage() {
           <Reveal>
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--color-accent)]">
+                <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--color-highlight)]">
                   What you&apos;ll find
                 </p>
                 <h2 className="mt-5 font-serif text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
@@ -295,17 +295,17 @@ export default function HomePage() {
                   className="group relative flex h-full min-h-[240px] flex-col bg-[var(--color-background-deep)] p-7 transition-colors duration-500 hover:bg-[var(--color-panel)]"
                 >
                   <div className="flex items-baseline justify-between">
-                    <span className="font-serif text-5xl text-[var(--color-text-primary)] transition-colors group-hover:text-[var(--color-accent)]">
+                    <span className="font-serif text-5xl text-[var(--color-text-primary)] transition-colors group-hover:text-[var(--color-highlight)]">
                       {String(category.count).padStart(2, "0")}
                     </span>
-                    <ArrowUpRight className="h-4 w-4 text-[var(--color-text-muted)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--color-accent)]" />
+                    <ArrowUpRight className="h-4 w-4 text-[var(--color-text-muted)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--color-highlight)]" />
                   </div>
                   <h3 className="mt-6 text-lg font-medium text-[var(--color-text-primary)]">{category.name}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">{category.blurb}</p>
                   <p className="mt-auto pt-6 font-mono text-[11px] leading-relaxed text-[var(--color-text-muted)]/80">
                     {category.examples.slice(0, 3).join(" · ")}
                   </p>
-                  <span className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-gradient-to-r from-[var(--color-accent)] to-transparent transition-transform duration-700 group-hover:scale-x-100" />
+                  <span className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-gradient-to-r from-[var(--color-highlight)] to-transparent transition-transform duration-700 group-hover:scale-x-100" />
                 </Link>
               </Reveal>
             ))}
@@ -316,12 +316,12 @@ export default function HomePage() {
               >
                 <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full border border-[var(--color-accent)]/20 transition-transform duration-700 group-hover:scale-110" />
                 <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full border border-[var(--color-accent)]/30 transition-transform duration-700 group-hover:scale-125" />
-                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-accent)]">Everything</span>
+                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-highlight)]">Everything</span>
                 <div>
                   <h3 className="font-serif text-3xl leading-tight text-[var(--color-text-primary)]">
                     Browse all <span className="italic">{stats.count}</span> projects
                   </h3>
-                  <ArrowRight className="mt-4 h-5 w-5 text-[var(--color-accent)] transition-transform duration-300 group-hover:translate-x-1.5" />
+                  <ArrowRight className="mt-4 h-5 w-5 text-[var(--color-highlight)] transition-transform duration-300 group-hover:translate-x-1.5" />
                 </div>
               </Link>
             </Reveal>
@@ -335,14 +335,14 @@ export default function HomePage() {
           <Reveal>
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--color-accent)]">Spotlight</p>
+                <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--color-highlight)]">Spotlight</p>
                 <h2 className="mt-5 font-serif text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
                   Fresh from the lab
                 </h2>
               </div>
               <Link
                 href="/projects"
-                className="group inline-flex items-center gap-2 text-sm text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-accent)]"
+                className="group inline-flex items-center gap-2 text-sm text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-highlight)]"
               >
                 Browse all {stats.count} projects
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -363,7 +363,7 @@ export default function HomePage() {
       <section className="px-6 py-24">
         <div className="mx-auto grid max-w-6xl items-center gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.25fr]">
           <Reveal>
-            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--color-accent)]">Products</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--color-highlight)]">Products</p>
             <h2 className="mt-5 font-serif text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
               What the lab is built around
             </h2>
@@ -373,7 +373,7 @@ export default function HomePage() {
             </p>
             <Link
               href="/products"
-              className="group mt-9 inline-flex items-center gap-2 rounded-full bg-[var(--color-accent)] px-6 py-3.5 text-sm font-medium text-[#04110d] shadow-[0_0_50px_-8px_var(--color-accent-glow)] transition-all duration-300 hover:shadow-[0_0_60px_0_var(--color-accent-glow)]"
+              className="group mt-9 inline-flex items-center gap-2 rounded-full bg-[var(--color-highlight)] px-6 py-3.5 text-sm font-medium text-[var(--color-highlight-ink)] shadow-[0_0_50px_-8px_var(--color-highlight-glow)] transition-all duration-300 hover:shadow-[0_0_60px_0_var(--color-highlight-glow)]"
             >
               See how they fit your stack
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -396,7 +396,7 @@ export default function HomePage() {
               sizes="100vw"
               className="-z-10 object-cover object-[50%_14%] opacity-70 brightness-[0.55] contrast-[1.25] saturate-[1.5]"
             />
-            <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_20%,transparent_0%,rgba(6,10,10,0.75)_55%,var(--color-background-deep)_100%)]" />
+            <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_20%,transparent_0%,rgba(8,10,10,0.75)_55%,var(--color-background-deep)_100%)]" />
             <h2 className="mx-auto max-w-2xl font-serif text-4xl leading-[1.05] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
               Found something useful? <span className="italic text-sheen">Make it better.</span>
             </h2>
@@ -410,7 +410,7 @@ export default function HomePage() {
                   href={org.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-full border border-[var(--color-border-strong)] bg-black/55 px-5 py-3 font-mono text-sm text-[var(--color-text-primary)] transition-all hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)] hover:shadow-[0_0_30px_-5px_var(--color-accent-glow)]"
+                  className="group inline-flex items-center gap-2 rounded-full border border-[var(--color-border-strong)] bg-black/55 px-5 py-3 font-mono text-sm text-[var(--color-text-primary)] transition-all hover:border-[var(--color-highlight)]/50 hover:text-[var(--color-highlight)] hover:shadow-[0_0_30px_-5px_var(--color-highlight-glow)]"
                 >
                   github.com/{org.name}
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

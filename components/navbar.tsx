@@ -28,7 +28,7 @@ export function Navbar() {
       <nav
         className={`pointer-events-auto flex w-full max-w-5xl items-center justify-between rounded-full border py-2 pl-4 pr-2 transition-all sm:pr-3 duration-500 ${
           scrolled
-            ? "border-[var(--color-border-strong)] bg-[#070d0d]/70 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.8)] backdrop-blur-xl"
+            ? "border-[var(--color-border-strong)] bg-[#0a0d0d]/70 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.8)] backdrop-blur-xl"
             : "border-transparent bg-transparent"
         }`}
       >
@@ -60,7 +60,7 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Nextron Labs on GitHub"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--color-border)] text-[var(--color-text-secondary)] transition-all duration-300 hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)] hover:shadow-[0_0_20px_var(--color-accent-glow)]"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--color-border)] text-[var(--color-text-secondary)] transition-all duration-300 hover:border-[var(--color-highlight)]/50 hover:text-[var(--color-highlight)] hover:shadow-[0_0_20px_var(--color-highlight-glow)]"
             >
               <Github className="h-4 w-4" />
             </a>

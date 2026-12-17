@@ -16,7 +16,7 @@ function Track({ name }: { name: string }) {
     return (
       <>
         {[6, 23, 33, 52, 60, 76, 88].map((x) => (
-          <span key={x} className="absolute h-4 w-1 rounded-full bg-[#5b716a]" style={{ left: `${x}%` }} />
+          <span key={x} className="absolute h-4 w-1 rounded-full bg-[#6a6e69]" style={{ left: `${x}%` }} />
         ))}
       </>
     )
@@ -36,7 +36,7 @@ function Track({ name }: { name: string }) {
     )
   }
   const start = name === "EDR" ? EDR_ROLLOUT : LOG_START
-  return <span className="absolute h-4 rounded-full bg-[#5b716a]" style={{ left: `${start}%`, width: `${TODAY - start}%` }} />
+  return <span className="absolute h-4 rounded-full bg-[#6a6e69]" style={{ left: `${start}%`, width: `${TODAY - start}%` }} />
 }
 
 export function CoverageTimeline() {
@@ -48,7 +48,7 @@ export function CoverageTimeline() {
           <div className="grid sm:grid-cols-[230px_1fr] sm:gap-8">
             <span className="hidden sm:block" />
             <div className="relative h-6 text-xs text-[var(--color-text-secondary)]">
-              <span className="absolute -translate-x-1/2 whitespace-nowrap text-[#f0a8a0]" style={{ left: `${BREAK_IN}%` }}>
+              <span className="absolute -translate-x-1/2 whitespace-nowrap text-[var(--color-highlight)]" style={{ left: `${BREAK_IN}%` }}>
                 Break-in
               </span>
               <span className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: `${EDR_ROLLOUT}%` }}>
@@ -68,7 +68,7 @@ export function CoverageTimeline() {
               <div className="relative flex h-8 items-center sm:h-full">
                 <span className="absolute inset-x-0 h-px bg-[var(--color-border)]" />
                 <span
-                  className="absolute inset-y-0 w-px bg-[#f0a8a0]/60"
+                  className="absolute inset-y-0 w-px bg-[var(--color-highlight)]/60"
                   style={{ left: `${BREAK_IN}%` }}
                 />
                 <span

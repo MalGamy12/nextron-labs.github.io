@@ -38,7 +38,7 @@ export default function ImprintPage() {
             <p>Phone: +49 69 – 63348040</p>
             <p>
               Email:{" "}
-              <a href="mailto:info@nextron-systems.com" className="text-[var(--color-accent)] hover:underline">
+              <a href="mailto:info@nextron-systems.com" className="text-[var(--color-highlight)] hover:underline">
                 info@nextron-systems.com
               </a>
             </p>

@@ -2,7 +2,8 @@ import type { ReactNode } from "react"
 
 /* One small illustration per product. Plain HTML so they reflow on phones and stay readable for screen readers. */
 
-const AMBER = "#f0cf95"
+/** Marks the hits: what a reader should look at first. */
+const HIT = "var(--color-highlight)"
 
 function Panel({ title, children, className = "" }: { title: string; children: ReactNode; className?: string }) {
   return (
@@ -57,7 +58,7 @@ function ThorDiagram() {
               <p className="min-w-0 break-all font-mono text-[13px] leading-relaxed text-[var(--color-text-primary)]">
                 {finding.object}
               </p>
-              <p className="shrink-0 text-sm" style={{ color: AMBER }}>
+              <p className="shrink-0 text-sm" style={{ color: HIT }}>
                 Score {finding.score}
               </p>
             </div>
@@ -88,7 +89,7 @@ function LabDiagram() {
               <span className="font-mono text-[13px] text-[var(--color-text-primary)]">{item.name}</span>
               <span className="text-sm text-[var(--color-text-secondary)]">
                 {item.findings === 0 ? "No findings" : `${item.findings} ${item.findings === 1 ? "finding" : "findings"}`}
-                {index === 0 && <span style={{ color: AMBER }}>, start here</span>}
+                {index === 0 && <span style={{ color: HIT }}>, start here</span>}
               </span>
             </div>
             <div className="mt-2 h-1.5 rounded-full bg-[var(--color-border)]">
@@ -96,7 +97,7 @@ function LabDiagram() {
                 className="h-full rounded-full"
                 style={{
                   width: `${(item.findings / EVIDENCE[0].findings) * 100}%`,
-                  background: index === 0 ? AMBER : "var(--color-accent)",
+                  background: index === 0 ? HIT : "var(--color-accent)",
                 }}
               />
             </div>
@@ -130,12 +131,12 @@ function CloudDiagram() {
             <span
               key={i}
               className="aspect-[4/3] rounded-[4px]"
-              style={{ background: HITS.has(i) ? AMBER : "rgba(142,232,208,0.22)" }}
+              style={{ background: HITS.has(i) ? HIT : "rgba(142,232,208,0.22)" }}
             />
           ))}
         </div>
         <p className="mt-4 text-sm text-[var(--color-text-secondary)]">
-          Your endpoints. <span style={{ color: AMBER }}>Three need a closer look.</span>
+          Your endpoints. <span style={{ color: HIT }}>Three need a closer look.</span>
         </p>
       </div>
     </Panel>
@@ -262,7 +263,7 @@ function AuroraDiagram() {
             <span
               key={i}
               className="aspect-square rounded-[2px]"
-              style={{ background: MATCHES.has(i) ? AMBER : "rgba(142,232,208,0.2)" }}
+              style={{ background: MATCHES.has(i) ? HIT : "rgba(142,232,208,0.2)" }}
             />
           ))}
         </div>
@@ -288,7 +289,7 @@ function ValhallaDiagram() {
   const word = "text-[#f0a8a0]"
   return (
     <Panel title="Rules you can read. This one is from our public signature-base">
-      <pre className="overflow-x-auto rounded-2xl border border-[var(--color-border)] bg-[#081010] p-4 font-mono text-[12.5px] leading-[1.75] text-[var(--color-text-secondary)] sm:p-5">
+      <pre className="overflow-x-auto rounded-2xl border border-[var(--color-border)] bg-[#0b0e0e] p-4 font-mono text-[12.5px] leading-[1.75] text-[var(--color-text-secondary)] sm:p-5">
         <code>
           <span className={word}>rule</span> <span className="text-[var(--color-accent)]">Crackmapexec_EXE</span> {"{\n"}
           {"  "}
@@ -298,7 +299,7 @@ function ValhallaDiagram() {
           {"\n    "}
           <span className={key}>author</span> = <span className={text}>&quot;Florian Roth (Nextron Systems)&quot;</span>
           {"\n    "}
-          <span className={key}>score</span> = <span style={{ color: AMBER }}>85</span>
+          <span className={key}>score</span> = <span style={{ color: HIT }}>85</span>
           {"\n  "}
           <span className={word}>strings</span>:{"\n    "}
           <span className={key}>$s1</span> = <span className={text}>&quot;core.scripts.secretsdump(&quot;</span>
@@ -324,7 +325,7 @@ function ValhallaDiagram() {
           href="https://github.com/Neo23x0/signature-base/blob/master/yara/thor-hacktools.yar"
           target="_blank"
           rel="noopener noreferrer"
-          className="underline decoration-[var(--color-border-strong)] underline-offset-4 transition-colors hover:text-[var(--color-accent)]"
+          className="underline decoration-[var(--color-border-strong)] underline-offset-4 transition-colors hover:text-[var(--color-highlight)]"
         >
           Full rule on GitHub
         </a>

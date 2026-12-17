@@ -36,8 +36,8 @@ export function ProductSection({ product, flip }: { product: Product; flip: bool
           <p key={paragraph}>{paragraph}</p>
         ))}
       </div>
-      <div className="mt-7 max-w-xl border-l-2 border-[#f0cf95]/70 pl-5">
-        <p className="text-sm font-medium text-[#f0cf95]">Often misunderstood</p>
+      <div className="mt-7 max-w-xl border-l-2 border-[var(--color-highlight)]/70 pl-5">
+        <p className="text-sm font-medium text-[var(--color-highlight)]">Often misunderstood</p>
         <p className="mt-1.5 leading-relaxed text-[var(--color-text-secondary)]">{product.isNot}</p>
       </div>
     </>
@@ -78,7 +78,7 @@ export function ProductSection({ product, flip }: { product: Product; flip: bool
             ))}
           </dl>
           {product.command && (
-            <div className="mt-8 rounded-2xl border border-[var(--color-border)] bg-[#081010] px-5 py-4">
+            <div className="mt-8 rounded-2xl border border-[var(--color-border)] bg-[#0b0e0e] px-5 py-4">
               <p className="text-sm text-[var(--color-text-muted)]">{product.command.note}</p>
               <pre className="mt-2 whitespace-pre-wrap break-words font-mono text-[13.5px] text-[#c6f5e7]">
                 <code>{product.command.code}</code>
@@ -93,7 +93,7 @@ export function ProductSection({ product, flip }: { product: Product; flip: bool
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-full border border-[var(--color-accent)]/40 bg-[var(--color-accent-soft)] px-5 py-3 text-sm text-[var(--color-accent)] transition-all duration-300 hover:bg-[var(--color-accent)]/15 hover:shadow-[0_0_30px_-5px_var(--color-accent-glow)]"
+                  className="group inline-flex items-center gap-2 rounded-full border border-[var(--color-highlight)]/40 bg-[var(--color-highlight-soft)] px-5 py-3 text-sm text-[var(--color-highlight)] transition-all duration-300 hover:bg-[var(--color-highlight)]/15 hover:shadow-[0_0_30px_-5px_var(--color-highlight-glow)]"
                 >
                   {link.label}
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -104,7 +104,7 @@ export function ProductSection({ product, flip }: { product: Product; flip: bool
               <Link
                 key={project.id}
                 href={`/projects/${project.id}`}
-                className="group inline-flex items-center gap-2 text-sm text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-accent)]"
+                className="group inline-flex items-center gap-2 text-sm text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-highlight)]"
               >
                 Open source from the lab: {project.name}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

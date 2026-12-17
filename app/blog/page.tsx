@@ -22,7 +22,7 @@ export default function BlogPage() {
       <PageBackdrop position="50% 20%" />
       <div className="mx-auto max-w-4xl px-4 pb-12 pt-36 sm:px-6">
         <header className="mb-14">
-          <p className="rise font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--color-accent)]">Blog</p>
+          <p className="rise font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--color-highlight)]">Blog</p>
           <h1
             className="rise mt-5 font-serif text-5xl leading-[0.95] tracking-tight text-[var(--color-text-primary)] sm:text-7xl"
             style={{ "--delay": "80ms" } as CSSProperties}
@@ -35,7 +35,7 @@ export default function BlogPage() {
             </p>
             <a
               href="/blog/feed.xml"
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-black/40 px-3.5 py-1.5 text-sm text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-accent)]/40 hover:text-[var(--color-accent)]"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-black/40 px-3.5 py-1.5 text-sm text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-highlight)]/40 hover:text-[var(--color-highlight)]"
             >
               <Rss className="h-3.5 w-3.5" />
               RSS
@@ -66,9 +66,9 @@ export default function BlogPage() {
                 <div className="min-w-0 flex-1 p-6 sm:p-7">
                   <p className="font-mono text-xs text-[var(--color-text-muted)]">
                     <time dateTime={post.date}>{formatDay(post.date)}</time> · {post.readingMinutes} min
-                    {post.draft && <span className="text-[var(--color-accent)]"> · Draft</span>}
+                    {post.draft && <span className="text-[var(--color-highlight)]"> · Draft</span>}
                   </p>
-                  <h2 className="mt-3 font-serif text-3xl leading-tight text-[var(--color-text-primary)] transition-colors group-hover:text-[var(--color-accent)]">
+                  <h2 className="mt-3 font-serif text-3xl leading-tight text-[var(--color-text-primary)] transition-colors group-hover:text-[var(--color-highlight)]">
                     {post.title}
                   </h2>
                   {post.summary && (
