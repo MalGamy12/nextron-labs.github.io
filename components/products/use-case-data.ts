@@ -17,7 +17,7 @@ export const USE_CASES: UseCase[] = [
     id: "use-case-images",
     title: "Work through a pile of disk images",
     products: ["thor-forensic-lab"],
-    text: "In a large incident in 2012, two dozen drives were waiting in a forensic lab, and each finished image pointed to as many as four more systems. Then the team began to scan every image with an early version of THOR before an analyst opened it. The reports showed which images deserved the analyst's time.",
+    text: "In a large incident in 2012, two dozen drives were waiting in a forensic lab, and each finished image pointed to as many as four more systems. Then the team began to scan every image with THOR before an analyst opened it. The reports showed which images deserved the analyst's time.",
     steps: [
       { label: "Before", text: "Three images a day, each one analyzed by hand." },
       { label: "After", text: "Every image on the desk scanned in a single day, and the worst ones analyzed first." },

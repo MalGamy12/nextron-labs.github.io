@@ -83,7 +83,7 @@ const STAGES: Stage[] = [
     question: "How far did the attacker get?",
     part: "strong",
     stack: "Your incident response team, and the isolation features of your EDR.",
-    adds: "Scans show which systems the attacker touched and what is left on them. THOR Forensic Lab works through the disk images of an investigation. With Management Center you can collect evidence, isolate a host or run a playbook.",
+    adds: "Scans show which systems the attacker touched and what is left on them. THOR Forensic Lab works through the disk images of an investigation. With Management Center you can collect evidence, isolate a host or run a playbook. Nextron Managed Service offers compromise assessments as a service, done with the same products.",
     products: ["thor", "thor-forensic-lab", "management-center"],
     services: ["Nextron Managed Service"],
     useCases: ["use-case-images"],

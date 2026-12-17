@@ -78,9 +78,9 @@ const ASSETS: Asset[] = [
   {
     id: "agentless",
     name: "Systems that can't run an agent",
-    examples: "Network and edge devices, industrial systems, legacy systems",
+    examples: "Network and edge devices, hypervisors, legacy systems",
     icon: Router,
-    gap: "Firewalls, VPN gateways, hypervisors and control systems accept no security agent, and many of them face the internet. That makes them a good place for an attacker to stay. Their logs may reach your SIEM. Nobody checks the files on them.",
+    gap: "Firewalls, VPN gateways, load balancers and hypervisors accept no security agent, and many of them face the internet. That makes them a good place for an attacker to stay. Their logs may reach your SIEM. Nobody checks the files on them.",
     cells: [{ nextron: THUNDERSTORM }, { stack: { tool: "SIEM", note: "logs only" } }, { nextron: THUNDERSTORM }],
     products: [
       {

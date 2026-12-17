@@ -191,7 +191,7 @@ const SOURCES = [
   { name: "F5 BIG-IP", how: "collector" },
   { name: "AIX, Solaris, old Windows", how: "collector" },
   { name: "Cisco ASA", how: "exported files" },
-  { name: "PLCs and HMIs", how: "exported files" },
+  { name: "Ivanti Connect Secure", how: "exported files" },
 ]
 
 function Flow({ label }: { label: string }) {

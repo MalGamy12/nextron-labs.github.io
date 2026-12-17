@@ -110,7 +110,7 @@ export const PRODUCTS: Product[] = [
     where: "On a device that can't run a scanner",
     essence: "A scan service in your own network. Devices send their files, and your server does the scanning.",
     body: [
-      "Load balancers, firewalls, hypervisors and industrial control systems rarely accept a security agent, which makes them a good place for attackers to stay. With Thunderstorm, a small collector picks files on the device by path, age, size and type, and sends them over HTTP or HTTPS to THOR, which runs as a service on your server.",
+      "Load balancers, firewalls, VPN gateways and hypervisors rarely accept a security agent, which makes them a good place for attackers to stay. With Thunderstorm, a small collector picks files on the device by path, age, size and type, and sends them over HTTP or HTTPS to THOR, which runs as a service on your server.",
       "If nothing may run on the device itself, export its files and submit those. Anything that can make an HTTP request can be a source, so the same service can also check uploads, file shares or the packages in a build pipeline.",
     ],
     isNot: "Thunderstorm is not a cloud service. It runs on a server you control, and no sample is uploaded to Nextron. It sees the files you collect, not the whole device.",
