@@ -5,12 +5,10 @@ import Link from "next/link"
 import {
   ArrowDown,
   ArrowRight,
-  Factory,
   HardDrive,
   Laptop,
   Package,
   Router,
-  ServerOff,
   type LucideIcon,
 } from "lucide-react"
 import { PRODUCTS, type Product } from "@/lib/products"
@@ -26,9 +24,11 @@ type Mode = "stack" | "nextron"
 const DEPTHS = [
   { name: "Known malware", short: "Malware", text: "Files that a signature recognizes" },
   { name: "Live activity", short: "Live", text: "Processes and logins, recorded as they happen" },
-  { name: "Attacker tools", short: "Tools", text: "Renamed admin tools, obfuscated scripts, tool output" },
-  { name: "Persistence", short: "Persist.", text: "Web shells, config backdoors, autostarts: the ways back in" },
-  { name: "Old traces", short: "Traces", text: "Caches and logs from activity that nobody recorded" },
+  {
+    name: "What attackers leave behind",
+    short: "Leftovers",
+    text: "Web shells, config backdoors, persistence, renamed tools and old traces",
+  },
 ]
 
 interface Cell {
@@ -53,10 +53,8 @@ interface Asset {
 }
 
 const ENDPOINT_SCAN = { products: ["thor", "thor-cloud", "management-center"], label: "THOR" }
-const AGENTLESS_SCAN = { products: ["thor", "management-center", "thor-thunderstorm"], label: "THOR, Thunderstorm" }
 const THUNDERSTORM = { products: ["thor-thunderstorm"], label: "Thunderstorm" }
 const FORENSIC_LAB = { products: ["thor-forensic-lab"], label: "Forensic Lab" }
-const LOGS_ONLY: Cell = { stack: { tool: "SIEM", note: "logs only" } }
 
 const ASSETS: Asset[] = [
   {
@@ -69,8 +67,6 @@ const ASSETS: Asset[] = [
       { stack: { tool: "Antivirus" }, nextron: ENDPOINT_SCAN },
       { stack: { tool: "EDR" }, nextron: { products: ["aurora"], label: "Aurora" } },
       { nextron: ENDPOINT_SCAN },
-      { nextron: ENDPOINT_SCAN },
-      { nextron: ENDPOINT_SCAN },
     ],
     products: [
       { id: "thor", how: "One host. Copy it over and run it. Nothing gets installed." },
@@ -81,41 +77,16 @@ const ASSETS: Asset[] = [
   },
   {
     id: "agentless",
-    name: "Systems without an agent",
-    examples: "Old Windows, AIX, Solaris, isolated networks",
-    icon: ServerOff,
-    gap: "The EDR doesn't support the operating system, or the network is isolated and a cloud agent can't report home. What happens on these systems is rarely checked.",
-    cells: [
-      { stack: { tool: "Antivirus", note: "partly" }, nextron: AGENTLESS_SCAN },
-      LOGS_ONLY,
-      { nextron: AGENTLESS_SCAN },
-      { nextron: AGENTLESS_SCAN },
-      { nextron: AGENTLESS_SCAN },
-    ],
-    products: [
-      { id: "thor", how: "Runs without installation and without a network connection." },
-      { id: "management-center", how: "Has agents for AIX, and works without internet access." },
-      { id: "thor-thunderstorm", how: "Collectors for AIX, Solaris and old Windows send files to your scan server." },
-    ],
-  },
-  {
-    id: "network",
-    name: "Network and edge devices",
-    examples: "Firewalls, VPN gateways, load balancers, hypervisors",
+    name: "Systems that can't run an agent",
+    examples: "Network and edge devices, industrial systems, legacy systems",
     icon: Router,
-    gap: "These devices face the internet and accept no security agent, which makes them a good place for an attacker to stay. Their logs may reach your SIEM. Nobody checks the files on them.",
-    cells: [{ nextron: THUNDERSTORM }, LOGS_ONLY, { nextron: THUNDERSTORM }, { nextron: THUNDERSTORM }, { nextron: THUNDERSTORM }],
-    products: [{ id: "thor-thunderstorm", how: "A small collector on the device sends files to THOR on your own server." }],
-  },
-  {
-    id: "industrial",
-    name: "Industrial systems",
-    examples: "PLCs, HMIs, control systems",
-    icon: Factory,
-    gap: "Often nothing may be installed on a control system, and it has no connection to the outside. So no security product runs there.",
-    cells: [{ nextron: THUNDERSTORM }, LOGS_ONLY, { nextron: THUNDERSTORM }, { nextron: THUNDERSTORM }, { nextron: THUNDERSTORM }],
+    gap: "Firewalls, VPN gateways, hypervisors and control systems accept no security agent, and many of them face the internet. That makes them a good place for an attacker to stay. Their logs may reach your SIEM. Nobody checks the files on them.",
+    cells: [{ nextron: THUNDERSTORM }, { stack: { tool: "SIEM", note: "logs only" } }, { nextron: THUNDERSTORM }],
     products: [
-      { id: "thor-thunderstorm", how: "Export the files and submit them. The scanner and your files stay in your own network." },
+      {
+        id: "thor-thunderstorm",
+        how: "A small collector on the device sends files to THOR on your own server. Where nothing may run, you export the files and submit them.",
+      },
     ],
   },
   {
@@ -127,8 +98,6 @@ const ASSETS: Asset[] = [
     cells: [
       { stack: { tool: "Antivirus", note: "if you scan it" }, nextron: FORENSIC_LAB },
       { na: "Nothing runs in an image" },
-      { nextron: FORENSIC_LAB },
-      { nextron: FORENSIC_LAB },
       { nextron: FORENSIC_LAB },
     ],
     products: [
@@ -145,8 +114,6 @@ const ASSETS: Asset[] = [
       { nextron: THUNDERSTORM },
       { na: "A package does nothing until somebody installs it" },
       { nextron: THUNDERSTORM },
-      { nextron: THUNDERSTORM },
-      { na: "A new package has no past to examine" },
     ],
     products: [
       { id: "thor-thunderstorm", how: "A build step submits packages and artifacts over HTTP before they ship." },
@@ -226,7 +193,7 @@ function GridCell({ cell, lit, dim, ring, delay, style, onEnter }: CellProps) {
   const label = "transition-opacity duration-500"
   return (
     <div
-      className={`relative flex min-h-16 flex-col justify-center gap-0.5 rounded-xl border px-3 py-2 text-[13px] leading-tight ${CELL_MOTION} ${cellTone({ cell, lit, ring })} ${dim ? "opacity-30" : ""}`}
+      className={`relative flex min-h-16 flex-col justify-center gap-0.5 rounded-xl border px-4 py-2 text-sm leading-tight ${CELL_MOTION} ${cellTone({ cell, lit, ring })} ${dim ? "opacity-30" : ""}`}
       style={{ ...style, ...fade }}
       onMouseEnter={onEnter}
     >
@@ -280,7 +247,7 @@ function MiniCell({ cell, lit, dim, ring, delay, depth }: CellProps & { depth: (
   const text = !cell.stack && lit ? "text-[var(--color-accent)]" : cell.stack ? "text-[var(--color-text-secondary)]" : "text-[var(--color-text-muted)]"
   return (
     <span
-      className={`relative flex h-9 items-center justify-center rounded-lg border text-[11px] ${CELL_MOTION} ${cellTone({ cell, lit, ring })} ${text} ${dim ? "opacity-30" : ""}`}
+      className={`relative flex h-9 items-center justify-center rounded-lg border text-xs ${CELL_MOTION} ${cellTone({ cell, lit, ring })} ${text} ${dim ? "opacity-30" : ""}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {!cell.stack && <Hatch show={!lit} delay={delay} />}
@@ -466,7 +433,10 @@ export function CoverageMap() {
       <Legend className="mt-5 lg:hidden" />
 
       {/* ── Desktop: assets across, depth down ── */}
-      <div className="mt-6 hidden grid-cols-[11rem_repeat(6,minmax(0,1fr))] gap-2 lg:grid">
+      <div
+        className="mt-6 hidden gap-2 lg:grid"
+        style={{ gridTemplateColumns: `12.5rem repeat(${ASSETS.length}, minmax(0, 1fr))` }}
+      >
         <div className="flex flex-col justify-between pb-3 pr-3 text-xs text-[var(--color-text-muted)]" style={{ gridColumn: 1, gridRow: 1 }}>
           <span className="flex items-center gap-1.5 self-end">
             Where you look <ArrowRight className="h-3.5 w-3.5" />
@@ -477,7 +447,7 @@ export function CoverageMap() {
         </div>
         {DEPTHS.map((depth, row) => (
           <div key={depth.name} className="flex flex-col justify-center pr-4" style={{ gridColumn: 1, gridRow: row + 2 }}>
-            <p className="text-[15px] font-medium text-[var(--color-text-primary)]">{depth.name}</p>
+            <p className="text-[15px] font-medium leading-tight text-[var(--color-text-primary)]">{depth.name}</p>
             <p className="mt-0.5 text-xs leading-snug text-[var(--color-text-muted)]">{depth.text}</p>
           </div>
         ))}
@@ -489,7 +459,7 @@ export function CoverageMap() {
               <div
                 aria-hidden
                 className={`-m-1 rounded-2xl border transition-colors duration-300 ${active ? "border-[var(--color-border-strong)] bg-[var(--color-panel-raised)]/70" : "border-transparent"}`}
-                style={{ gridColumn: column + 2, gridRow: "1 / span 6" }}
+                style={{ gridColumn: column + 2, gridRow: `1 / span ${DEPTHS.length + 1}` }}
                 onMouseEnter={select}
               />
               <button
@@ -498,7 +468,7 @@ export function CoverageMap() {
                 onMouseEnter={select}
                 onFocus={select}
                 onClick={select}
-                className="relative flex flex-col items-start justify-end rounded-xl px-3 pb-3 pt-3 text-left" title={asset.examples}
+                className="relative flex flex-col items-start rounded-xl px-3 pb-3 pt-3 text-left"
                 style={{ gridColumn: column + 2, gridRow: 1 }}
               >
                 <asset.icon
@@ -506,6 +476,7 @@ export function CoverageMap() {
                   strokeWidth={1.25}
                 />
                 <span className="text-[15px] font-medium leading-tight text-[var(--color-text-primary)]">{asset.name}</span>
+                <span className="mt-1 text-xs leading-snug text-[var(--color-text-muted)]">{asset.examples}</span>
               </button>
               {asset.cells.map((cell, row) => (
                 <GridCell
@@ -545,7 +516,7 @@ export function CoverageMap() {
                     <span className="mt-0.5 block text-xs leading-snug text-[var(--color-text-muted)]">{asset.examples}</span>
                   </span>
                 </span>
-                <span className="mt-3 grid grid-cols-5 gap-1">
+                <span className="mt-3 grid grid-cols-3 gap-1.5">
                   {asset.cells.map((cell, row) => (
                     <MiniCell key={DEPTHS[row].name} {...cellProps(cell, column, row)} depth={DEPTHS[row]} />
                   ))}
