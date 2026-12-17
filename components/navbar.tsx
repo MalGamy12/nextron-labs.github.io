@@ -3,7 +3,8 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
-import { Github } from "lucide-react"
+import { ArrowUpRight, Github } from "lucide-react"
+import { COMPANY_URL } from "@/lib/site"
 import { Logo } from "./logo"
 
 const navLinks = [
@@ -33,7 +34,7 @@ export function Navbar() {
         }`}
       >
         <Link href="/" className="group rounded-full" aria-label="Nextron Labs home">
-          <Logo />
+          <Logo compactOnPhone />
         </Link>
 
         <ul className="flex items-center gap-0.5 sm:gap-1">
@@ -43,7 +44,7 @@ export function Navbar() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className={`relative rounded-full px-2 py-2 text-[13px] sm:px-4 sm:text-sm transition-colors duration-300 ${
+                  className={`relative rounded-full px-2 py-2 text-[13px] max-[349px]:px-1 sm:px-3 md:px-4 sm:text-sm transition-colors duration-300 ${
                     active
                       ? "bg-[var(--color-accent-soft)] text-[var(--color-accent)]"
                       : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
@@ -54,7 +55,7 @@ export function Navbar() {
               </li>
             )
           })}
-          <li className="ml-1 hidden sm:block">
+          <li className="ml-1 hidden md:block">
             <a
               href="https://github.com/Nextron-Labs"
               target="_blank"
@@ -63,6 +64,21 @@ export function Navbar() {
               className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--color-border)] text-[var(--color-text-secondary)] transition-all duration-300 hover:border-[var(--color-highlight)]/50 hover:text-[var(--color-highlight)] hover:shadow-[0_0_20px_var(--color-highlight-glow)]"
             >
               <Github className="h-4 w-4" />
+            </a>
+          </li>
+          {/* The way to the company website: the only solid element in the bar, on every screen size. */}
+          <li className="ml-1 sm:ml-2">
+            <a
+              href={COMPANY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Nextron Systems, our company website (opens in a new tab)"
+              className="group/site flex h-9 items-center gap-1 whitespace-nowrap rounded-full bg-[var(--color-highlight)] pl-3 pr-2.5 text-[13px] font-medium max-[349px]:px-2.5 text-[var(--color-highlight-ink)] transition-all duration-300 hover:bg-[var(--color-highlight-light)] hover:shadow-[0_0_24px_var(--color-highlight-glow)] sm:gap-1.5 sm:pl-4 sm:pr-3 sm:text-sm"
+            >
+              <span>
+                Nextron<span className="hidden sm:inline"> Systems</span>
+              </span>
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/site:-translate-y-0.5 group-hover/site:translate-x-0.5 max-[349px]:hidden sm:h-4 sm:w-4" />
             </a>
           </li>
         </ul>
