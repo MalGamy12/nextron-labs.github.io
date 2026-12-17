@@ -6,6 +6,7 @@ import { Reveal } from "@/components/fx/reveal"
 import { CoverageMap } from "@/components/products/coverage-map"
 import { CoverageTimeline } from "@/components/products/coverage-timeline"
 import { ProductSection } from "@/components/products/product-section"
+import { ResponsePhases } from "@/components/products/response-phases"
 import { FREE_EDITIONS, PRODUCTS } from "@/lib/products"
 import { COMPANY_URL } from "@/lib/site"
 
@@ -16,21 +17,6 @@ export const metadata: Metadata = {
 }
 
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties
-
-const GAPS = [
-  {
-    title: "More than malware",
-    text: "Web shells, renamed admin tools, the output of a password dumper, an odd scheduled task. None of these has to be malware to show that somebody was there.",
-  },
-  {
-    title: "More than managed endpoints",
-    text: "Disk images, backups, old servers, firewalls, hypervisors and control systems. An EDR agent covers few of them, and attackers know it.",
-  },
-  {
-    title: "More than today",
-    text: "A rule we write this week can match a file that was dropped last year. You don't need to have recorded the attack when it happened.",
-  },
-]
 
 /** Daily averages from https://www.nextron-systems.com/2026/06/19/oss-artifact-scanning-at-scale/ */
 const FUNNEL = [
@@ -76,13 +62,23 @@ export default function ProductsPage() {
           <Reveal className="mt-14">
             <CoverageTimeline />
           </Reveal>
-          <Reveal className="mt-16 grid gap-x-10 gap-y-10 md:grid-cols-3">
-            {GAPS.map((gap) => (
-              <div key={gap.title}>
-                <h3 className="font-serif text-2xl text-[var(--color-text-primary)]">{gap.title}</h3>
-                <p className="mt-3 leading-relaxed text-[var(--color-text-secondary)]">{gap.text}</p>
-              </div>
-            ))}
+        </div>
+      </section>
+
+      {/* ───────────── After the incident ───────────── */}
+      <section className="border-t border-[var(--color-border)] px-6 py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl">
+          <Reveal className="grid gap-x-16 gap-y-6 lg:grid-cols-2 lg:items-end">
+            <h2 className="font-serif text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
+              Is the attacker really gone?
+            </h2>
+            <p className="max-w-xl text-[17px] leading-relaxed text-[var(--color-text-secondary)]">
+              Stopping an attack is the first half of the work. The second half is to find what it left behind, on the
+              systems you cleaned and in the backups you want to restore. This is where our scanners help most.
+            </p>
+          </Reveal>
+          <Reveal className="mt-14">
+            <ResponsePhases />
           </Reveal>
           <Reveal className="mt-16">
             <p className="max-w-3xl font-serif text-3xl leading-tight text-[var(--color-text-primary)] sm:text-4xl">
