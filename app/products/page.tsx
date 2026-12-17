@@ -6,7 +6,8 @@ import { Reveal } from "@/components/fx/reveal"
 import { CoverageMap } from "@/components/products/coverage-map"
 import { CoverageTimeline } from "@/components/products/coverage-timeline"
 import { ProductSection } from "@/components/products/product-section"
-import { ResponsePhases } from "@/components/products/response-phases"
+import { SecurityCycle } from "@/components/products/security-cycle"
+import { UseCases } from "@/components/products/use-cases"
 import { FREE_EDITIONS, PRODUCTS } from "@/lib/products"
 import { COMPANY_URL } from "@/lib/site"
 
@@ -65,22 +66,55 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      {/* ───────────── After the incident ───────────── */}
+      {/* ───────────── Place in the security cycle ───────────── */}
       <section className="border-t border-[var(--color-border)] px-6 py-20 sm:py-28">
         <div className="mx-auto max-w-6xl">
           <Reveal className="grid gap-x-16 gap-y-6 lg:grid-cols-2 lg:items-end">
             <h2 className="font-serif text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
-              Is the attacker really gone?
+              The stage most stacks skip
             </h2>
             <p className="max-w-xl text-[17px] leading-relaxed text-[var(--color-text-secondary)]">
-              Stopping an attack is the first half of the work. The second half is to find what it left behind, on the
-              systems you cleaned and in the backups you want to restore. Agentic offensive frameworks, where AI agents
-              run the attack, make that second half more important. This is where our scanners help most.
+              The NIST Cybersecurity Framework describes security work as a cycle: identify, protect, detect, respond
+              and recover. One question has no stage of its own in it: has somebody already been here? We added that
+              stage, because it is where we work. In two of the others, we have nothing to offer.
             </p>
           </Reveal>
           <Reveal className="mt-14">
-            <ResponsePhases />
+            <SecurityCycle />
           </Reveal>
+        </div>
+      </section>
+
+      {/* ───────────── Use cases ───────────── */}
+      <section id="use-cases" className="scroll-mt-20 border-t border-[var(--color-border)] px-6 py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl">
+          <Reveal className="grid gap-x-16 gap-y-6 lg:grid-cols-2 lg:items-end">
+            <h2 className="font-serif text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
+              What people use it for
+            </h2>
+            <div className="max-w-xl space-y-4 text-[17px] leading-relaxed text-[var(--color-text-secondary)]">
+              <p>
+                Nextron is a detection engineering company. We write detections, and we build the scanners that apply
+                them. The most valuable detections are generic: they describe how attackers work and not one known
+                sample, so they also match threats that nobody has named yet.
+              </p>
+              <p>
+                During the Citrix NetScaler attacks of 2026, 24 rules that were already in THOR matched the artifacts
+                we collected.{" "}
+                <a
+                  href={`${COMPANY_URL}/2026/10/06/update-on-citrix-netscaler-cve-2026-88771-and-cve-2026-88772-expanded-thor-detection-coverage/`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[var(--color-highlight)] underline decoration-[var(--color-highlight)]/30 underline-offset-4"
+                >
+                  Read the report
+                </a>
+              </p>
+            </div>
+          </Reveal>
+          <div className="mt-14">
+            <UseCases />
+          </div>
           <Reveal className="mt-16">
             <p className="max-w-3xl font-serif text-3xl leading-tight text-[var(--color-text-primary)] sm:text-4xl">
               All products draw on the same research: more than 30,000 YARA rules, Sigma rules and IOCs, maintained by
