@@ -15,6 +15,8 @@ export interface Product {
   command?: { code: string; note: string }
   href: string
   linkLabel: string
+  /** Second link, for entries that cover two products. */
+  secondLink?: { href: string; label: string }
   /** Ids of related open-source projects from the projects page. */
   labProjects: string[]
 }
@@ -66,13 +68,13 @@ export const PRODUCTS: Product[] = [
   {
     id: "thor-cloud",
     name: "THOR Cloud",
-    where: "On many endpoints, with no server to run",
+    where: "On many endpoints, without servers of your own",
     essence: "THOR scans at scale, managed from a web console instead of your own servers.",
     body: [
       "You set up a campaign and hand out a small launcher by link, through your EDR or with any deployment tool. The launcher fetches THOR, the scan runs on the endpoint, and the report appears in the console.",
       "It is a quick way to get a second opinion on one alert, or to check thousands of machines during an incident. Everything the console does is also available through an API.",
     ],
-    isNot: "The cloud does not reach into your network to scan disks. THOR runs on the endpoint and uploads its results. No permanent agent stays behind.",
+    isNot: "The cloud does not reach into your network to scan disks. THOR runs on the endpoint and uploads its report. That is all it does: to isolate a host or run a playbook, you need Management Center or another tool.",
     specs: [
       { label: "Runs on", text: "Windows, Linux and macOS endpoints that can reach THOR Cloud" },
       { label: "Reads", text: "The same evidence as THOR, with the same modules and rules" },
@@ -81,6 +83,26 @@ export const PRODUCTS: Product[] = [
     href: `${COMPANY_URL}/thor-cloud/`,
     linkLabel: "THOR Cloud on nextron-systems.com",
     labProjects: [],
+  },
+  {
+    id: "management-center",
+    name: "Management Center and Analysis Cockpit",
+    where: "On many endpoints, with all data on your premises",
+    essence: "Scans, response and analysis for your whole network, run from your own servers. It works offline, and nothing leaves your network.",
+    body: [
+      "Management Center controls an agent on every endpoint. The agent starts THOR when you tell it to, once or on a schedule. Analysis Cockpit collects the findings of all scans, where your team can filter them, set a baseline and work on cases. After the first round, you mostly look at what has changed.",
+      "The agent can do more than scan. After a finding, you can open a remote console, browse the file system, collect files or memory, isolate the host or run a playbook with your own steps.",
+    ],
+    isNot: "This is not THOR Cloud on your own servers. THOR Cloud scans and collects reports. Management Center also lets you act on the host, and for that it needs an installed agent.",
+    specs: [
+      { label: "Runs on", text: "Appliances in your network, with agents for Windows, Linux, macOS and AIX" },
+      { label: "Reads", text: "The same evidence as THOR, on up to 25,000 endpoints per Management Center" },
+      { label: "Gives you", text: "Findings from all hosts in one place, with baselines, cases, reports and response tasks" },
+    ],
+    href: `${COMPANY_URL}/management-center/`,
+    linkLabel: "Management Center",
+    secondLink: { href: `${COMPANY_URL}/analysis-cockpit/`, label: "Analysis Cockpit" },
+    labProjects: ["management-center-playbooks"],
   },
   {
     id: "thor-thunderstorm",

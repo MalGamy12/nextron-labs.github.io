@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { Reveal } from "@/components/fx/reveal"
+import { CloudComparison } from "@/components/products/cloud-comparison"
 import { DIAGRAMS } from "@/components/products/diagrams"
 import type { Product } from "@/lib/products"
 import { getProject } from "@/lib/projects"
@@ -14,6 +15,8 @@ export function ProductSection({ product, flip }: { product: Product; flip: bool
     if (!project) throw new Error(`lib/products.ts: "${product.id}" links to unknown project "${id}"`)
     return project
   })
+
+  const links = [{ href: product.href, label: product.linkLabel }, ...(product.secondLink ? [product.secondLink] : [])]
 
   const heading = (
     <>
@@ -82,15 +85,20 @@ export function ProductSection({ product, flip }: { product: Product; flip: bool
             </div>
           )}
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <a
-              href={product.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full border border-[var(--color-accent)]/40 bg-[var(--color-accent-soft)] px-5 py-3 text-sm text-[var(--color-accent)] transition-all duration-300 hover:bg-[var(--color-accent)]/15 hover:shadow-[0_0_30px_-5px_var(--color-accent-glow)]"
-            >
-              {product.linkLabel}
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
+            <div className="flex flex-wrap gap-3">
+              {links.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 rounded-full border border-[var(--color-accent)]/40 bg-[var(--color-accent-soft)] px-5 py-3 text-sm text-[var(--color-accent)] transition-all duration-300 hover:bg-[var(--color-accent)]/15 hover:shadow-[0_0_30px_-5px_var(--color-accent-glow)]"
+                >
+                  {link.label}
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+              ))}
+            </div>
             {labProjects.map((project) => (
               <Link
                 key={project.id}
@@ -103,6 +111,12 @@ export function ProductSection({ product, flip }: { product: Product; flip: bool
             ))}
           </div>
         </Reveal>
+
+        {product.id === "management-center" && (
+          <Reveal className="mt-20">
+            <CloudComparison />
+          </Reveal>
+        )}
       </div>
     </section>
   )

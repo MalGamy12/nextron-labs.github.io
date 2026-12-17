@@ -12,7 +12,7 @@ import { COMPANY_URL } from "@/lib/site"
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "What THOR, THOR Cloud, THOR Thunderstorm, Aurora and Valhalla do, where they run and how they fit next to your AV, EDR and SIEM. Written for technical readers.",
+    "What THOR, THOR Cloud, Management Center, THOR Thunderstorm, Aurora and Valhalla do, where they run and how they fit next to your AV, EDR and SIEM. Written for technical readers.",
 }
 
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties

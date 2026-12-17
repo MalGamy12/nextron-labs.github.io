@@ -142,6 +142,47 @@ function CloudDiagram() {
   )
 }
 
+/* ── Management Center + Analysis Cockpit: control, act, analyse, all inside the network ── */
+const ACTIONS = ["Start a THOR scan", "Open a remote console", "Browse the file system", "Collect files or memory", "Isolate the host", "Run a playbook"]
+
+function ManagementDiagram() {
+  return (
+    <figure className="rounded-3xl border border-dashed border-[var(--color-accent)]/45 bg-[var(--color-panel)]/50 p-5 sm:p-7">
+      <figcaption className="mb-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <span className="text-lg text-[var(--color-accent)]">Your network</span>
+        <span className="text-sm text-[var(--color-text-secondary)]">No connection to Nextron needed</span>
+      </figcaption>
+      <div className="rounded-2xl border border-[var(--color-accent)]/40 bg-[var(--color-accent-soft)] px-5 py-4">
+        <p className="font-serif text-2xl text-[var(--color-text-primary)]">Management Center</p>
+        <p className="mt-1 text-sm text-[var(--color-text-secondary)]">Tells the agents what to do</p>
+      </div>
+      <div className="flex justify-center py-3">
+        <Arrow label="Tasks" />
+      </div>
+      <div className="rounded-2xl border border-[var(--color-border-strong)] bg-[var(--color-background-deep)]/60 p-4 sm:p-5">
+        <p className="text-sm text-[var(--color-text-secondary)]">Agent on every endpoint</p>
+        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+          {ACTIONS.map((action) => (
+            <li
+              key={action}
+              className="rounded-xl border border-[var(--color-border)] bg-[var(--color-panel)] px-3.5 py-2 text-[15px] text-[var(--color-text-primary)]"
+            >
+              {action}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="flex justify-center py-3">
+        <Arrow label="Findings" />
+      </div>
+      <div className="rounded-2xl border border-[var(--color-accent)]/40 bg-[var(--color-accent-soft)] px-5 py-4">
+        <p className="font-serif text-2xl text-[var(--color-text-primary)]">Analysis Cockpit</p>
+        <p className="mt-1 text-sm text-[var(--color-text-secondary)]">Baselines, cases and reports for all scans</p>
+      </div>
+    </figure>
+  )
+}
+
 /* ── Thunderstorm: everything inside one network boundary ── */
 const SOURCES = [
   { name: "Citrix NetScaler", how: "collector" },
@@ -297,6 +338,7 @@ export const DIAGRAMS: Record<string, () => ReactNode> = {
   thor: ThorDiagram,
   "thor-forensic-lab": LabDiagram,
   "thor-cloud": CloudDiagram,
+  "management-center": ManagementDiagram,
   "thor-thunderstorm": ThunderstormDiagram,
   aurora: AuroraDiagram,
   valhalla: ValhallaDiagram,
