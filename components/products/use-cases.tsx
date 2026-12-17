@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { Reveal } from "@/components/fx/reveal"
+import { USE_CASE_ART } from "@/components/products/use-case-art"
 import { USE_CASES } from "@/components/products/use-case-data"
 import { PRODUCTS } from "@/lib/products"
 
@@ -16,11 +17,15 @@ function productName(id: string) {
 export function UseCases() {
   return (
     <ol className="grid gap-5 lg:grid-cols-2">
-      {USE_CASES.map((useCase, index) => (
+      {USE_CASES.map((useCase, index) => {
+        const Art = USE_CASE_ART[useCase.id]
+        if (!Art) throw new Error(`components/products/use-cases.tsx: no illustration for "${useCase.id}"`)
+        return (
         <li key={useCase.id} id={useCase.id} className="scroll-mt-24">
           <Reveal delay={(index % 2) * 120} className="h-full">
             <article className="flex h-full flex-col rounded-3xl border border-[var(--color-border)] bg-[var(--color-panel)]/60 p-6 sm:p-8">
-              <div className="flex flex-wrap items-center gap-2">
+              <Art />
+              <div className="mt-6 flex flex-wrap items-center gap-2">
                 <span className="mr-2 font-serif text-2xl leading-none text-[var(--color-text-muted)]">0{index + 1}</span>
                 {useCase.products.map((id) => (
                   <Link
@@ -71,7 +76,8 @@ export function UseCases() {
             </article>
           </Reveal>
         </li>
-      ))}
+        )
+      })}
     </ol>
   )
 }
