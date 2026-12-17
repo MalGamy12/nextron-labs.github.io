@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { Reveal } from "@/components/fx/reveal"
 import { CloudComparison } from "@/components/products/cloud-comparison"
 import { DIAGRAMS } from "@/components/products/diagrams"
+import { LabTools } from "@/components/products/lab-tools"
 import type { Product } from "@/lib/products"
 import { getProject } from "@/lib/projects"
 
@@ -112,6 +113,11 @@ export function ProductSection({ product, flip }: { product: Product; flip: bool
           </div>
         </Reveal>
 
+        {product.id === "thor-forensic-lab" && (
+          <Reveal className="mt-20">
+            <LabTools />
+          </Reveal>
+        )}
         {product.id === "management-center" && (
           <Reveal className="mt-20">
             <CloudComparison />

@@ -59,7 +59,7 @@ export const PRODUCTS: Product[] = [
     ],
     command: {
       code: "thor64.exe --lab -p S:\\ --virtual-map S:C -j WKS-014 -e C:\\cases\\WKS-014",
-      note: "Scan the image mounted at S: as if it were drive C: of WKS-014",
+      note: "Scan the image mounted at S: as if it were drive C: of WKS-014 (THOR 10.7)",
     },
     href: `${COMPANY_URL}/thor/use-cases/`,
     linkLabel: "THOR use cases",
