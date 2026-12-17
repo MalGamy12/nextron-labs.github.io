@@ -26,8 +26,9 @@ type Mode = "stack" | "nextron"
 const DEPTHS = [
   { name: "Known malware", short: "Malware", text: "Files that a signature recognizes" },
   { name: "Live activity", short: "Live", text: "Processes and logins, recorded as they happen" },
-  { name: "Attacker tools", short: "Tools", text: "Web shells, renamed admin tools, tool output" },
-  { name: "Old traces", short: "Traces", text: "Caches, logs and persistence from the past" },
+  { name: "Attacker tools", short: "Tools", text: "Renamed admin tools, obfuscated scripts, tool output" },
+  { name: "Persistence", short: "Persist.", text: "Web shells, config backdoors, autostarts: the ways back in" },
+  { name: "Old traces", short: "Traces", text: "Caches and logs from activity that nobody recorded" },
 ]
 
 interface Cell {
@@ -63,10 +64,11 @@ const ASSETS: Asset[] = [
     name: "Workstations and servers",
     examples: "Windows, Linux, macOS",
     icon: Laptop,
-    gap: "Your antivirus and EDR work here. They stop known malware and record activity from the day the agent is installed. Tools that aren't malware, and traces from before that day, stay where they are.",
+    gap: "Your antivirus and EDR work here. They stop known malware and record activity from the day the agent is installed. A web shell, a changed config or a scheduled task from before that day stays where it is.",
     cells: [
       { stack: { tool: "Antivirus" }, nextron: ENDPOINT_SCAN },
       { stack: { tool: "EDR" }, nextron: { products: ["aurora"], label: "Aurora" } },
+      { nextron: ENDPOINT_SCAN },
       { nextron: ENDPOINT_SCAN },
       { nextron: ENDPOINT_SCAN },
     ],
@@ -88,6 +90,7 @@ const ASSETS: Asset[] = [
       LOGS_ONLY,
       { nextron: AGENTLESS_SCAN },
       { nextron: AGENTLESS_SCAN },
+      { nextron: AGENTLESS_SCAN },
     ],
     products: [
       { id: "thor", how: "Runs without installation and without a network connection." },
@@ -101,7 +104,7 @@ const ASSETS: Asset[] = [
     examples: "Firewalls, VPN gateways, load balancers, hypervisors",
     icon: Router,
     gap: "These devices face the internet and accept no security agent, which makes them a good place for an attacker to stay. Their logs may reach your SIEM. Nobody checks the files on them.",
-    cells: [{ nextron: THUNDERSTORM }, LOGS_ONLY, { nextron: THUNDERSTORM }, { nextron: THUNDERSTORM }],
+    cells: [{ nextron: THUNDERSTORM }, LOGS_ONLY, { nextron: THUNDERSTORM }, { nextron: THUNDERSTORM }, { nextron: THUNDERSTORM }],
     products: [{ id: "thor-thunderstorm", how: "A small collector on the device sends files to THOR on your own server." }],
   },
   {
@@ -110,7 +113,7 @@ const ASSETS: Asset[] = [
     examples: "PLCs, HMIs, control systems",
     icon: Factory,
     gap: "Often nothing may be installed on a control system, and it has no connection to the outside. So no security product runs there.",
-    cells: [{ nextron: THUNDERSTORM }, LOGS_ONLY, { nextron: THUNDERSTORM }, { nextron: THUNDERSTORM }],
+    cells: [{ nextron: THUNDERSTORM }, LOGS_ONLY, { nextron: THUNDERSTORM }, { nextron: THUNDERSTORM }, { nextron: THUNDERSTORM }],
     products: [
       { id: "thor-thunderstorm", how: "Export the files and submit them. The scanner and your files stay in your own network." },
     ],
@@ -120,15 +123,16 @@ const ASSETS: Asset[] = [
     name: "Images and backups",
     examples: "Disk images, backups, memory dumps",
     icon: HardDrive,
-    gap: "An EDR watches running systems. The disk image from an incident, or the backup you are about to restore, never passes through it.",
+    gap: "An EDR watches running systems, so the backup you are about to restore never passes through it. An antivirus scan finds the malware in it, but not the web shell or the changed config that lets an attacker back in.",
     cells: [
-      { nextron: FORENSIC_LAB },
+      { stack: { tool: "Antivirus", note: "if you scan it" }, nextron: FORENSIC_LAB },
       { na: "Nothing runs in an image" },
+      { nextron: FORENSIC_LAB },
       { nextron: FORENSIC_LAB },
       { nextron: FORENSIC_LAB },
     ],
     products: [
-      { id: "thor-forensic-lab", how: "Scans mounted images and memory dumps on your workstation, several at a time." },
+      { id: "thor-forensic-lab", how: "Scans mounted images, backups and memory dumps on your workstation, several at a time." },
     ],
   },
   {
@@ -140,6 +144,7 @@ const ASSETS: Asset[] = [
     cells: [
       { nextron: THUNDERSTORM },
       { na: "A package does nothing until somebody installs it" },
+      { nextron: THUNDERSTORM },
       { nextron: THUNDERSTORM },
       { na: "A new package has no past to examine" },
     ],
@@ -275,7 +280,7 @@ function MiniCell({ cell, lit, dim, ring, delay, depth }: CellProps & { depth: (
   const text = !cell.stack && lit ? "text-[var(--color-accent)]" : cell.stack ? "text-[var(--color-text-secondary)]" : "text-[var(--color-text-muted)]"
   return (
     <span
-      className={`relative flex h-9 items-center justify-center rounded-lg border text-[11.5px] ${CELL_MOTION} ${cellTone({ cell, lit, ring })} ${text} ${dim ? "opacity-30" : ""}`}
+      className={`relative flex h-9 items-center justify-center rounded-lg border text-[11px] ${CELL_MOTION} ${cellTone({ cell, lit, ring })} ${text} ${dim ? "opacity-30" : ""}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {!cell.stack && <Hatch show={!lit} delay={delay} />}
@@ -295,15 +300,15 @@ function ProductLinks({ asset }: { asset: Asset }) {
         <li key={id}>
           <Link
             href={`/products#${id}`}
-            className="group flex h-full items-center gap-4 py-3.5 lg:rounded-2xl lg:border lg:border-[var(--color-border)] lg:bg-[var(--color-background-deep)]/60 lg:px-5 lg:py-3.5 lg:transition-colors lg:duration-300 lg:hover:border-[var(--color-accent)]/50"
+            className="group flex h-full items-center gap-4 py-3.5 lg:rounded-2xl lg:border lg:border-[var(--color-border)] lg:bg-[var(--color-background-deep)]/60 lg:px-5 lg:py-3.5 lg:transition-colors lg:duration-300 lg:hover:border-[var(--color-highlight)]/50"
           >
             <span className="min-w-0 flex-1">
-              <span className="block font-serif text-2xl leading-tight text-[var(--color-text-primary)] transition-colors group-hover:text-[var(--color-accent)] lg:text-[1.375rem]">
+              <span className="block font-serif text-2xl leading-tight text-[var(--color-text-primary)] transition-colors group-hover:text-[var(--color-highlight)] lg:text-[1.375rem]">
                 {getProduct(id).name}
               </span>
               <span className="mt-1 block text-[15px] leading-snug text-[var(--color-text-secondary)] lg:text-sm">{how}</span>
             </span>
-            <ArrowRight className="h-4 w-4 shrink-0 text-[var(--color-text-muted)] transition-all duration-300 group-hover:translate-x-1 group-hover:text-[var(--color-accent)]" />
+            <ArrowRight className="h-4 w-4 shrink-0 text-[var(--color-text-muted)] transition-all duration-300 group-hover:translate-x-1 group-hover:text-[var(--color-highlight)]" />
           </Link>
         </li>
       ))}
@@ -447,7 +452,7 @@ export function CoverageMap() {
                 onClick={() => choose(option)}
                 className={`rounded-full px-4 py-2 text-sm transition-colors duration-300 ${
                   mode === option
-                    ? "bg-[var(--color-accent)]/15 text-[var(--color-accent)]"
+                    ? "bg-[var(--color-highlight)]/15 text-[var(--color-highlight)]"
                     : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
                 }`}
               >
@@ -484,7 +489,7 @@ export function CoverageMap() {
               <div
                 aria-hidden
                 className={`-m-1 rounded-2xl border transition-colors duration-300 ${active ? "border-[var(--color-border-strong)] bg-[var(--color-panel-raised)]/70" : "border-transparent"}`}
-                style={{ gridColumn: column + 2, gridRow: "1 / span 5" }}
+                style={{ gridColumn: column + 2, gridRow: "1 / span 6" }}
                 onMouseEnter={select}
               />
               <button
@@ -540,7 +545,7 @@ export function CoverageMap() {
                     <span className="mt-0.5 block text-xs leading-snug text-[var(--color-text-muted)]">{asset.examples}</span>
                   </span>
                 </span>
-                <span className="mt-3 grid grid-cols-4 gap-1.5">
+                <span className="mt-3 grid grid-cols-5 gap-1">
                   {asset.cells.map((cell, row) => (
                     <MiniCell key={DEPTHS[row].name} {...cellProps(cell, column, row)} depth={DEPTHS[row]} />
                   ))}
