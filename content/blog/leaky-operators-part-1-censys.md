@@ -4,17 +4,16 @@ date: 2026-12-16
 summary: "Using Athar's console fingerprints on Censys, we found 171 hosts where an AI red-team console and an open directory share an IP, across seven frameworks, and read what those directories reveal about their operators."
 author: "Gameel Ali"
 tags: [threat-hunting, censys, athar, ai, open-directory, artex]
-titleImage: /images/blog/lo-p1-title.png
-draft: true
+titleImage: /images/blog/lo-p1-title.jpg
 ---
 
-*This is Part 1 of a two-part series. [Part 2](/blog/leaky-operators-part-2-huntio/) repeats the hunt on Hunt.io.*
+*This is Part 1 of a two-part series. Part 2, which repeats the hunt on Hunt.io, is coming soon.*
 
 ## Executive summary
 
 Agentic offensive frameworks (AOFs) are LLM-driven consoles that automate reconnaissance, exploitation and reporting. They are no longer only research projects: ARTEX, for example, has been [used in intrusions against South Korean financial organisations](https://hunt.io/blog/artex-south-korea-bank-infrastructure). Their infrastructure is now observable at internet scale, and so are their operators' mistakes.
 
-Using passive [Censys](https://platform.censys.io) data and console fingerprints from the open-source [Athar](https://github.com/Athar-HQ/Athar) rule collection, we looked for hosts that serve an AOF console and an open directory from the same IP address. A first pass with favicon fingerprints for 13 frameworks found **90 hosts** across five families. A second pass with the same Athar rule selection [Part 2](/blog/leaky-operators-part-2-huntio/) uses on Hunt.io, 42 AOF frameworks, found **171 hosts** across seven families. On the hosts we examined in depth, the exposed directories revealed [tunnelling tools, out-of-band callback listeners, a file named as validated tokens and what is probably a TLS private key](#antifox-an-operators-entire-working-directory-exposed). They also showed [a post-exploitation beacon aimed at Java applications](#artex-one-script-that-profiles-its-victim), [a Windows privilege-escalation kit](#cyberstrikeai-a-windows-post-exploitation-kit-on-standby), and [what appears to be a full CyberStrikeAI backup and database dump](#cyberstrikeai-the-whole-platform-up-for-download), mirrored on four hosts.
+Using passive [Censys](https://platform.censys.io) data and console fingerprints from the open-source [Athar](https://github.com/Athar-HQ/Athar) rule collection, we looked for hosts that serve an AOF console and an open directory from the same IP address. A first pass with favicon fingerprints for 13 frameworks found **90 hosts** across five families. A second pass with the same Athar rule selection Part 2 uses on Hunt.io, 42 AOF frameworks, found **171 hosts** across seven families. On the hosts we examined in depth, the exposed directories revealed [tunnelling tools, out-of-band callback listeners, a file named as validated tokens and what is probably a TLS private key](#antifox-an-operators-entire-working-directory-exposed). They also showed [a post-exploitation beacon aimed at Java applications](#artex-one-script-that-profiles-its-victim), [a Windows privilege-escalation kit](#cyberstrikeai-a-windows-post-exploitation-kit-on-standby), and [what appears to be a full CyberStrikeAI backup and database dump](#cyberstrikeai-the-whole-platform-up-for-download), mirrored on four hosts.
 
 **Key judgments**
 
@@ -383,7 +382,7 @@ Athar's query browser makes the family explicit. Its ARTEX entry lists AntiFox, 
 
 AI is compressing the time it takes to run an offensive operation, but it has not improved operator discipline. Many operators, most of them running ARTEX, serve their working files from the same host as their console. For hunters, that is a passive signal that few hosts match at any one moment, and it turns an infrastructure fingerprint into visibility of what these frameworks are actually used for. Portable, tested rules such as Athar's make that visibility repeatable across search engines and durable across rebrands.
 
-*Continued in [Leaky Operators, Part 2: Re-running the Hunt on Hunt.io](/blog/leaky-operators-part-2-huntio/), which runs 42 AOF frameworks from Athar through Hunt.io, covers Pojun, and uses Hunt.io's AttackCapture copies to look inside the directories, including the full source of an ARTEX fork.*
+*Coming soon: Leaky Operators, Part 2: Re-running the Hunt on Hunt.io. It runs 42 AOF frameworks from Athar through Hunt.io, covers Pojun, and uses Hunt.io's AttackCapture copies to look inside the directories, including the full source of an ARTEX fork.*
 
 ## Appendix: first-pass console fingerprints
 
