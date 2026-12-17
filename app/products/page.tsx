@@ -74,7 +74,8 @@ export default function ProductsPage() {
             </h2>
             <p className="max-w-xl text-[17px] leading-relaxed text-[var(--color-text-secondary)]">
               Stopping an attack is the first half of the work. The second half is to find what it left behind, on the
-              systems you cleaned and in the backups you want to restore. This is where our scanners help most.
+              systems you cleaned and in the backups you want to restore. Agentic offensive frameworks, where AI agents
+              run the attack, make that second half more important. This is where our scanners help most.
             </p>
           </Reveal>
           <Reveal className="mt-14">
