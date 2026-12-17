@@ -9,6 +9,7 @@ import { Logo } from "./logo"
 const navLinks = [
   { href: "/projects", label: "Projects" },
   { href: "/blog", label: "Blog" },
+  { href: "/products", label: "Products" },
 ]
 
 export function Navbar() {
@@ -23,9 +24,9 @@ export function Navbar() {
   }, [])
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-4 sm:px-4">
       <nav
-        className={`pointer-events-auto flex w-full max-w-5xl items-center justify-between rounded-full border px-3 py-2 pl-4 transition-all duration-500 ${
+        className={`pointer-events-auto flex w-full max-w-5xl items-center justify-between rounded-full border py-2 pl-4 pr-2 transition-all sm:pr-3 duration-500 ${
           scrolled
             ? "border-[var(--color-border-strong)] bg-[#070d0d]/70 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.8)] backdrop-blur-xl"
             : "border-transparent bg-transparent"
@@ -35,14 +36,14 @@ export function Navbar() {
           <Logo />
         </Link>
 
-        <ul className="flex items-center gap-1">
+        <ul className="flex items-center gap-0.5 sm:gap-1">
           {navLinks.map((link) => {
             const active = pathname === link.href || pathname.startsWith(`${link.href}/`)
             return (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className={`relative rounded-full px-3 py-2 text-sm sm:px-4 transition-colors duration-300 ${
+                  className={`relative rounded-full px-2 py-2 text-[13px] sm:px-4 sm:text-sm transition-colors duration-300 ${
                     active
                       ? "bg-[var(--color-accent-soft)] text-[var(--color-accent)]"
                       : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
@@ -53,7 +54,7 @@ export function Navbar() {
               </li>
             )
           })}
-          <li className="ml-1">
+          <li className="ml-1 hidden sm:block">
             <a
               href="https://github.com/Nextron-Labs"
               target="_blank"

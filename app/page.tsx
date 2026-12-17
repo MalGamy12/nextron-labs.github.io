@@ -6,6 +6,7 @@ import { Embers } from "@/components/fx/embers"
 import { Parallax } from "@/components/fx/parallax"
 import { Reveal } from "@/components/fx/reveal"
 import { Spotlight } from "@/components/fx/spotlight"
+import { ProductIndex } from "@/components/products/product-index"
 import { ProjectCard } from "@/components/projects/project-card"
 import { getCategories, getFeaturedProjects, getProjectStats, summarize } from "@/lib/projects"
 import { GITHUB_ORGS, HERO_ART } from "@/lib/site"
@@ -200,7 +201,13 @@ export default function HomePage() {
                 </p>
                 <p className="text-[15px] text-[var(--color-text-muted)]">
                   These are not commercial products and they don&apos;t go through the release and QA process of our
-                  main offerings.
+                  <Link
+                    href="/products"
+                    className="text-[var(--color-text-secondary)] underline decoration-[var(--color-border-strong)] underline-offset-4 transition-colors hover:text-[var(--color-accent)]"
+                  >
+                    main products
+                  </Link>
+                  .
                 </p>
               </div>
             </Reveal>
@@ -349,6 +356,32 @@ export default function HomePage() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ───────────── Products ───────────── */}
+      <section className="px-6 py-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.25fr]">
+          <Reveal>
+            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--color-accent)]">Products</p>
+            <h2 className="mt-5 font-serif text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
+              What the lab is built around
+            </h2>
+            <p className="mt-7 max-w-md text-[17px] leading-relaxed text-[var(--color-text-secondary)]">
+              Our products look for traces of attackers in places an EDR doesn&apos;t reach. Pick the place you need to
+              check and read how the product for it works.
+            </p>
+            <Link
+              href="/products"
+              className="group mt-9 inline-flex items-center gap-2 rounded-full bg-[var(--color-accent)] px-6 py-3.5 text-sm font-medium text-[#04110d] shadow-[0_0_50px_-8px_var(--color-accent-glow)] transition-all duration-300 hover:shadow-[0_0_60px_0_var(--color-accent-glow)]"
+            >
+              See how they fit your stack
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </Reveal>
+          <Reveal delay={120}>
+            <ProductIndex />
+          </Reveal>
         </div>
       </section>
 
