@@ -18,17 +18,17 @@ export default function ProjectsPage() {
       <PageBackdrop position="50% 20%" />
       <div className="mx-auto max-w-7xl px-4 pb-12 pt-36 sm:px-6">
         <header className="mb-14 max-w-3xl">
-          <p className="rise font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--color-highlight)]">
+          <p className="rise eyebrow text-highlight">
             Projects · {stats.count} repositories
           </p>
           <h1
-            className="rise mt-5 font-display text-5xl leading-[0.95] tracking-tight text-[var(--color-text-primary)] sm:text-7xl"
+            className="rise mt-5 heading-1"
             style={{ "--delay": "80ms" } as React.CSSProperties}
           >
             Tools from <span className="text-sheen font-code">the lab</span>
           </h1>
           <p
-            className="rise mt-6 max-w-2xl text-lg leading-relaxed text-[var(--color-text-secondary)]"
+            className="rise mt-6 max-w-2xl lead text-fg-soft"
             style={{ "--delay": "160ms" } as React.CSSProperties}
           >
             Scanners, rule generators, collectors and integrations — built while working on THOR,

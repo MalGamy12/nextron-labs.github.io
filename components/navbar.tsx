@@ -31,7 +31,7 @@ export function Navbar() {
       <nav
         className={`pointer-events-auto flex w-full max-w-5xl items-center justify-between rounded-full border py-2 pl-4 pr-2 transition-all sm:pr-3 duration-500 ${
           scrolled
-            ? "border-[var(--color-border-strong)] bg-[#0a0d0d]/70 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.8)] backdrop-blur-xl"
+            ? "border-line-strong bg-[#0a0d0d]/70 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.8)] backdrop-blur-xl"
             : "border-transparent bg-transparent"
         }`}
       >
@@ -47,10 +47,10 @@ export function Navbar() {
                 <Link
                   href={link.href}
                   aria-label={link.short ? link.label : undefined}
-                  className={`relative whitespace-nowrap rounded-full px-1.5 py-2 text-[13px] max-[349px]:px-[3px] max-[349px]:text-[12px] sm:px-3 md:px-4 sm:text-sm transition-colors duration-300 ${
+                  className={`relative whitespace-nowrap rounded-full px-1.5 py-2 text-caption max-[349px]:px-[3px] max-[349px]:text-[12px] sm:px-3 md:px-4 sm:text-sm transition-colors duration-300 ${
                     active
-                      ? "bg-[var(--color-accent-soft)] text-[var(--color-accent)]"
-                      : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+                      ? "bg-accent-soft text-accent"
+                      : "text-fg-soft hover:text-fg"
                   }`}
                 >
                   {link.short ? (
@@ -71,7 +71,7 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Nextron Labs on GitHub"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--color-border)] text-[var(--color-text-secondary)] transition-all duration-300 hover:border-[var(--color-highlight)]/50 hover:text-[var(--color-highlight)] hover:shadow-[0_0_20px_var(--color-highlight-glow)]"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-fg-soft transition-all duration-300 hover:border-highlight/50 hover:text-highlight hover:shadow-[0_0_20px_var(--color-highlight-glow)]"
             >
               <Github className="h-4 w-4" />
             </a>
@@ -83,7 +83,7 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Nextron Systems, our company website (opens in a new tab)"
-              className="group/site flex h-9 items-center gap-1 whitespace-nowrap rounded-full bg-[var(--color-highlight)] pl-3 pr-2.5 text-[13px] font-medium max-[349px]:px-2.5 text-[var(--color-highlight-ink)] transition-all duration-300 hover:bg-[var(--color-highlight-light)] hover:shadow-[0_0_24px_var(--color-highlight-glow)] sm:gap-1.5 sm:pl-4 sm:pr-3 sm:text-sm"
+              className="group/site flex h-9 items-center gap-1 whitespace-nowrap rounded-full bg-highlight pl-3 pr-2.5 text-caption font-medium max-[349px]:px-2.5 text-highlight-ink transition-all duration-300 hover:bg-highlight-light hover:shadow-[0_0_24px_var(--color-highlight-glow)] sm:gap-1.5 sm:pl-4 sm:pr-3 sm:text-sm"
             >
               <span>
                 Nextron<span className="hidden sm:inline"> Systems</span>

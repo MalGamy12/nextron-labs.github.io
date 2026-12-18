@@ -3,77 +3,103 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ───────────────────────── Nextron Labs design tokens ───────────────────────── */
-:root,
-.dark {
+/* ───────────────────────── Nextron Labs design tokens ─────────────────────────
+   Every color is a Tailwind theme color, so components write `text-fg`, `bg-panel`,
+   `border-line` or `text-highlight/60` instead of `text-[var(--color-…)]`. */
+@theme static {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Text sizes between Tailwind's steps that the site uses for body copy */
+  --text-micro: 0.6875rem; /* 11px: badges, counts */
+  --text-caption: 0.8125rem; /* 13px: captions, small print */
+  --text-body: 0.9375rem; /* 15px: card and panel text */
+  --text-body-lg: 1.0625rem; /* 17px: running text */
+
   /* Surfaces */
-  --color-background-deep: #080a0a;
-  --color-background-light: #0e1111;
+  --color-base: #080a0a;
+  --color-base-soft: #0e1111;
   --color-panel: #121515;
   --color-panel-raised: #181c1c;
-  --color-border: rgba(255, 255, 255, 0.085);
-  --color-border-strong: rgba(255, 255, 255, 0.17);
+  --color-line: rgba(255, 255, 255, 0.085);
+  --color-line-strong: rgba(255, 255, 255, 0.17);
 
   /* Text */
-  --color-text-primary: #f3f2ec;
-  --color-text-secondary: #b4b6b0;
-  --color-text-muted: #82857f;
+  --color-fg: #f3f2ec;
+  --color-fg-soft: #b4b6b0;
+  --color-fg-muted: #82857f;
 
-  /* Highlight – a light purple. Marks what matters on a page: main buttons, links, active filters,
-     section labels, the code-styled word in big headlines and hits in the product diagrams.
-     Keep it to a few spots per screen. */
+  /* Highlight – a light purple. Marks what matters on a page: main buttons, links, selected
+     controls, section labels, the code-styled word in big headlines and hits in the product
+     diagrams. Keep it to a few spots per screen. */
   --color-highlight: #b094ff;
   --color-highlight-light: #e4d9ff;
   --color-highlight-ink: #140d2b;
   --color-highlight-glow: rgba(176, 148, 255, 0.3);
   --color-highlight-soft: rgba(176, 148, 255, 0.08);
 
-  /* Accent – the green glow from the artwork. Brand color: logo, glow, icons, surfaces */
+  /* Accent – the green glow from the artwork. Brand color: logo, glow, icons, surfaces and
+     "you are here" (the current page in the menu). */
   --color-accent: #8ee8d0;
   --color-accent-strong: #5fd4b0;
   --color-accent-deep: #1f6b57;
   --color-accent-glow: rgba(142, 232, 208, 0.22);
   --color-accent-soft: rgba(142, 232, 208, 0.08);
 
-  /* shadcn tokens */
-  --background: #080a0a;
-  --foreground: #f3f2ec;
-  --card: #121515;
-  --card-foreground: #f3f2ec;
-  --popover: #121515;
-  --popover-foreground: #f3f2ec;
-  --primary: #8ee8d0;
-  --primary-foreground: #080a0a;
-  --secondary: #0e1111;
-  --secondary-foreground: #f3f2ec;
-  --muted: #0e1111;
-  --muted-foreground: #82857f;
-  --accent: #8ee8d0;
-  --accent-foreground: #080a0a;
+  --animate-marquee: marquee 60s linear infinite;
+  --animate-kenburns: kenburns 40s ease-in-out infinite alternate;
+  --animate-ring: ring-pulse 6s ease-in-out infinite;
+  --animate-spin-slow: spin 60s linear infinite;
+  --animate-shimmer: shimmer 8s linear infinite;
+}
+
+:root {
+  /* Older names, kept so code written before the rename (and other open branches) still works.
+     New code uses the theme names above. */
+  --color-background-deep: var(--color-base);
+  --color-background-light: var(--color-base-soft);
+  --color-border: var(--color-line);
+  --color-border-strong: var(--color-line-strong);
+  --color-text-primary: var(--color-fg);
+  --color-text-secondary: var(--color-fg-soft);
+  --color-text-muted: var(--color-fg-muted);
+
+  /* Tokens of the shadcn/ui kit in components/ui (not used by the site's pages) */
+  --background: var(--color-base);
+  --foreground: var(--color-fg);
+  --card: var(--color-panel);
+  --card-foreground: var(--color-fg);
+  --popover: var(--color-panel);
+  --popover-foreground: var(--color-fg);
+  --primary: var(--color-accent);
+  --primary-foreground: var(--color-base);
+  --secondary: var(--color-base-soft);
+  --secondary-foreground: var(--color-fg);
+  --muted: var(--color-base-soft);
+  --muted-foreground: var(--color-fg-muted);
+  --accent-foreground: var(--color-base);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: rgba(255, 255, 255, 0.085);
+  --border: var(--color-line);
   --input: rgba(255, 255, 255, 0.11);
-  --ring: #8ee8d0;
+  --ring: var(--color-highlight);
   --chart-1: #8ee8d0;
   --chart-2: #5fd4b0;
   --chart-3: #2f8f75;
   --chart-4: #c9e7a1;
   --chart-5: #6fb5d4;
   --radius: 0.75rem;
-  --sidebar: #0e1111;
-  --sidebar-foreground: #f3f2ec;
-  --sidebar-primary: #8ee8d0;
-  --sidebar-primary-foreground: #080a0a;
-  --sidebar-accent: #181c1c;
-  --sidebar-accent-foreground: #f3f2ec;
-  --sidebar-border: rgba(255, 255, 255, 0.085);
-  --sidebar-ring: #8ee8d0;
+  --sidebar: var(--color-base-soft);
+  --sidebar-foreground: var(--color-fg);
+  --sidebar-primary: var(--color-accent);
+  --sidebar-primary-foreground: var(--color-base);
+  --sidebar-accent: var(--color-panel-raised);
+  --sidebar-accent-foreground: var(--color-fg);
+  --sidebar-border: var(--color-line);
+  --sidebar-ring: var(--color-highlight);
 }
 
 @theme inline {
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-ibm), ui-monospace, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -86,7 +112,6 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
@@ -110,17 +135,11 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-
-  --animate-marquee: marquee 60s linear infinite;
-  --animate-kenburns: kenburns 40s ease-in-out infinite alternate;
-  --animate-ring: ring-pulse 6s ease-in-out infinite;
-  --animate-spin-slow: spin 60s linear infinite;
-  --animate-shimmer: shimmer 8s linear infinite;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-line;
   }
   html {
     overflow-x: clip;
@@ -128,13 +147,21 @@
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply text-foreground font-sans;
-    background-color: var(--color-background-deep);
+    @apply bg-base font-sans text-fg;
     font-feature-settings: "ss01", "cv11";
   }
   ::selection {
-    background: rgba(176, 148, 255, 0.3);
+    background: var(--color-highlight-glow);
     color: #fff;
+  }
+
+  /* One focus ring for everything, shown for keyboard focus only */
+  :focus-visible {
+    outline: 2px solid var(--color-highlight);
+    outline-offset: 2px;
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
   }
 
   ::-webkit-scrollbar {
@@ -142,16 +169,139 @@
     height: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: var(--color-background-deep);
+    background: var(--color-base);
   }
   ::-webkit-scrollbar-thumb {
     background: #232727;
     border-radius: 999px;
-    border: 2px solid var(--color-background-deep);
+    border: 2px solid var(--color-base);
   }
   ::-webkit-scrollbar-thumb:hover {
     background: #343939;
   }
+}
+
+/* ───────────────────────── Type ─────────────────────────
+   Two fonts from one family: Geist for reading and headlines, Geist Mono for the technical
+   voice (labels, metadata, code and the highlighted word in a headline).
+   The roles set font, size, weight and spacing, never color: headings inherit `text-fg` from
+   the body, labels are usually `eyebrow text-highlight`, metadata `meta text-fg-muted`.
+
+   heading-hero   home hero only                64 → 136px
+   heading-1      page title (h1)               48 → 72px
+   heading-2      section title (h2)            40 → 60px
+   heading-3      subsection, large panels      30 → 36px
+   title          card and list titles          22px
+   lead           intro paragraph               17 → 19px
+   eyebrow        label above a heading         Geist Mono 12px, uppercase, purple
+   meta           dates, counts, tags, langs    Geist Mono 12px, muted
+   font-code      highlighted word in a heading Geist Mono at the heading's size  */
+
+/* Base of every headline: Geist 600, tight */
+@utility font-display {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+@utility heading-hero {
+  @apply font-display;
+  font-size: clamp(4rem, 11vw, 8.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+}
+@utility heading-1 {
+  @apply font-display;
+  font-size: clamp(3rem, 1.75rem + 4.2vw, 4.5rem);
+  line-height: 0.98;
+  text-wrap: pretty;
+}
+@utility heading-2 {
+  @apply font-display;
+  font-size: clamp(2.5rem, 1.6rem + 3vw, 3.75rem);
+  line-height: 1;
+  text-wrap: pretty;
+}
+@utility heading-3 {
+  @apply font-display;
+  font-size: clamp(1.875rem, 1.4rem + 1.2vw, 2.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+}
+@utility title {
+  @apply font-display;
+  font-size: 1.375rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+@utility lead {
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  line-height: 1.6;
+}
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@utility meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+/* The highlighted word in a headline, set like code. Geist Mono shares Geist's x-height and
+   weight, so the two read as one line; the tighter word gap avoids a full mono-width space. */
+@utility font-code {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  word-spacing: -0.3em;
+}
+
+/* ───────────────────────── Controls ───────────────────────── */
+
+@utility btn {
+  @apply inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm whitespace-nowrap transition-all duration-300;
+}
+/* The main action on a screen */
+@utility btn-primary {
+  @apply bg-highlight font-medium text-highlight-ink shadow-[0_0_50px_-8px_var(--color-highlight-glow)];
+  &:hover {
+    @apply bg-highlight-light shadow-[0_0_60px_0_var(--color-highlight-glow)];
+  }
+}
+/* Secondary actions */
+@utility btn-ghost {
+  @apply border border-line-strong bg-black/45 text-fg;
+  &:hover {
+    @apply border-highlight/50 text-highlight;
+  }
+}
+/* Compact size for buttons inside cards and bars */
+@utility btn-sm {
+  @apply gap-1.5 px-3.5 py-2 text-xs;
+}
+/* Round icon-only button */
+@utility btn-icon {
+  @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line-strong bg-black/50 text-fg transition-colors duration-300;
+  &:hover {
+    @apply border-highlight/50 text-highlight;
+  }
+}
+
+/* Small outlined pill: tags, topics, product names */
+@utility chip {
+  @apply inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 font-mono text-xs text-fg-soft transition-colors duration-300;
+}
+
+/* Selected state of filters, toggles and tabs (purple = chosen by you) */
+@utility selected {
+  @apply bg-highlight/12 text-highlight-light ring-1 ring-highlight/45 ring-inset;
 }
 
 /* ───────────────────────── Effects ───────────────────────── */
@@ -166,21 +316,6 @@
   pointer-events: none;
   opacity: 0.05;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
-
-/* Headlines: Geist, heavier and tighter than body text */
-@utility font-display {
-  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.04em;
-}
-
-/* The highlighted word in a headline, set like code */
-@utility font-code {
-  font-family: var(--font-ibm), ui-monospace, monospace;
-  font-style: normal;
-  font-weight: 500;
-  letter-spacing: -0.03em;
 }
 
 /* A blinking block cursor after a word, as in a terminal */
@@ -302,7 +437,7 @@
 
 /* Prose styling for README excerpts */
 .prose-lab {
-  color: var(--color-text-secondary);
+  color: var(--color-fg-soft);
   line-height: 1.8;
   font-size: 1.0625rem;
 }
@@ -310,12 +445,12 @@
   margin-top: 1.1em;
 }
 .prose-lab strong {
-  color: var(--color-text-primary);
+  color: var(--color-fg);
   font-weight: 600;
 }
-/* Posts can have many links in one paragraph, so only the underline is yellow there */
+/* Posts can have many links in one paragraph, so only the underline is purple there */
 .prose-lab a {
-  color: var(--color-text-primary);
+  color: var(--color-fg);
   text-decoration: underline;
   text-decoration-color: var(--color-highlight);
   text-underline-offset: 3px;
@@ -350,7 +485,7 @@
   padding-left: 1.4em;
 }
 .prose-lab code {
-  font-family: var(--font-ibm), monospace;
+  font-family: var(--font-mono);
   font-size: 0.88em;
   color: #c6f5e7;
   background: rgba(142, 232, 208, 0.08);
@@ -361,7 +496,7 @@
 .prose-lab pre {
   font-size: 0.85rem;
   background: #0b0e0e;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-line);
   padding: 1rem 1.25rem;
   border-radius: 12px;
   overflow-x: auto;
@@ -374,12 +509,12 @@
 .prose-lab blockquote {
   border-left: 2px solid var(--color-accent);
   padding-left: 1rem;
-  color: var(--color-text-muted);
+  color: var(--color-fg-muted);
 }
 
 /* Elements that only blog posts use (components/blog/post-content.tsx) */
 .prose-post :is(h2, h3, h4) {
-  color: var(--color-text-primary);
+  color: var(--color-fg);
   line-height: 1.2;
   scroll-margin-top: 6rem;
 }
@@ -400,16 +535,16 @@
 .prose-post img {
   height: auto;
   max-width: 100%;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-line);
   border-radius: 12px;
 }
 .prose-post hr {
-  border-color: var(--color-border-strong);
+  border-color: var(--color-line-strong);
   margin-block: 2.5em;
 }
 .prose-post .prose-table {
   overflow-x: auto;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-line);
   border-radius: 12px;
 }
 .prose-post table {
@@ -423,12 +558,12 @@
   vertical-align: top;
 }
 .prose-post th {
-  color: var(--color-text-primary);
+  color: var(--color-fg);
   font-weight: 600;
   background: var(--color-accent-soft);
 }
 .prose-post td {
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid var(--color-line);
 }
 .prose-post ul.contains-task-list > li::before {
   content: none;
@@ -443,7 +578,7 @@
 
 /* Code highlighting (highlight.js class names) */
 .prose-post :is(.hljs-comment, .hljs-quote, .hljs-meta) {
-  color: var(--color-text-muted);
+  color: var(--color-fg-muted);
 }
 .prose-post :is(.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-deletion) {
   color: #f0a8a0;

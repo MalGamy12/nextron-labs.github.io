@@ -22,11 +22,11 @@ export function LabTools() {
   return (
     <div>
       <div className="grid gap-x-16 gap-y-5 lg:grid-cols-2">
-        <h3 className="font-display text-3xl leading-tight text-[var(--color-text-primary)] sm:text-4xl">
+        <h3 className="heading-3">
           New with THOR 11: two open-source tools for the lab
         </h3>
         <div className="max-w-xl">
-          <p className="leading-relaxed text-[var(--color-text-secondary)]">
+          <p className="leading-relaxed text-fg-soft">
             THOR 11 is available as a Tech Preview. It can write an Audit Trail, which keeps every object THOR processed
             and not only the findings. When a finding raises a question, the answer is often already in that file.
           </p>
@@ -34,7 +34,7 @@ export function LabTools() {
             href={`${COMPANY_URL}/2026/12/14/thor-v11-reengineering-a-threat-hunting-scanner/`}
             target="_blank"
             rel="noopener noreferrer"
-            className="group mt-4 inline-flex items-center gap-2 text-[15px] text-[var(--color-highlight)]"
+            className="group mt-4 inline-flex items-center gap-2 text-body text-highlight"
           >
             What&apos;s new in THOR 11
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -49,18 +49,18 @@ export function LabTools() {
             <li key={tool.id}>
               <Link
                 href={`/projects/${tool.id}`}
-                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[var(--color-border-strong)] bg-[var(--color-panel)]/70 transition-colors duration-500 hover:border-[var(--color-highlight)]/50"
+                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line-strong bg-panel/70 transition-colors duration-500 hover:border-highlight/50"
               >
-                <div className="relative aspect-video overflow-hidden border-b border-[var(--color-border)]">
+                <div className="relative aspect-video overflow-hidden border-b border-line">
                   <ProjectMedia project={project} sizes="(min-width: 1152px) 560px, (min-width: 768px) 50vw, 100vw" />
                 </div>
                 <div className="flex flex-1 flex-col p-6 sm:p-7">
-                  <p className="text-[15px] text-[var(--color-accent)]">{tool.step}</p>
-                  <p className="mt-1.5 flex items-center justify-between gap-4 font-display text-3xl text-[var(--color-text-primary)]">
+                  <p className="eyebrow text-highlight">{tool.step}</p>
+                  <p className="mt-1.5 flex items-center justify-between gap-4 heading-3">
                     {project.name}
-                    <ArrowRight className="h-5 w-5 shrink-0 text-[var(--color-text-muted)] transition-all duration-300 group-hover:translate-x-1 group-hover:text-[var(--color-highlight)]" />
+                    <ArrowRight className="h-5 w-5 shrink-0 text-fg-muted transition-all duration-300 group-hover:translate-x-1 group-hover:text-highlight" />
                   </p>
-                  <p className="mt-3 text-[15px] leading-relaxed text-[var(--color-text-secondary)]">{tool.text}</p>
+                  <p className="mt-3 text-body leading-relaxed text-fg-soft">{tool.text}</p>
                 </div>
               </Link>
             </li>

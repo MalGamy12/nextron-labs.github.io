@@ -7,10 +7,10 @@ export default function PrivacyPage() {
   return (
     <div className="max-w-3xl mx-auto px-6 pt-32 pb-12">
       <header className="mb-10">
-        <h1 className="font-display text-5xl tracking-tight text-[var(--color-text-primary)]">Privacy Policy</h1>
+        <h1 className="heading-1">Privacy Policy</h1>
       </header>
 
-      <div className="space-y-8 text-[var(--color-text-secondary)] text-sm leading-relaxed">
+      <div className="space-y-8 text-fg-soft text-sm leading-relaxed">
         <p>
           We, Nextron Systems GmbH ("Nextron/we"), are pleased about your visit to our website and your interest in our
           products and services. In the following provisions, we inform you about the type, scope, and purpose of the
@@ -20,7 +20,7 @@ export default function PrivacyPage() {
         </p>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-medium text-[var(--color-text-primary)]">
+          <h2 className="title">
             1. Provider and Data Protection Officer
           </h2>
           <p>Provider of the website and controller in the sense of data protection law is the:</p>
@@ -37,7 +37,7 @@ export default function PrivacyPage() {
               E-mail:{" "}
               <a
                 href="mailto:data.protection@nextron-systems.com"
-                className="text-[var(--color-highlight)] hover:underline"
+                className="text-highlight hover:underline"
               >
                 data.protection@nextron-systems.com
               </a>
@@ -46,7 +46,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-medium text-[var(--color-text-primary)]">
+          <h2 className="title">
             2. Data processing for enabling the website use
           </h2>
           <p>
@@ -76,8 +76,8 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-medium text-[var(--color-text-primary)]">3. Newsletter</h2>
-          <h3 className="font-medium text-[var(--color-text-primary)]">3.1. General information</h3>
+          <h2 className="title">3. Newsletter</h2>
+          <h3 className="font-medium text-fg">3.1. General information</h3>
           <p>
             You can subscribe to the newsletter on our website, which we use to inform you monthly about our products,
             new features and blog posts. The content of the individual newsletter will be briefly described during the
@@ -101,13 +101,13 @@ export default function PrivacyPage() {
             You can withdraw your consent to the sending of the newsletter at any time and unsubscribe from the
             newsletter. You can declare the withdrawal by clicking on the link provided in every newsletter email or by
             sending an email to{" "}
-            <a href="mailto:data.protection@nextron-systems.com" className="text-[var(--color-highlight)] hover:underline">
+            <a href="mailto:data.protection@nextron-systems.com" className="text-highlight hover:underline">
               data.protection@nextron-systems.com
             </a>
             .
           </p>
 
-          <h3 className="font-medium text-[var(--color-text-primary)] mt-4">3.2. Newsletter Tracking</h3>
+          <h3 className="font-medium text-fg mt-4">3.2. Newsletter Tracking</h3>
           <p>
             We would like to point out that we evaluate your user behavior when sending the newsletter in order to
             determine whether and when the newsletter was opened. For this evaluation, the sent e-mails contain
@@ -128,7 +128,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-medium text-[var(--color-text-primary)]">4. Contact</h2>
+          <h2 className="title">4. Contact</h2>
           <p>
             On our website you will find the option to contact us using the appropriate forms. Only the fields marked as
             mandatory (*) must be completed for your inquiry to be answered. Any other information you provide is
@@ -152,7 +152,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-medium text-[var(--color-text-primary)]">5. Applications</h2>
+          <h2 className="title">5. Applications</h2>
           <p>
             You may find vacant job offers on our website. You have the option to apply by e-mail or by post. As part of
             the application, you will be asked to provide personal information (e.g. name and contact details). For the
@@ -168,8 +168,8 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-medium text-[var(--color-text-primary)]">6. Cookies</h2>
-          <h3 className="font-medium text-[var(--color-text-primary)]">6.1. General information about Cookies</h3>
+          <h2 className="title">6. Cookies</h2>
+          <h3 className="font-medium text-fg">6.1. General information about Cookies</h3>
           <p>
             In addition to the data mentioned in section 2, our website uses cookies. Cookies are small text files that
             are stored on your device when you visit our website and enable your browser to be reassigned. Cookies store
@@ -182,16 +182,16 @@ export default function PrivacyPage() {
             may result in limited functionality of our website.
           </p>
 
-          <h3 className="font-medium text-[var(--color-text-primary)] mt-4">6.1.1. Session Cookies</h3>
+          <h3 className="font-medium text-fg mt-4">6.1.1. Session Cookies</h3>
           <p>The session cookies are deleted when you log out or close your browser.</p>
 
-          <h3 className="font-medium text-[var(--color-text-primary)] mt-4">6.1.2. Persistent Cookies</h3>
+          <h3 className="font-medium text-fg mt-4">6.1.2. Persistent Cookies</h3>
           <p>
             These cookies are automatically deleted after a specified period, which may vary depending on the cookie.
             You can delete the cookies at any time in the security settings of your browser.
           </p>
 
-          <h3 className="font-medium text-[var(--color-text-primary)] mt-4">6.1.3. Legal basis</h3>
+          <h3 className="font-medium text-fg mt-4">6.1.3. Legal basis</h3>
           <p>
             The legal basis for essential cookies depends on our legitimate interest (Art. 6 para. 1 sentence 1 lit. f
             GDPR) for the basic functionality of our website.
@@ -204,9 +204,9 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-medium text-[var(--color-text-primary)]">7. Tracking tools / other Services</h2>
+          <h2 className="title">7. Tracking tools / other Services</h2>
 
-          <h3 className="font-medium text-[var(--color-text-primary)]">7.1. Google Analytics</h3>
+          <h3 className="font-medium text-fg">7.1. Google Analytics</h3>
           <p>
             Our website uses the "Google Analytics 4 (GA4) tracking tool. This is a service provided by Google Ireland
             Limited, a company registered and operated in accordance with Irish law, headquartered at Gordon House, 4
@@ -219,40 +219,40 @@ export default function PrivacyPage() {
             GDPR for our further processing of your data. You give your consent to this via our cookie banner.
           </p>
 
-          <h3 className="font-medium text-[var(--color-text-primary)] mt-4">7.2. Google reCaptcha</h3>
+          <h3 className="font-medium text-fg mt-4">7.2. Google reCaptcha</h3>
           <p>
             We use Google reCAPTCHA (hereinafter "reCAPTCHA") on our website. This is a service provided by Google. The
             purpose of reCAPTCHA is to check whether the data input on our website (e.g. when registering for a
             newsletter) is made by a human or by an automated program.
           </p>
 
-          <h3 className="font-medium text-[var(--color-text-primary)] mt-4">7.3. Google Ads Conversion</h3>
+          <h3 className="font-medium text-fg mt-4">7.3. Google Ads Conversion</h3>
           <p>
             We use the "Google Ads Conversion" service to advertise our products on external websites with the help of
             advertising material and to determine success of our advertising measures.
           </p>
 
-          <h3 className="font-medium text-[var(--color-text-primary)] mt-4">7.4. Google Tag Manager</h3>
+          <h3 className="font-medium text-fg mt-4">7.4. Google Tag Manager</h3>
           <p>
             We use Google Tag Manager "GTM". This Google service allows website tags to be managed via an interface.
             However, GTM only implements tags. In this respect, no cookies are used.
           </p>
 
-          <h3 className="font-medium text-[var(--color-text-primary)] mt-4">7.5. Leadfeeder</h3>
+          <h3 className="font-medium text-fg mt-4">7.5. Leadfeeder</h3>
           <p>
             Our website uses the technologies of Dealfront (Dealfront Finland Oy as part of Dealfront Group GmbH) to
             analyze visitor behavior. In this process, the IP address of a visitor is processed to help us understand
             which businesses (B2B) are visiting our site.
           </p>
 
-          <h3 className="font-medium text-[var(--color-text-primary)] mt-4">7.6. Microsoft Clarity</h3>
+          <h3 className="font-medium text-fg mt-4">7.6. Microsoft Clarity</h3>
           <p>
             We partner with Microsoft Clarity and Microsoft Advertising to capture how you use and interact with our
             website through behavioral metrics, heatmaps, and session replay to improve and market our
             products/services.
           </p>
 
-          <h3 className="font-medium text-[var(--color-text-primary)] mt-4">7.7. HubSpot Website Tracking</h3>
+          <h3 className="font-medium text-fg mt-4">7.7. HubSpot Website Tracking</h3>
           <p>
             We use HubSpot to understand how visitors use our website and to improve our services. It helps us recognize
             visits, count sessions, and connect form submissions with website activity.
@@ -260,7 +260,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-medium text-[var(--color-text-primary)]">8. Social Plugins – YouTube</h2>
+          <h2 className="title">8. Social Plugins – YouTube</h2>
           <p>
             Our website uses plug-ins from YouTube, which is operated by Google. If you visit one of our websites
             featuring a YouTube plug-in and actively click on the corresponding field, a connection to YouTube servers
@@ -269,7 +269,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-medium text-[var(--color-text-primary)]">9. (Social) Media presence</h2>
+          <h2 className="title">9. (Social) Media presence</h2>
           <p>
             Our website contains links to (social) networks (X, LinkedIn, Discord, GitHub and YouTube). These websites
             are operated exclusively by third parties. If you follow the links, the respective provider may process
@@ -278,7 +278,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-medium text-[var(--color-text-primary)]">
+          <h2 className="title">
             10. Links to websites of other providers
           </h2>
           <p>
@@ -289,7 +289,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-medium text-[var(--color-text-primary)]">11. Data transfer</h2>
+          <h2 className="title">11. Data transfer</h2>
           <p>
             A transfer of your personal data to third parties generally does not take place unless we are legally
             obliged to do so, the data transfer is necessary for the execution of the contractual relationship, or you
@@ -298,7 +298,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-medium text-[var(--color-text-primary)]">
+          <h2 className="title">
             12. Duration for which personal data is stored
           </h2>
           <p>
@@ -309,7 +309,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-medium text-[var(--color-text-primary)]">13. Your rights</h2>
+          <h2 className="title">13. Your rights</h2>
           <p>Within the framework of the legal requirements, you have a fundamental claim against Nextron for:</p>
           <ul className="list-disc pl-8 space-y-1">
             <li>Confirmation as to whether personal data concerning you is processed by Nextron</li>
@@ -332,7 +332,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-medium text-[var(--color-text-primary)]">14. Data security</h2>
+          <h2 className="title">14. Data security</h2>
           <p>
             For security reasons and to protect the transmission of confidential content that you send to us as a site
             operator, our website uses an SSL or TLS encryption. Thus, the data that you submit via this website is for
@@ -342,19 +342,19 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-medium text-[var(--color-text-primary)]">15. No automated individual decision</h2>
+          <h2 className="title">15. No automated individual decision</h2>
           <p>We do not use your personal data for automated individual decisions.</p>
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-medium text-[var(--color-text-primary)]">16. Changes to our privacy policy</h2>
+          <h2 className="title">16. Changes to our privacy policy</h2>
           <p>
             We reserve the right to change this Privacy Policy at any time in accordance with applicable privacy laws.
           </p>
         </section>
 
-        <section className="pt-4 border-t border-[var(--color-border)]">
-          <p className="text-[var(--color-text-muted)]">The current status is July 2025.</p>
+        <section className="pt-4 border-t border-line">
+          <p className="text-fg-muted">The current status is July 2025.</p>
         </section>
       </div>
     </div>

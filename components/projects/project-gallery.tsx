@@ -63,7 +63,7 @@ export function ProjectGallery({ images, name }: { images: GalleryImage[]; name:
                 type="button"
                 onClick={() => open(i)}
                 aria-label={`Open screenshot: ${image.caption ?? `${name} ${i + 1}`}`}
-                className="relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-[var(--color-border)] bg-[#080a0a] transition-colors hover:border-[var(--color-highlight)]/50 focus-visible:border-[var(--color-highlight)] focus-visible:outline-none"
+                className="relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-line bg-[#080a0a] transition-colors hover:border-highlight/50 focus-visible:border-highlight focus-visible:outline-none"
               >
                 <Image
                   src={image.src}
@@ -77,12 +77,12 @@ export function ProjectGallery({ images, name }: { images: GalleryImage[]; name:
                       : "object-contain p-3 transition-transform duration-500 group-hover:scale-[1.02]"
                   }
                 />
-                <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/70 text-[var(--color-text-primary)] opacity-0 transition-opacity group-hover:opacity-100">
+                <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/70 text-fg opacity-0 transition-opacity group-hover:opacity-100">
                   <Maximize2 className="h-3.5 w-3.5" />
                 </span>
               </button>
               {image.caption && (
-                <figcaption className="mt-3 text-sm leading-snug text-[var(--color-text-muted)]">{image.caption}</figcaption>
+                <figcaption className="mt-3 text-sm leading-snug text-fg-muted">{image.caption}</figcaption>
               )}
             </figure>
           )
@@ -93,7 +93,7 @@ export function ProjectGallery({ images, name }: { images: GalleryImage[]; name:
         ref={dialog}
         aria-label={`${name} screenshots`}
         onClick={closeOnBackdrop}
-        className="m-0 h-full max-h-none w-full max-w-none bg-black/95 p-0 text-[var(--color-text-primary)] backdrop:bg-black/60"
+        className="m-0 h-full max-h-none w-full max-w-none bg-black/95 p-0 text-fg backdrop:bg-black/60"
       >
         {current && (
           <div className="flex h-full flex-col items-center justify-center gap-4 px-4 py-6 sm:px-16" onClick={closeOnBackdrop}>
@@ -106,13 +106,13 @@ export function ProjectGallery({ images, name }: { images: GalleryImage[]; name:
                 height={current.height}
                 sizes="100vw"
                 unoptimized={current.src.endsWith(".svg")}
-                className="h-auto max-h-full w-auto max-w-full rounded-lg border border-[var(--color-border-strong)] object-contain"
+                className="h-auto max-h-full w-auto max-w-full rounded-lg border border-line-strong object-contain"
               />
             </div>
             <div className="flex w-full max-w-4xl items-center justify-between gap-4">
-              <p className="text-sm text-[var(--color-text-secondary)]">{current.caption}</p>
+              <p className="text-sm text-fg-soft">{current.caption}</p>
               {images.length > 1 && (
-                <span className="shrink-0 font-mono text-xs text-[var(--color-text-muted)]">
+                <span className="shrink-0 meta text-fg-muted">
                   {index! + 1} / {images.length}
                 </span>
               )}
@@ -124,7 +124,7 @@ export function ProjectGallery({ images, name }: { images: GalleryImage[]; name:
           type="button"
           onClick={close}
           aria-label="Close"
-          className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-border-strong)] bg-black/60 transition-colors hover:border-[var(--color-highlight)]/60 hover:text-[var(--color-highlight)]"
+          className="absolute right-4 top-4 btn-icon"
         >
           <X className="h-4 w-4" />
         </button>
@@ -134,7 +134,7 @@ export function ProjectGallery({ images, name }: { images: GalleryImage[]; name:
               type="button"
               onClick={() => step(-1)}
               aria-label="Previous screenshot"
-              className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--color-border-strong)] bg-black/60 transition-colors hover:border-[var(--color-highlight)]/60 hover:text-[var(--color-highlight)]"
+              className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line-strong bg-black/60 transition-colors hover:border-highlight/60 hover:text-highlight"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -142,7 +142,7 @@ export function ProjectGallery({ images, name }: { images: GalleryImage[]; name:
               type="button"
               onClick={() => step(1)}
               aria-label="Next screenshot"
-              className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--color-border-strong)] bg-black/60 transition-colors hover:border-[var(--color-highlight)]/60 hover:text-[var(--color-highlight)]"
+              className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line-strong bg-black/60 transition-colors hover:border-highlight/60 hover:text-highlight"
             >
               <ChevronRight className="h-5 w-5" />
             </button>

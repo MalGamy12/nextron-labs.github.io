@@ -30,17 +30,17 @@ const ROWS = [
 export function CloudComparison() {
   return (
     <div>
-      <h3 className="font-display text-3xl leading-tight text-[var(--color-text-primary)] sm:text-4xl">
+      <h3 className="heading-3">
         THOR Cloud or Management Center?
       </h3>
-      <table role="table" className="mt-7 block w-full text-left text-[15px] leading-relaxed sm:table">
+      <table role="table" className="mt-7 block w-full text-left text-body leading-relaxed sm:table">
         <thead role="rowgroup" className="block sm:table-header-group">
           <tr role="row" className="grid grid-cols-2 gap-x-5 sm:table-row">
             <td role="cell" className="hidden sm:table-cell sm:w-[22%]" />
-            <th role="columnheader" scope="col" className="pb-4 font-medium text-[var(--color-text-primary)] sm:w-[39%] sm:pr-8">
+            <th role="columnheader" scope="col" className="pb-4 font-medium text-fg sm:w-[39%] sm:pr-8">
               THOR Cloud
             </th>
-            <th role="columnheader" scope="col" className="pb-4 font-medium text-[var(--color-accent)]">
+            <th role="columnheader" scope="col" className="pb-4 font-medium text-accent">
               Management Center and Analysis Cockpit
             </th>
           </tr>
@@ -50,19 +50,19 @@ export function CloudComparison() {
             <tr
               role="row"
               key={row.label}
-              className="grid grid-cols-2 gap-x-5 gap-y-1.5 border-t border-[var(--color-border-strong)] py-4 sm:table-row sm:py-0"
+              className="grid grid-cols-2 gap-x-5 gap-y-1.5 border-t border-line-strong py-4 sm:table-row sm:py-0"
             >
               <th
                 role="rowheader"
                 scope="row"
-                className="col-span-2 font-normal text-[var(--color-text-muted)] sm:py-4 sm:pr-8 sm:align-top"
+                className="col-span-2 font-normal text-fg-muted sm:py-4 sm:pr-8 sm:align-top"
               >
                 {row.label}
               </th>
-              <td role="cell" className="text-[var(--color-text-secondary)] sm:py-4 sm:pr-8 sm:align-top">
+              <td role="cell" className="text-fg-soft sm:py-4 sm:pr-8 sm:align-top">
                 {row.cloud}
               </td>
-              <td role="cell" className="text-[var(--color-text-primary)] sm:py-4 sm:align-top">
+              <td role="cell" className="text-fg sm:py-4 sm:align-top">
                 {row.onPrem}
               </td>
             </tr>

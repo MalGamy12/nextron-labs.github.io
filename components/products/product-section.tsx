@@ -21,30 +21,30 @@ export function ProductSection({ product, flip }: { product: Product; flip: bool
 
   const heading = (
     <>
-      <p className="text-[15px] text-[var(--color-accent)]">{product.where}</p>
-      <h2 className="mt-3 font-display text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
+      <p className="eyebrow text-highlight">{product.where}</p>
+      <h2 className="mt-3 heading-2">
         {product.name}
       </h2>
-      <p className="mt-6 max-w-xl text-xl leading-snug text-[var(--color-text-primary)]">{product.essence}</p>
+      <p className="mt-6 max-w-xl text-xl leading-snug text-fg">{product.essence}</p>
     </>
   )
 
   const details = (
     <>
-      <div className="max-w-xl space-y-4 text-[17px] leading-relaxed text-[var(--color-text-secondary)]">
+      <div className="max-w-xl space-y-4 text-body-lg leading-relaxed text-fg-soft">
         {product.body.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
       </div>
-      <div className="mt-7 max-w-xl border-l-2 border-[var(--color-highlight)]/70 pl-5">
-        <p className="text-sm font-medium text-[var(--color-highlight)]">Often misunderstood</p>
-        <p className="mt-1.5 leading-relaxed text-[var(--color-text-secondary)]">{product.isNot}</p>
+      <div className="mt-7 max-w-xl border-l-2 border-highlight/70 pl-5">
+        <p className="text-sm font-medium text-highlight">Often misunderstood</p>
+        <p className="mt-1.5 leading-relaxed text-fg-soft">{product.isNot}</p>
       </div>
     </>
   )
 
   return (
-    <section id={product.id} className="scroll-mt-20 border-t border-[var(--color-border)] px-6 py-20 sm:py-28">
+    <section id={product.id} className="scroll-mt-20 border-t border-line px-6 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl">
         {wide ? (
           <>
@@ -72,15 +72,15 @@ export function ProductSection({ product, flip }: { product: Product; flip: bool
           <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-3">
             {product.specs.map((spec) => (
               <div key={spec.label}>
-                <dt className="text-sm text-[var(--color-text-muted)]">{spec.label}</dt>
-                <dd className="mt-1.5 text-[15px] leading-relaxed text-[var(--color-text-primary)]">{spec.text}</dd>
+                <dt className="text-sm text-fg-muted">{spec.label}</dt>
+                <dd className="mt-1.5 text-body leading-relaxed text-fg">{spec.text}</dd>
               </div>
             ))}
           </dl>
           {product.command && (
-            <div className="mt-8 rounded-2xl border border-[var(--color-border)] bg-[#0b0e0e] px-5 py-4">
-              <p className="text-sm text-[var(--color-text-muted)]">{product.command.note}</p>
-              <pre className="mt-2 whitespace-pre-wrap break-words font-mono text-[13.5px] text-[#c6f5e7]">
+            <div className="mt-8 rounded-2xl border border-line bg-[#0b0e0e] px-5 py-4">
+              <p className="text-sm text-fg-muted">{product.command.note}</p>
+              <pre className="mt-2 whitespace-pre-wrap break-words font-mono text-caption text-[#c6f5e7]">
                 <code>{product.command.code}</code>
               </pre>
             </div>
@@ -93,7 +93,7 @@ export function ProductSection({ product, flip }: { product: Product; flip: bool
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-full border border-[var(--color-highlight)]/40 bg-[var(--color-highlight-soft)] px-5 py-3 text-sm text-[var(--color-highlight)] transition-all duration-300 hover:bg-[var(--color-highlight)]/15 hover:shadow-[0_0_30px_-5px_var(--color-highlight-glow)]"
+                  className="group btn btn-ghost"
                 >
                   {link.label}
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -104,7 +104,7 @@ export function ProductSection({ product, flip }: { product: Product; flip: bool
               <Link
                 key={project.id}
                 href={`/projects/${project.id}`}
-                className="group inline-flex items-center gap-2 text-sm text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-highlight)]"
+                className="group inline-flex items-center gap-2 text-sm text-fg-soft transition-colors hover:text-highlight"
               >
                 Open source from the lab: {project.name}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

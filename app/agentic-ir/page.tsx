@@ -15,9 +15,9 @@ export const metadata: Metadata = {
 
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties
 
-const sectionLabel = "font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--color-highlight)]"
-const h2 = "font-display text-4xl leading-[1.02] tracking-tight text-[var(--color-text-primary)] sm:text-6xl"
-const body = "text-[17px] leading-relaxed text-[var(--color-text-secondary)]"
+const sectionLabel = "eyebrow text-highlight"
+const h2 = "heading-2"
+const body = "text-body-lg leading-relaxed text-fg-soft"
 
 const STEPS = [
   {
@@ -101,11 +101,11 @@ const DEPLOYMENTS = [
 
 function KeyValues({ rows }: { rows: string[][] }) {
   return (
-    <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-background-deep)]/70 px-4 py-3 font-mono text-[13px]">
+    <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-xl border border-line bg-base/70 px-4 py-3 font-mono text-caption">
       {rows.map(([k, v]) => (
         <div key={k} className="contents">
-          <dt className="text-[var(--color-text-muted)]">{k}</dt>
-          <dd className="min-w-0 break-words text-[var(--color-text-primary)]">{v}</dd>
+          <dt className="text-fg-muted">{k}</dt>
+          <dd className="min-w-0 break-words text-fg">{v}</dd>
         </div>
       ))}
     </dl>
@@ -121,16 +121,16 @@ export default function AgenticIrPage() {
       <div className="mx-auto max-w-[75rem] px-6 pb-20 pt-32 sm:pt-36 lg:pt-40">
         <p className={`rise ${sectionLabel}`}>Labs concept · Agentic IR in a Box</p>
         <header className="mt-6 grid gap-x-16 gap-y-7 lg:grid-cols-[1.15fr_1fr] lg:items-end">
-          <h1 className="rise font-display text-5xl leading-[0.95] tracking-tight text-[var(--color-text-primary)] sm:text-7xl" style={delay(60)}>
+          <h1 className="rise heading-1" style={delay(60)}>
             Incident response <span className="text-sheen font-code whitespace-nowrap">in a day</span>, not in weeks
           </h1>
           <div className="rise max-w-xl space-y-4" style={delay(120)}>
-            <p className="text-lg leading-relaxed text-[var(--color-text-secondary)]">
+            <p className="lead text-fg-soft">
               A typical incident analysis takes one to two weeks, mostly analysts reading raw data by hand. We are working
               on a way to cut that to about one working day: THOR scans every affected system once, AI workers build the
               case from the evidence, and an analyst signs it off.
             </p>
-            <p className="text-[15px] leading-relaxed text-[var(--color-text-muted)]">
+            <p className="text-body leading-relaxed text-fg-muted">
               This is a concept, not a released product. The timings on this page are goals until a pilot has measured
               them.
             </p>
@@ -142,7 +142,7 @@ export default function AgenticIrPage() {
       </div>
 
       {/* ───────────── The speed-up ───────────── */}
-      <section className="border-t border-[var(--color-border)] px-6 py-20 sm:py-28">
+      <section className="border-t border-line px-6 py-20 sm:py-28">
         <div className="mx-auto max-w-6xl">
           <Reveal className="grid gap-x-16 gap-y-6 lg:grid-cols-2 lg:items-end">
             <div>
@@ -162,7 +162,7 @@ export default function AgenticIrPage() {
       </section>
 
       {/* ───────────── Three steps ───────────── */}
-      <section className="border-t border-[var(--color-border)] px-6 py-20 sm:py-28">
+      <section className="border-t border-line px-6 py-20 sm:py-28">
         <div className="mx-auto max-w-6xl">
           <Reveal>
             <p className={sectionLabel}>How it works</p>
@@ -170,10 +170,10 @@ export default function AgenticIrPage() {
           </Reveal>
           <ol className="mt-14 grid gap-4 md:grid-cols-3">
             {STEPS.map((step, index) => (
-              <Reveal as="li" key={step.title} delay={index * 90} className="flex flex-col rounded-[1.5rem] border border-[var(--color-border)] bg-[var(--color-panel)]/70 p-6">
-                <p className="font-mono text-[12px] text-[var(--color-accent)]">0{index + 1}</p>
-                <p className="mt-2 font-display text-2xl text-[var(--color-text-primary)]">{step.title}</p>
-                <p className="mt-3 flex-1 text-[15px] leading-relaxed text-[var(--color-text-secondary)]">{step.text}</p>
+              <Reveal as="li" key={step.title} delay={index * 90} className="flex flex-col rounded-[1.5rem] border border-line bg-panel/70 p-6">
+                <p className="font-mono text-xs text-accent">0{index + 1}</p>
+                <p className="mt-2 title">{step.title}</p>
+                <p className="mt-3 flex-1 text-body leading-relaxed text-fg-soft">{step.text}</p>
                 <div className="mt-6">
                   <KeyValues rows={step.keys} />
                 </div>
@@ -184,7 +184,7 @@ export default function AgenticIrPage() {
       </section>
 
       {/* ───────────── The audit trail log ───────────── */}
-      <section className="border-t border-[var(--color-border)] px-6 py-20 sm:py-28">
+      <section className="border-t border-line px-6 py-20 sm:py-28">
         <div className="mx-auto grid max-w-6xl gap-x-16 gap-y-12 lg:grid-cols-2">
           <Reveal>
             <p className={sectionLabel}>The input</p>
@@ -196,25 +196,25 @@ export default function AgenticIrPage() {
           </Reveal>
           <Reveal delay={100} className="space-y-8">
             <div>
-              <p className="text-lg font-medium text-[var(--color-text-primary)]">What it records</p>
-              <ul className="mt-3 space-y-2 text-[15px] leading-relaxed text-[var(--color-text-secondary)]">
+              <p className="title">What it records</p>
+              <ul className="mt-3 space-y-2 text-body leading-relaxed text-fg-soft">
                 <li>Files, processes, services, registry entries and log entries, with path, size, hashes and timestamps.</li>
                 <li>The objects THOR examined without a hit, not only the findings.</li>
                 <li>References between objects, for example an archive and the files extracted from it.</li>
                 <li>THOR&apos;s findings on top, each with level, rule and score.</li>
               </ul>
             </div>
-            <div className="grid gap-6 border-t border-[var(--color-border)] pt-8 sm:grid-cols-2">
+            <div className="grid gap-6 border-t border-line pt-8 sm:grid-cols-2">
               <div>
-                <p className="text-lg font-medium text-[var(--color-text-primary)]">Pre-scored by THOR</p>
-                <p className="mt-2 text-[15px] leading-relaxed text-[var(--color-text-secondary)]">
+                <p className="title">Pre-scored by THOR</p>
+                <p className="mt-2 text-body leading-relaxed text-fg-soft">
                   Nextron&apos;s YARA, Sigma and IOC rules score every finding. Workers start from a ranked list, not from
                   millions of neutral rows.
                 </p>
               </div>
               <div>
-                <p className="text-lg font-medium text-[var(--color-text-primary)]">Lighter than a disk image</p>
-                <p className="mt-2 text-[15px] leading-relaxed text-[var(--color-text-secondary)]">
+                <p className="title">Lighter than a disk image</p>
+                <p className="mt-2 text-body leading-relaxed text-fg-soft">
                   No file contents and no raw artifacts to parse, unlike a triage collection. Structured objects give
                   the workers concrete things to query and follow.
                 </p>
@@ -225,7 +225,7 @@ export default function AgenticIrPage() {
       </section>
 
       {/* ───────────── AI workers and correlation ───────────── */}
-      <section className="border-t border-[var(--color-border)] px-6 py-20 sm:py-28">
+      <section className="border-t border-line px-6 py-20 sm:py-28">
         <div className="mx-auto max-w-6xl">
           <Reveal className="grid gap-x-16 gap-y-6 lg:grid-cols-2 lg:items-end">
             <div>
@@ -239,14 +239,14 @@ export default function AgenticIrPage() {
             </p>
           </Reveal>
           <Reveal className="mt-14">
-            <ul className="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+            <ul className="divide-y divide-line border-y border-line">
               {QUESTIONS.map((item) => (
                 <li key={item.q} className="grid gap-1 py-5 sm:grid-cols-[14rem_1fr_auto] sm:items-baseline sm:gap-6">
-                  <p className="font-mono text-[14px] text-[var(--color-text-primary)]">{item.q}</p>
-                  <p className="text-[15px] text-[var(--color-text-secondary)]">{item.text}</p>
+                  <p className="font-mono text-sm text-fg">{item.q}</p>
+                  <p className="text-body text-fg-soft">{item.text}</p>
                   <p
-                    className={`font-mono text-[10px] uppercase tracking-[0.2em] ${
-                      item.planned ? "text-[var(--color-text-muted)]" : "text-[var(--color-accent)]"
+                    className={`eyebrow ${
+                      item.planned ? "text-fg-muted" : "text-accent"
                     }`}
                   >
                     {item.planned ? "planned" : "worker"}
@@ -256,7 +256,7 @@ export default function AgenticIrPage() {
             </ul>
           </Reveal>
           <Reveal className="mt-20">
-            <h3 className="font-display text-3xl leading-tight text-[var(--color-text-primary)] sm:text-4xl">
+            <h3 className="heading-3">
               Correlation builds the case
             </h3>
             <p className={`mt-4 max-w-2xl ${body}`}>
@@ -271,7 +271,7 @@ export default function AgenticIrPage() {
       </section>
 
       {/* ───────────── Safety ───────────── */}
-      <section className="border-t border-[var(--color-border)] px-6 py-20 sm:py-28">
+      <section className="border-t border-line px-6 py-20 sm:py-28">
         <div className="mx-auto grid max-w-6xl gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.3fr]">
           <Reveal>
             <p className={sectionLabel}>Why it is safe</p>
@@ -284,9 +284,9 @@ export default function AgenticIrPage() {
           <Reveal delay={100}>
             <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
               {SAFETY.map((item) => (
-                <li key={item.title} className="border-t border-[var(--color-accent)]/30 pt-5">
-                  <p className="text-lg font-medium text-[var(--color-text-primary)]">{item.title}</p>
-                  <p className="mt-2 text-[15px] leading-relaxed text-[var(--color-text-secondary)]">{item.text}</p>
+                <li key={item.title} className="border-t border-accent/30 pt-5">
+                  <p className="title">{item.title}</p>
+                  <p className="mt-2 text-body leading-relaxed text-fg-soft">{item.text}</p>
                 </li>
               ))}
             </ul>
@@ -295,7 +295,7 @@ export default function AgenticIrPage() {
       </section>
 
       {/* ───────────── Timeline ───────────── */}
-      <section className="border-t border-[var(--color-border)] px-6 py-20 sm:py-28">
+      <section className="border-t border-line px-6 py-20 sm:py-28">
         <div className="mx-auto max-w-6xl">
           <Reveal className="grid gap-x-16 gap-y-6 lg:grid-cols-2 lg:items-end">
             <div>
@@ -315,7 +315,7 @@ export default function AgenticIrPage() {
       </section>
 
       {/* ───────────── Deployment ───────────── */}
-      <section className="border-t border-[var(--color-border)] px-6 py-20 sm:py-28">
+      <section className="border-t border-line px-6 py-20 sm:py-28">
         <div className="mx-auto max-w-6xl">
           <Reveal className="grid gap-x-16 gap-y-6 lg:grid-cols-2 lg:items-end">
             <div>
@@ -334,16 +334,16 @@ export default function AgenticIrPage() {
                 delay={index * 90}
                 className={`rounded-[1.5rem] border p-6 sm:p-8 ${
                   index === 1
-                    ? "border-[var(--color-accent)]/35 bg-[var(--color-accent-soft)]"
-                    : "border-[var(--color-border)] bg-[var(--color-panel)]/70"
+                    ? "border-accent/35 bg-accent-soft"
+                    : "border-line bg-panel/70"
                 }`}
               >
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--color-text-muted)]">{mode.name}</p>
-                <p className="mt-2 font-display text-2xl text-[var(--color-text-primary)]">{mode.title}</p>
+                <p className="eyebrow text-fg-muted">{mode.name}</p>
+                <p className="mt-2 title">{mode.title}</p>
                 <div className="mt-5">
                   <KeyValues rows={mode.keys} />
                 </div>
-                <p className="mt-5 text-[15px] leading-relaxed text-[var(--color-text-secondary)]">{mode.note}</p>
+                <p className="mt-5 text-body leading-relaxed text-fg-soft">{mode.note}</p>
               </Reveal>
             ))}
           </div>
@@ -353,11 +353,11 @@ export default function AgenticIrPage() {
       {/* ───────────── Pilot partners ───────────── */}
       <section className="px-6 pb-8">
         <Reveal className="mx-auto max-w-6xl">
-          <div className="rounded-[2rem] border border-[var(--color-border-strong)] bg-[var(--color-accent-soft)] p-7 sm:p-12">
+          <div className="rounded-3xl border border-line-strong bg-accent-soft p-7 sm:p-12">
             <div className="grid gap-x-16 gap-y-8 lg:grid-cols-2 lg:items-end">
               <div>
-                <p className="text-[15px] text-[var(--color-accent)]">For IR firms and CSIRTs</p>
-                <h2 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight text-[var(--color-text-primary)] sm:text-5xl">
+                <p className="eyebrow text-highlight">For IR firms and CSIRTs</p>
+                <h2 className="mt-3 heading-2">
                   Become a <span className="text-sheen font-code whitespace-nowrap">pilot partner</span>
                 </h2>
               </div>
@@ -372,14 +372,14 @@ export default function AgenticIrPage() {
                     href={`${COMPANY_URL}/get-started/`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 rounded-full bg-[var(--color-highlight)] px-6 py-3.5 text-sm font-medium text-[var(--color-highlight-ink)] shadow-[0_0_50px_-8px_var(--color-highlight-glow)] transition-all duration-300 hover:shadow-[0_0_60px_0_var(--color-highlight-glow)]"
+                    className="group btn btn-primary"
                   >
                     Talk to us
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>
                   <Link
                     href="/projects/thor-lens"
-                    className="group inline-flex items-center gap-2 rounded-full border border-[var(--color-border-strong)] bg-black/45 px-6 py-3.5 text-sm text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-highlight)]/50 hover:text-[var(--color-highlight)]"
+                    className="group btn btn-ghost"
                   >
                     Try THOR Lens
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

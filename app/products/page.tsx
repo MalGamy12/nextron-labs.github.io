@@ -34,10 +34,10 @@ export default function ProductsPage() {
       {/* ───────────── Intro and coverage map ───────────── */}
       <div className="mx-auto max-w-[75rem] px-6 pb-24 pt-32 sm:pt-36 lg:pt-40">
         <header className="grid gap-x-16 gap-y-7 lg:grid-cols-[1.15fr_1fr] lg:items-end">
-          <h1 className="rise font-display text-5xl leading-[0.95] tracking-tight text-[var(--color-text-primary)] sm:text-7xl">
+          <h1 className="rise heading-1">
             Find what your EDR <span className="text-sheen font-code">didn&apos;t see</span>
           </h1>
-          <p className="rise max-w-xl text-lg leading-relaxed text-[var(--color-text-secondary)]" style={delay(100)}>
+          <p className="rise max-w-xl lead text-fg-soft" style={delay(100)}>
             The tools in this lab are free. They grew around the products we build at Nextron Systems: scanners, an
             endpoint agent and rule feeds that look for traces of attackers. The map shows where your security stack
             looks today, and which product covers the rest.
@@ -49,13 +49,13 @@ export default function ProductsPage() {
       </div>
 
       {/* ───────────── Place in the stack ───────────── */}
-      <section className="border-t border-[var(--color-border)] px-6 py-20 sm:py-28">
+      <section className="border-t border-line px-6 py-20 sm:py-28">
         <div className="mx-auto max-w-6xl">
           <Reveal className="grid gap-x-16 gap-y-6 lg:grid-cols-2 lg:items-end">
-            <h2 className="font-display text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
+            <h2 className="heading-2">
               Keep your AV, EDR and SIEM
             </h2>
-            <p className="max-w-xl text-[17px] leading-relaxed text-[var(--color-text-secondary)]">
+            <p className="max-w-xl text-body-lg leading-relaxed text-fg-soft">
               They stop and record attacks as they happen. Our scanners answer a different question: has somebody already
               been here? For that, they examine the system itself and not the alerts about it.
             </p>
@@ -67,13 +67,13 @@ export default function ProductsPage() {
       </section>
 
       {/* ───────────── Place in the security cycle ───────────── */}
-      <section className="border-t border-[var(--color-border)] px-6 py-20 sm:py-28">
+      <section className="border-t border-line px-6 py-20 sm:py-28">
         <div className="mx-auto max-w-6xl">
           <Reveal className="grid gap-x-16 gap-y-6 lg:grid-cols-2 lg:items-end">
-            <h2 className="font-display text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
+            <h2 className="heading-2">
               The stage most stacks skip
             </h2>
-            <p className="max-w-xl text-[17px] leading-relaxed text-[var(--color-text-secondary)]">
+            <p className="max-w-xl text-body-lg leading-relaxed text-fg-soft">
               The NIST Cybersecurity Framework describes security work as a cycle: identify, protect, detect, respond
               and recover. One question has no stage of its own in it: has somebody already been here? We added that
               stage, because it is where we work. In two of the others, we have nothing to offer.
@@ -86,13 +86,13 @@ export default function ProductsPage() {
       </section>
 
       {/* ───────────── Use cases ───────────── */}
-      <section id="use-cases" className="scroll-mt-20 border-t border-[var(--color-border)] px-6 py-20 sm:py-28">
+      <section id="use-cases" className="scroll-mt-20 border-t border-line px-6 py-20 sm:py-28">
         <div className="mx-auto max-w-6xl">
           <Reveal className="grid gap-x-16 gap-y-6 lg:grid-cols-2 lg:items-end">
-            <h2 className="font-display text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
+            <h2 className="heading-2">
               What people use it for
             </h2>
-            <div className="max-w-xl space-y-4 text-[17px] leading-relaxed text-[var(--color-text-secondary)]">
+            <div className="max-w-xl space-y-4 text-body-lg leading-relaxed text-fg-soft">
               <p>
                 Nextron is a detection engineering company. We write detections, and we build the scanners that apply
                 them. The most valuable detections are generic: they describe how attackers work and not one known
@@ -105,7 +105,7 @@ export default function ProductsPage() {
                   href={`${COMPANY_URL}/2026/10/06/update-on-citrix-netscaler-cve-2026-88771-and-cve-2026-88772-expanded-thor-detection-coverage/`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[var(--color-highlight)] underline decoration-[var(--color-highlight)]/30 underline-offset-4"
+                  className="text-highlight underline decoration-highlight/30 underline-offset-4"
                 >
                   Read the report
                 </a>
@@ -116,7 +116,7 @@ export default function ProductsPage() {
             <UseCases />
           </div>
           <Reveal className="mt-16">
-            <p className="max-w-3xl font-display text-3xl leading-tight text-[var(--color-text-primary)] sm:text-4xl">
+            <p className="max-w-3xl heading-3">
               All products draw on the same research: more than 30,000 YARA rules, Sigma rules and IOCs, maintained by
               our own team.
             </p>
@@ -132,15 +132,15 @@ export default function ProductsPage() {
       {/* ───────────── Supply chain preview ───────────── */}
       <section id="supply-chain" className="scroll-mt-20 px-6 pb-20 sm:pb-28">
         <Reveal className="mx-auto max-w-6xl">
-          <div className="rounded-[2rem] border border-[var(--color-border-strong)] bg-[var(--color-accent-soft)] p-7 sm:p-12">
+          <div className="rounded-3xl border border-line-strong bg-accent-soft p-7 sm:p-12">
             <div className="grid gap-x-16 gap-y-6 lg:grid-cols-2">
               <div>
-                <p className="text-[15px] text-[var(--color-accent)]">In development</p>
-                <h2 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight text-[var(--color-text-primary)] sm:text-5xl">
+                <p className="eyebrow text-highlight">In development</p>
+                <h2 className="mt-3 heading-2">
                   Next for Valhalla: software artifacts
                 </h2>
               </div>
-              <div className="max-w-xl space-y-4 text-[17px] leading-relaxed text-[var(--color-text-secondary)]">
+              <div className="max-w-xl space-y-4 text-body-lg leading-relaxed text-fg-soft">
                 <p>
                   YARA and Sigma feeds are available today. We are working on extending the service to software artifacts,
                   to help you detect supply-chain threats.
@@ -153,9 +153,9 @@ export default function ProductsPage() {
             </div>
             <dl className="mt-12 grid gap-8 sm:grid-cols-3">
               {FUNNEL.map((step) => (
-                <div key={step.value} className="flex flex-col-reverse justify-end border-t border-[var(--color-accent)]/30 pt-5">
-                  <dt className="mt-2 max-w-[17rem] leading-snug text-[var(--color-text-secondary)]">{step.text}</dt>
-                  <dd className="font-display text-5xl text-[var(--color-text-primary)]">{step.value}</dd>
+                <div key={step.value} className="flex flex-col-reverse justify-end border-t border-accent/30 pt-5">
+                  <dt className="mt-2 max-w-[17rem] leading-snug text-fg-soft">{step.text}</dt>
+                  <dd className="font-display text-5xl text-fg">{step.value}</dd>
                 </div>
               ))}
             </dl>
@@ -163,7 +163,7 @@ export default function ProductsPage() {
               href={`${COMPANY_URL}/2026/06/19/oss-artifact-scanning-at-scale/`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group mt-10 inline-flex items-center gap-2 text-[15px] text-[var(--color-highlight)]"
+              className="group mt-10 inline-flex items-center gap-2 text-body text-highlight"
             >
               How the pipeline works
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -173,13 +173,13 @@ export default function ProductsPage() {
       </section>
 
       {/* ───────────── Try it ───────────── */}
-      <section className="border-t border-[var(--color-border)] px-6 pb-8 pt-20 sm:pt-28">
+      <section className="border-t border-line px-6 pb-8 pt-20 sm:pt-28">
         <div className="mx-auto grid max-w-6xl gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.3fr]">
           <Reveal>
-            <h2 className="font-display text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
+            <h2 className="heading-2">
               Try it yourself first
             </h2>
-            <p className="mt-6 max-w-md text-[17px] leading-relaxed text-[var(--color-text-secondary)]">
+            <p className="mt-6 max-w-md text-body-lg leading-relaxed text-fg-soft">
               Three products have a free edition. They use open-source rules, so they find less than the full versions, but
               you see how the tools work on your own systems.
             </p>
@@ -187,14 +187,14 @@ export default function ProductsPage() {
               href={`${COMPANY_URL}/get-started/`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group mt-9 inline-flex items-center gap-2 rounded-full bg-[var(--color-highlight)] px-6 py-3.5 text-sm font-medium text-[var(--color-highlight-ink)] shadow-[0_0_50px_-8px_var(--color-highlight-glow)] transition-all duration-300 hover:shadow-[0_0_60px_0_var(--color-highlight-glow)]"
+              className="group mt-9 btn btn-primary"
             >
               Ask for a full version
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
           </Reveal>
           <Reveal delay={120}>
-            <ul className="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+            <ul className="divide-y divide-line border-y border-line">
               {FREE_EDITIONS.map((edition) => (
                 <li key={edition.name}>
                   <a
@@ -204,12 +204,12 @@ export default function ProductsPage() {
                     className="group flex items-center justify-between gap-6 py-6"
                   >
                     <span>
-                      <span className="block font-display text-3xl text-[var(--color-text-primary)] transition-colors group-hover:text-[var(--color-highlight)]">
+                      <span className="block heading-3 transition-colors group-hover:text-highlight">
                         {edition.name}
                       </span>
-                      <span className="mt-1 block text-[var(--color-text-secondary)]">{edition.text}</span>
+                      <span className="mt-1 block text-fg-soft">{edition.text}</span>
                     </span>
-                    <ArrowUpRight className="h-5 w-5 shrink-0 text-[var(--color-text-muted)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--color-highlight)]" />
+                    <ArrowUpRight className="h-5 w-5 shrink-0 text-fg-muted transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-highlight" />
                   </a>
                 </li>
               ))}

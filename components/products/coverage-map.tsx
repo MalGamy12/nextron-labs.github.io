@@ -124,7 +124,7 @@ const ASSETS: Asset[] = [
 /** Cells that nothing in the usual stack looks at. */
 const BLIND_SPOTS = ASSETS.flatMap((asset) => asset.cells).filter((cell) => !cell.na && !cell.stack).length
 
-const HATCH = "repeating-linear-gradient(135deg, var(--color-border-strong) 0 1px, transparent 1px 7px)"
+const HATCH = "repeating-linear-gradient(135deg, var(--color-line-strong) 0 1px, transparent 1px 7px)"
 
 function getProduct(id: string): Product {
   const product = PRODUCTS.find((entry) => entry.id === id)
@@ -158,12 +158,12 @@ interface CellProps {
 
 function cellTone({ cell, lit, ring }: Pick<CellProps, "cell" | "lit" | "ring">) {
   if (cell.stack) {
-    const border = lit || ring ? "border-[var(--color-accent)]/45" : "border-[var(--color-border)]"
-    return `${border} bg-[var(--color-text-muted)]/15`
+    const border = lit || ring ? "border-accent/45" : "border-line"
+    return `${border} bg-fg-muted/15`
   }
   return lit
-    ? "border-[var(--color-accent)]/45 bg-[var(--color-accent)]/10 shadow-[0_0_24px_-8px_var(--color-accent-glow)]"
-    : "border-dashed border-[var(--color-border-strong)]"
+    ? "border-accent/45 bg-accent/10 shadow-[0_0_24px_-8px_var(--color-accent-glow)]"
+    : "border-dashed border-line-strong"
 }
 
 const CELL_MOTION = "transition-[background-color,border-color,box-shadow,opacity] duration-500"
@@ -184,7 +184,7 @@ function GridCell({ cell, lit, dim, ring, delay, style, onEnter }: CellProps) {
   if (cell.na) {
     return (
       <div className="relative flex min-h-16 items-center justify-center" style={style} title={cell.na} onMouseEnter={onEnter}>
-        <span aria-hidden className="h-px w-5 bg-[var(--color-border-strong)]" />
+        <span aria-hidden className="h-px w-5 bg-line-strong" />
         <span className="sr-only">Does not apply: {cell.na}</span>
       </div>
     )
@@ -200,12 +200,12 @@ function GridCell({ cell, lit, dim, ring, delay, style, onEnter }: CellProps) {
       {!cell.stack && <Hatch show={!lit} delay={delay} />}
       {cell.stack ? (
         <>
-          <span className="relative text-[var(--color-text-secondary)]">
+          <span className="relative text-fg-soft">
             {cell.stack.tool}
-            {cell.stack.note && <span className="text-[var(--color-text-muted)]">, {cell.stack.note}</span>}
+            {cell.stack.note && <span className="text-fg-muted">, {cell.stack.note}</span>}
           </span>
           {cell.nextron && (
-            <span className={`relative text-[var(--color-accent)] ${label} ${lit ? "opacity-100" : "opacity-0"}`} style={fade}>
+            <span className={`relative text-accent ${label} ${lit ? "opacity-100" : "opacity-0"}`} style={fade}>
               + {cell.nextron.label}
             </span>
           )}
@@ -213,14 +213,14 @@ function GridCell({ cell, lit, dim, ring, delay, style, onEnter }: CellProps) {
       ) : (
         <span className="relative grid">
           <span
-            className={`col-start-1 row-start-1 text-[var(--color-text-muted)] ${label} ${lit ? "opacity-0" : "opacity-100"}`}
+            className={`col-start-1 row-start-1 text-fg-muted ${label} ${lit ? "opacity-0" : "opacity-100"}`}
             style={fade}
             aria-hidden={lit}
           >
             Blind spot
           </span>
           <span
-            className={`col-start-1 row-start-1 font-medium text-[var(--color-accent)] ${label} ${lit ? "opacity-100" : "opacity-0"}`}
+            className={`col-start-1 row-start-1 font-medium text-accent ${label} ${lit ? "opacity-100" : "opacity-0"}`}
             style={fade}
             aria-hidden={!lit}
           >
@@ -237,14 +237,14 @@ function MiniCell({ cell, lit, dim, ring, delay, depth }: CellProps & { depth: (
   if (cell.na) {
     return (
       <span className="flex h-9 items-center justify-center">
-        <span aria-hidden className="h-px w-4 bg-[var(--color-border-strong)]" />
+        <span aria-hidden className="h-px w-4 bg-line-strong" />
         <span className="sr-only">
           {depth.name}: does not apply. {cell.na}
         </span>
       </span>
     )
   }
-  const text = !cell.stack && lit ? "text-[var(--color-accent)]" : cell.stack ? "text-[var(--color-text-secondary)]" : "text-[var(--color-text-muted)]"
+  const text = !cell.stack && lit ? "text-accent" : cell.stack ? "text-fg-soft" : "text-fg-muted"
   return (
     <span
       className={`relative flex h-9 items-center justify-center rounded-lg border text-xs ${CELL_MOTION} ${cellTone({ cell, lit, ring })} ${text} ${dim ? "opacity-30" : ""}`}
@@ -262,20 +262,20 @@ function MiniCell({ cell, lit, dim, ring, delay, depth }: CellProps & { depth: (
 
 function ProductLinks({ asset }: { asset: Asset }) {
   return (
-    <ul className="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)] lg:grid lg:grid-cols-2 lg:gap-3 lg:divide-y-0 lg:border-y-0">
+    <ul className="divide-y divide-line border-y border-line lg:grid lg:grid-cols-2 lg:gap-3 lg:divide-y-0 lg:border-y-0">
       {asset.products.map(({ id, how }) => (
         <li key={id}>
           <Link
             href={`/products#${id}`}
-            className="group flex h-full items-center gap-4 py-3.5 lg:rounded-2xl lg:border lg:border-[var(--color-border)] lg:bg-[var(--color-background-deep)]/60 lg:px-5 lg:py-3.5 lg:transition-colors lg:duration-300 lg:hover:border-[var(--color-highlight)]/50"
+            className="group flex h-full items-center gap-4 py-3.5 lg:rounded-2xl lg:border lg:border-line lg:bg-base/60 lg:px-5 lg:py-3.5 lg:transition-colors lg:duration-300 lg:hover:border-highlight/50"
           >
             <span className="min-w-0 flex-1">
-              <span className="block font-display text-2xl leading-tight text-[var(--color-text-primary)] transition-colors group-hover:text-[var(--color-highlight)] lg:text-[1.375rem]">
+              <span className="block title transition-colors group-hover:text-highlight">
                 {getProduct(id).name}
               </span>
-              <span className="mt-1 block text-[15px] leading-snug text-[var(--color-text-secondary)] lg:text-sm">{how}</span>
+              <span className="mt-1 block text-body leading-snug text-fg-soft lg:text-sm">{how}</span>
             </span>
-            <ArrowRight className="h-4 w-4 shrink-0 text-[var(--color-text-muted)] transition-all duration-300 group-hover:translate-x-1 group-hover:text-[var(--color-highlight)]" />
+            <ArrowRight className="h-4 w-4 shrink-0 text-fg-muted transition-all duration-300 group-hover:translate-x-1 group-hover:text-highlight" />
           </Link>
         </li>
       ))}
@@ -290,16 +290,16 @@ function DepthList({ asset }: { asset: Asset }) {
       {DEPTHS.map((depth, row) => {
         const cell = asset.cells[row]
         return (
-          <div key={depth.name} className="flex items-baseline justify-between gap-4 border-t border-[var(--color-border)] py-2">
-            <dt className="text-[var(--color-text-secondary)]">{depth.name}</dt>
-            <dd className="text-right text-[var(--color-text-muted)]">
+          <div key={depth.name} className="flex items-baseline justify-between gap-4 border-t border-line py-2">
+            <dt className="text-fg-soft">{depth.name}</dt>
+            <dd className="text-right text-fg-muted">
               {cell.na ? (
                 "Does not apply"
               ) : (
                 <>
                   {stackText(cell)}
                   {cell.nextron && (
-                    <span className="text-[var(--color-accent)]">
+                    <span className="text-accent">
                       {cell.stack ? " + " : " → "}
                       {cell.nextron.label}
                     </span>
@@ -325,10 +325,10 @@ function LegendItem({ label, className, hatch = false }: { label: string; classN
 
 function Legend({ className }: { className: string }) {
   return (
-    <p className={`flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-[var(--color-text-muted)] ${className}`}>
-      <LegendItem label="Your stack" className="border-[var(--color-border)] bg-[var(--color-text-muted)]/25" />
-      <LegendItem label="Blind spot" className="border-dashed border-[var(--color-border-strong)]" hatch />
-      <LegendItem label="Nextron" className="border-[var(--color-accent)]/60 bg-[var(--color-accent)]/20" />
+    <p className={`flex flex-wrap gap-x-5 gap-y-2 text-caption text-fg-muted ${className}`}>
+      <LegendItem label="Your stack" className="border-line bg-fg-muted/25" />
+      <LegendItem label="Blind spot" className="border-dashed border-line-strong" hatch />
+      <LegendItem label="Nextron" className="border-accent/60 bg-accent/20" />
     </p>
   )
 }
@@ -390,13 +390,13 @@ export function CoverageMap() {
   return (
     <div
       ref={rootRef}
-      className="rounded-3xl border border-[var(--color-border-strong)] bg-[var(--color-background-deep)]/80 p-4 sm:p-7 lg:p-8"
+      className="rounded-3xl border border-line-strong bg-base/80 p-4 sm:p-7 lg:p-8"
     >
       {/* ── Title, counter and switch ── */}
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
         <div>
-          <h2 className="text-lg text-[var(--color-text-primary)]">Where do you need to look?</h2>
-          <p className="mt-1 text-sm text-[var(--color-text-muted)]">
+          <h2 className="title">Where do you need to look?</h2>
+          <p className="mt-1 text-sm text-fg-muted">
             <span className="hidden lg:inline">Move over an asset to see what covers it.</span>
             <span className="lg:hidden">Tap an asset to see what covers it.</span>
           </p>
@@ -404,13 +404,13 @@ export function CoverageMap() {
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <p className="flex items-baseline gap-2.5" aria-live="polite">
             <span
-              className={`font-display text-5xl leading-none tabular-nums transition-colors duration-500 ${count === 0 ? "text-[var(--color-accent)]" : "text-[var(--color-text-primary)]"}`}
+              className={`font-display text-5xl leading-none tabular-nums transition-colors duration-500 ${count === 0 ? "text-accent" : "text-fg"}`}
             >
               {count}
             </span>
-            <span className="text-[15px] text-[var(--color-text-secondary)]">{count === 1 ? "blind spot" : "blind spots"}</span>
+            <span className="text-body text-fg-soft">{count === 1 ? "blind spot" : "blind spots"}</span>
           </p>
-          <div role="group" aria-label="What the map shows" className="inline-flex rounded-full border border-[var(--color-border-strong)] p-1">
+          <div role="group" aria-label="What the map shows" className="inline-flex rounded-full border border-line-strong p-1">
             {(["stack", "nextron"] as const).map((option) => (
               <button
                 key={option}
@@ -419,8 +419,8 @@ export function CoverageMap() {
                 onClick={() => choose(option)}
                 className={`rounded-full px-4 py-2 text-sm transition-colors duration-300 ${
                   mode === option
-                    ? "bg-[var(--color-highlight)]/15 text-[var(--color-highlight)]"
-                    : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+                    ? "selected"
+                    : "text-fg-soft hover:text-fg"
                 }`}
               >
                 {option === "stack" ? "Your stack" : "With Nextron"}
@@ -437,7 +437,7 @@ export function CoverageMap() {
         className="mt-6 hidden gap-2 lg:grid"
         style={{ gridTemplateColumns: `12.5rem repeat(${ASSETS.length}, minmax(0, 1fr))` }}
       >
-        <div className="flex flex-col justify-between pb-3 pr-3 text-xs text-[var(--color-text-muted)]" style={{ gridColumn: 1, gridRow: 1 }}>
+        <div className="flex flex-col justify-between pb-3 pr-3 text-xs text-fg-muted" style={{ gridColumn: 1, gridRow: 1 }}>
           <span className="flex items-center gap-1.5 self-end">
             Where you look <ArrowRight className="h-3.5 w-3.5" />
           </span>
@@ -447,8 +447,8 @@ export function CoverageMap() {
         </div>
         {DEPTHS.map((depth, row) => (
           <div key={depth.name} className="flex flex-col justify-center pr-4" style={{ gridColumn: 1, gridRow: row + 2 }}>
-            <p className="text-[15px] font-medium leading-tight text-[var(--color-text-primary)]">{depth.name}</p>
-            <p className="mt-0.5 text-xs leading-snug text-[var(--color-text-muted)]">{depth.text}</p>
+            <p className="text-body font-medium leading-tight text-fg">{depth.name}</p>
+            <p className="mt-0.5 text-xs leading-snug text-fg-muted">{depth.text}</p>
           </div>
         ))}
         {ASSETS.map((asset, column) => {
@@ -458,7 +458,7 @@ export function CoverageMap() {
             <Fragment key={asset.id}>
               <div
                 aria-hidden
-                className={`-m-1 rounded-2xl border transition-colors duration-300 ${active ? "border-[var(--color-border-strong)] bg-[var(--color-panel-raised)]/70" : "border-transparent"}`}
+                className={`-m-1 rounded-2xl border transition-colors duration-300 ${active ? "border-line-strong bg-panel-raised/70" : "border-transparent"}`}
                 style={{ gridColumn: column + 2, gridRow: `1 / span ${DEPTHS.length + 1}` }}
                 onMouseEnter={select}
               />
@@ -472,11 +472,11 @@ export function CoverageMap() {
                 style={{ gridColumn: column + 2, gridRow: 1 }}
               >
                 <asset.icon
-                  className={`mb-1.5 h-7 w-7 transition-colors duration-300 ${active ? "text-[var(--color-accent)]" : "text-[var(--color-text-secondary)]"}`}
+                  className={`mb-1.5 h-7 w-7 transition-colors duration-300 ${active ? "text-accent" : "text-fg-soft"}`}
                   strokeWidth={1.25}
                 />
-                <span className="text-[15px] font-medium leading-tight text-[var(--color-text-primary)]">{asset.name}</span>
-                <span className="mt-1 text-xs leading-snug text-[var(--color-text-muted)]">{asset.examples}</span>
+                <span className="text-body font-medium leading-tight text-fg">{asset.name}</span>
+                <span className="mt-1 text-xs leading-snug text-fg-muted">{asset.examples}</span>
               </button>
               {asset.cells.map((cell, row) => (
                 <GridCell
@@ -498,7 +498,7 @@ export function CoverageMap() {
           return (
             <li
               key={asset.id}
-              className={`rounded-2xl border transition-colors duration-300 ${active ? "border-[var(--color-border-strong)] bg-[var(--color-panel-raised)]/70" : "border-[var(--color-border)]"}`}
+              className={`rounded-2xl border transition-colors duration-300 ${active ? "border-line-strong bg-panel-raised/70" : "border-line"}`}
             >
               <button
                 type="button"
@@ -508,12 +508,12 @@ export function CoverageMap() {
               >
                 <span className="flex items-start gap-3">
                   <asset.icon
-                    className={`mt-0.5 h-5 w-5 shrink-0 ${active ? "text-[var(--color-accent)]" : "text-[var(--color-text-muted)]"}`}
+                    className={`mt-0.5 h-5 w-5 shrink-0 ${active ? "text-accent" : "text-fg-muted"}`}
                     strokeWidth={1.5}
                   />
                   <span className="min-w-0">
-                    <span className="block text-[15px] font-medium leading-tight text-[var(--color-text-primary)]">{asset.name}</span>
-                    <span className="mt-0.5 block text-xs leading-snug text-[var(--color-text-muted)]">{asset.examples}</span>
+                    <span className="block text-body font-medium leading-tight text-fg">{asset.name}</span>
+                    <span className="mt-0.5 block text-xs leading-snug text-fg-muted">{asset.examples}</span>
                   </span>
                 </span>
                 <span className="mt-3 grid grid-cols-3 gap-1.5">
@@ -524,7 +524,7 @@ export function CoverageMap() {
               </button>
               {active && (
                 <div className="px-3 pb-4">
-                  <p className="text-[15px] leading-relaxed text-[var(--color-text-secondary)]">{asset.gap}</p>
+                  <p className="text-body leading-relaxed text-fg-soft">{asset.gap}</p>
                   <div className="mt-4">
                     <DepthList asset={asset} />
                   </div>
@@ -538,7 +538,7 @@ export function CoverageMap() {
 
       {/* ── Products: highlight what each one covers, or jump to it ── */}
       <ul className="mt-5 flex flex-wrap items-center gap-2 lg:mt-4">
-        <li className="mr-1.5 w-full text-sm text-[var(--color-text-muted)] sm:w-auto">By product</li>
+        <li className="mr-1.5 w-full text-sm text-fg-muted sm:w-auto">By product</li>
         {PRODUCTS.map((product) => (
           <li key={product.id}>
             <Link
@@ -548,7 +548,7 @@ export function CoverageMap() {
               onMouseLeave={() => setHot(null)}
               onFocus={() => setHot(product.id)}
               onBlur={() => setHot(null)}
-              className="inline-flex rounded-full border border-[var(--color-border-strong)] px-3.5 py-1.5 text-sm text-[var(--color-text-secondary)] transition-colors duration-300 hover:border-[var(--color-accent)]/50 hover:bg-[var(--color-accent-soft)] hover:text-[var(--color-accent)]"
+              className="inline-flex rounded-full border border-line-strong px-3.5 py-1.5 text-sm text-fg-soft transition-colors duration-300 hover:border-accent/50 hover:bg-accent-soft hover:text-accent"
             >
               {product.name}
             </Link>
@@ -564,15 +564,15 @@ export function CoverageMap() {
             <div
               key={asset.id}
               aria-hidden={!active}
-              className={`col-start-1 row-start-1 grid grid-cols-[1fr_1.55fr] items-start gap-x-12 rounded-2xl border border-[var(--color-border)] bg-[var(--color-panel)]/60 px-7 py-6 transition-opacity duration-300 ${active ? "opacity-100" : "invisible opacity-0"}`}
+              className={`col-start-1 row-start-1 grid grid-cols-[1fr_1.55fr] items-start gap-x-12 rounded-2xl border border-line bg-panel/60 px-7 py-6 transition-opacity duration-300 ${active ? "opacity-100" : "invisible opacity-0"}`}
             >
               <div>
-                <p className="text-sm text-[var(--color-accent)]">{asset.examples}</p>
-                <h3 className="mt-2 font-display text-3xl leading-[1.05] text-[var(--color-text-primary)]">{asset.name}</h3>
-                <p className="mt-3 max-w-md text-[15px] leading-relaxed text-[var(--color-text-secondary)]">{asset.gap}</p>
+                <p className="text-sm text-accent">{asset.examples}</p>
+                <h3 className="mt-2 heading-3">{asset.name}</h3>
+                <p className="mt-3 max-w-md text-body leading-relaxed text-fg-soft">{asset.gap}</p>
               </div>
               <div>
-                <p className="mb-3 text-sm text-[var(--color-text-muted)]">What looks here</p>
+                <p className="mb-3 text-sm text-fg-muted">What looks here</p>
                 <ProductLinks asset={asset} />
               </div>
             </div>
@@ -582,7 +582,7 @@ export function CoverageMap() {
 
       <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3">
         <Legend className="hidden lg:flex" />
-        <p className="max-w-xl text-[13px] leading-relaxed text-[var(--color-text-muted)]">
+        <p className="max-w-xl text-caption leading-relaxed text-fg-muted">
           A simplified picture. Real products overlap, and what your own stack covers depends on how it is set up. The
           map shows where nobody looks at all.
         </p>

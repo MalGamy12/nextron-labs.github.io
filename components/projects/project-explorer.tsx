@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { Search, X } from "lucide-react"
 import type { ProjectSummary } from "@/lib/projects"
+import { SectionHeading } from "@/components/section-heading"
 import { ProjectCard } from "./project-card"
 
 type SortKey = "featured" | "stars" | "recent" | "name"
@@ -82,30 +83,30 @@ export function ProjectExplorer({ projects, categories }: ProjectExplorerProps) 
   return (
     <div>
       {/* Toolbar */}
-      <div className="sticky top-24 z-30 -mx-2 mb-12 rounded-2xl border border-[var(--color-border)] bg-[#0b0e0e]/75 p-2 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl">
+      <div className="sticky top-24 z-30 -mx-2 mb-12 rounded-2xl border border-line bg-[#0b0e0e]/75 p-2 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl">
         <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
           <label className="relative lg:w-60 lg:flex-none">
             <span className="sr-only">Search projects</span>
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-text-muted)]" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted" />
             <input
               ref={inputRef}
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search projects…"
-              className="h-10 w-full rounded-xl border border-transparent bg-white/[0.03] pl-10 pr-10 text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] transition-colors focus:border-[var(--color-accent)]/40 focus:bg-white/[0.05] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+              className="h-10 w-full rounded-xl border border-transparent bg-white/[0.03] pl-10 pr-10 text-sm text-fg placeholder:text-fg-muted transition-colors focus:border-accent/40 focus:bg-white/[0.05] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
             />
             {query ? (
               <button
                 type="button"
                 onClick={() => setQuery("")}
                 aria-label="Clear search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-fg-muted hover:text-fg"
               >
                 <X className="h-4 w-4" />
               </button>
             ) : (
-              <kbd className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded border border-[var(--color-border-strong)] px-1.5 font-mono text-[10px] text-[var(--color-text-muted)] sm:block">
+              <kbd className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded border border-line-strong px-1.5 font-mono text-micro text-fg-muted sm:block">
                 /
               </kbd>
             )}
@@ -132,8 +133,8 @@ export function ProjectExplorer({ projects, categories }: ProjectExplorerProps) 
                 onClick={() => setSort(s.key)}
                 className={`rounded-lg px-2 py-1.5 text-xs transition-colors ${
                   sort === s.key
-                    ? "bg-[var(--color-accent)]/15 text-[var(--color-accent)]"
-                    : "text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
+                    ? "selected"
+                    : "text-fg-muted hover:text-fg"
                 }`}
               >
                 {s.label}
@@ -146,7 +147,7 @@ export function ProjectExplorer({ projects, categories }: ProjectExplorerProps) 
       {/* Featured bento */}
       {featured.length > 0 && (
         <section className="mb-20" aria-labelledby="featured-heading">
-          <SectionHeading id="featured-heading" eyebrow="Spotlight" title="Featured projects" />
+          <SectionHeading size="group" id="featured-heading" eyebrow="Spotlight" title="Featured projects" />
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:grid-rows-[auto_auto]">
             {featured.map((project, index) => (
               <div
@@ -164,10 +165,15 @@ export function ProjectExplorer({ projects, categories }: ProjectExplorerProps) 
       {/* All projects */}
       <section aria-labelledby="all-heading">
         <SectionHeading
+          size="group"
           id="all-heading"
           eyebrow={showcase ? "Archive" : "Results"}
           title={showcase ? "Everything else from the lab" : category ?? "Search results"}
-          count={rest.length}
+          aside={
+            <p className="meta text-fg-muted">
+              {rest.length} {rest.length === 1 ? "project" : "projects"}
+            </p>
+          }
         />
         {rest.length > 0 ? (
           <div key={gridKey} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -178,16 +184,16 @@ export function ProjectExplorer({ projects, categories }: ProjectExplorerProps) 
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl border border-dashed border-[var(--color-border-strong)] px-6 py-20 text-center">
-            <p className="font-display text-3xl text-[var(--color-text-primary)]">Nothing found.</p>
-            <p className="mt-2 text-sm text-[var(--color-text-muted)]">Try a different search term or category.</p>
+          <div className="rounded-2xl border border-dashed border-line-strong px-6 py-20 text-center">
+            <p className="heading-3">Nothing found.</p>
+            <p className="mt-2 text-sm text-fg-muted">Try a different search term or category.</p>
             <button
               type="button"
               onClick={() => {
                 setQuery("")
                 setCategory(null)
               }}
-              className="mt-6 rounded-full border border-[var(--color-border-strong)] px-4 py-2 text-sm text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-highlight)]/50 hover:text-[var(--color-highlight)]"
+              className="mt-6 btn btn-ghost btn-sm"
             >
               Reset filters
             </button>
@@ -206,30 +212,12 @@ function Chip({ active, onClick, label, count }: { active: boolean; onClick: () 
       aria-pressed={active}
       className={`flex h-10 shrink-0 items-center gap-1.5 rounded-xl px-3 text-sm transition-all duration-300 ${
         active
-          ? "bg-[var(--color-highlight)] text-[var(--color-highlight-ink)] shadow-[0_0_24px_var(--color-highlight-glow)]"
-          : "text-[var(--color-text-secondary)] hover:bg-white/[0.04] hover:text-[var(--color-text-primary)]"
+          ? "selected"
+          : "text-fg-soft hover:bg-white/[0.04] hover:text-fg"
       }`}
     >
       {label}
-      <span className={`font-mono text-[10px] ${active ? "text-[var(--color-highlight-ink)]/60" : "text-[var(--color-text-muted)]"}`}>{count}</span>
+      <span className={`font-mono text-micro ${active ? "text-highlight" : "text-fg-muted"}`}>{count}</span>
     </button>
-  )
-}
-
-function SectionHeading({ id, eyebrow, title, count }: { id: string; eyebrow: string; title: string; count?: number }) {
-  return (
-    <div className="mb-8 flex items-end justify-between gap-4 border-b border-[var(--color-border)] pb-4">
-      <div>
-        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--color-highlight)]">{eyebrow}</p>
-        <h2 id={id} className="mt-2 font-display text-3xl tracking-tight text-[var(--color-text-primary)] sm:text-4xl">
-          {title}
-        </h2>
-      </div>
-      {count !== undefined && (
-        <p className="font-mono text-xs text-[var(--color-text-muted)]">
-          {count} {count === 1 ? "project" : "projects"}
-        </p>
-      )}
-    </div>
   )
 }

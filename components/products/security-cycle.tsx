@@ -120,10 +120,10 @@ const PART_LABEL: Record<Part, string> = { core: "Core", strong: "Strong", suppo
 
 /** How a segment is filled. The darker the mint, the larger Nextron's part. */
 const TONE: Record<Part, { fill: string; opacity: number; text: string }> = {
-  core: { fill: "var(--color-accent)", opacity: 1, text: "var(--color-background-deep)" },
-  strong: { fill: "var(--color-accent)", opacity: 0.38, text: "var(--color-text-primary)" },
-  supporting: { fill: "var(--color-accent)", opacity: 0.17, text: "var(--color-text-primary)" },
-  none: { fill: "var(--color-text-muted)", opacity: 0.07, text: "var(--color-text-secondary)" },
+  core: { fill: "var(--color-accent)", opacity: 1, text: "var(--color-base)" },
+  strong: { fill: "var(--color-accent)", opacity: 0.38, text: "var(--color-fg)" },
+  supporting: { fill: "var(--color-accent)", opacity: 0.17, text: "var(--color-fg)" },
+  none: { fill: "var(--color-fg-muted)", opacity: 0.07, text: "var(--color-fg-soft)" },
 }
 
 const SHORT_NAMES: Record<string, string> = { "management-center": "Management Center" }
@@ -203,7 +203,7 @@ function Ring({ selected, onSelect }: { selected: number; onSelect: (index: numb
               d={segmentPath(index, outer)}
               fill={tone.fill}
               fillOpacity={tone.opacity}
-              stroke={active ? "var(--color-text-primary)" : stage.part === "none" ? "var(--color-border-strong)" : "var(--color-accent)"}
+              stroke={active ? "var(--color-fg)" : stage.part === "none" ? "var(--color-line-strong)" : "var(--color-accent)"}
               strokeOpacity={active ? 1 : stage.part === "none" ? 1 : 0.45}
               strokeWidth={active ? 2 : 1}
               className="transition-[stroke,stroke-opacity] duration-300"
@@ -219,7 +219,7 @@ function Ring({ selected, onSelect }: { selected: number; onSelect: (index: numb
           </g>
         )
       })}
-      <text x={CENTER} y={CENTER - 14} textAnchor="middle" fontSize="12" fill="var(--color-text-muted)">
+      <text x={CENTER} y={CENTER - 14} textAnchor="middle" fontSize="12" fill="var(--color-fg-muted)">
         Nextron&apos;s part
       </text>
       <text
@@ -228,7 +228,7 @@ function Ring({ selected, onSelect }: { selected: number; onSelect: (index: numb
         textAnchor="middle"
         fontSize="34"
         className="font-display"
-        fill={STAGES[selected].part === "none" ? "var(--color-text-secondary)" : "var(--color-accent)"}
+        fill={STAGES[selected].part === "none" ? "var(--color-fg-soft)" : "var(--color-accent)"}
       >
         {PART_LABEL[STAGES[selected].part]}
       </text>
@@ -241,14 +241,14 @@ function StageBody({ stage }: { stage: Stage }) {
   const none = stage.part === "none"
   return (
     <>
-      <dl className="space-y-4 text-[15px] leading-relaxed lg:space-y-5">
+      <dl className="space-y-4 text-body leading-relaxed lg:space-y-5">
         <div>
-          <dt className="text-sm text-[var(--color-text-muted)]">Your stack today</dt>
-          <dd className="mt-1 text-[var(--color-text-secondary)]">{stage.stack}</dd>
+          <dt className="text-sm text-fg-muted">Your stack today</dt>
+          <dd className="mt-1 text-fg-soft">{stage.stack}</dd>
         </div>
         <div>
-          <dt className={`text-sm ${none ? "text-[var(--color-text-muted)]" : "text-[var(--color-accent)]"}`}>Nextron adds</dt>
-          <dd className={`mt-1 ${none ? "text-[var(--color-text-secondary)]" : "text-[var(--color-text-primary)]"}`}>{stage.adds}</dd>
+          <dt className={`text-sm ${none ? "text-fg-muted" : "text-accent"}`}>Nextron adds</dt>
+          <dd className={`mt-1 ${none ? "text-fg-soft" : "text-fg"}`}>{stage.adds}</dd>
         </div>
       </dl>
 
@@ -258,14 +258,14 @@ function StageBody({ stage }: { stage: Stage }) {
             <li key={id}>
               <Link
                 href={`/products#${id}`}
-                className="inline-flex rounded-full border border-[var(--color-accent)]/40 bg-[var(--color-accent-soft)] px-3.5 py-1.5 text-sm text-[var(--color-accent)] transition-colors duration-300 hover:border-[var(--color-accent)]"
+                className="inline-flex rounded-full border border-accent/40 bg-accent-soft px-3.5 py-1.5 text-sm text-accent transition-colors duration-300 hover:border-accent"
               >
                 {productName(id)}
               </Link>
             </li>
           ))}
           {stage.services?.map((service) => (
-            <li key={service} className="inline-flex rounded-full border border-[var(--color-accent)]/40 px-3.5 py-1.5 text-sm text-[var(--color-accent)]">
+            <li key={service} className="inline-flex rounded-full border border-accent/40 px-3.5 py-1.5 text-sm text-accent">
               {service}
             </li>
           ))}
@@ -276,7 +276,7 @@ function StageBody({ stage }: { stage: Stage }) {
         <ul className="mt-5 space-y-2">
           {stage.useCases.map((id) => (
             <li key={id}>
-              <a href={`#${id}`} className="group inline-flex items-center gap-2 text-[15px] text-[var(--color-highlight)]">
+              <a href={`#${id}`} className="group inline-flex items-center gap-2 text-body text-highlight">
                 {useCase(id).title}
                 <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
               </a>
@@ -295,10 +295,10 @@ function StagePanel({ stage, active }: { stage: Stage; active: boolean }) {
       aria-hidden={!active}
       className={`col-start-1 row-start-1 transition-opacity duration-300 ${active ? "opacity-100" : "invisible opacity-0"}`}
     >
-      <p className="text-sm text-[var(--color-text-muted)]">Stage {stage.number}</p>
-      <h3 className="mt-1.5 font-display text-4xl leading-[1.05] text-[var(--color-text-primary)]">{stage.name}</h3>
-      <p className="mt-2 text-lg text-[var(--color-text-secondary)]">{stage.question}</p>
-      <div className="mt-6 border-t border-[var(--color-border)] pt-5">
+      <p className="eyebrow text-fg-muted">Stage {stage.number}</p>
+      <h3 className="mt-1.5 heading-3">{stage.name}</h3>
+      <p className="mt-2 lead text-fg-soft">{stage.question}</p>
+      <div className="mt-6 border-t border-line pt-5">
         <StageBody stage={stage} />
       </div>
     </div>
@@ -316,7 +316,7 @@ function MiniRing({ index }: { index: number }) {
           <path
             key={stage.number}
             d={segmentPath(position, OUTER_CORE)}
-            fill={lit ? (stage.part === "none" ? "var(--color-text-secondary)" : "var(--color-accent)") : tone.fill}
+            fill={lit ? (stage.part === "none" ? "var(--color-fg-soft)" : "var(--color-accent)") : tone.fill}
             fillOpacity={lit ? 1 : Math.max(tone.opacity * 0.6, 0.12)}
           />
         )
@@ -327,10 +327,10 @@ function MiniRing({ index }: { index: number }) {
 
 /** How a phone card is framed. The larger Nextron's part, the more mint. */
 const CARD_TONE: Record<Part, string> = {
-  core: "border-[var(--color-accent)]/60 bg-[var(--color-accent)]/10 shadow-[0_0_44px_-14px_var(--color-accent-glow)]",
-  strong: "border-[var(--color-accent)]/35 bg-[var(--color-accent-soft)]",
-  supporting: "border-[var(--color-accent)]/25 bg-[var(--color-background-deep)]/60",
-  none: "border-dashed border-[var(--color-border-strong)] bg-[var(--color-background-deep)]/40",
+  core: "border-accent/60 bg-accent/10 shadow-[0_0_44px_-14px_var(--color-accent-glow)]",
+  strong: "border-accent/35 bg-accent-soft",
+  supporting: "border-accent/25 bg-base/60",
+  none: "border-dashed border-line-strong bg-base/40",
 }
 
 /** Phones: one stage as a card in a strip that you swipe through. Short texts, so a card fits on one screen. */
@@ -343,38 +343,38 @@ function StageCard({ stage, index, active }: { stage: Stage; index: number; acti
       <div className="flex items-center gap-3.5">
         <MiniRing index={index} />
         <div className="min-w-0">
-          <p className="text-[13px] text-[var(--color-text-muted)]">Stage {stage.number}</p>
-          <p className={`text-sm ${none ? "text-[var(--color-text-secondary)]" : "text-[var(--color-accent)]"}`}>
+          <p className="eyebrow text-fg-muted">Stage {stage.number}</p>
+          <p className={`text-sm ${none ? "text-fg-soft" : "text-accent"}`}>
             Nextron&apos;s part: {PART_LABEL[stage.part].toLowerCase()}
           </p>
         </div>
       </div>
-      <h3 className="mt-4 font-display text-[1.875rem] leading-[1.05] text-[var(--color-text-primary)]">{stage.name}</h3>
-      <p className="mt-1.5 text-[16px] leading-snug text-[var(--color-text-secondary)]">{stage.question}</p>
+      <h3 className="mt-4 heading-3">{stage.name}</h3>
+      <p className="mt-1.5 text-base leading-snug text-fg-soft">{stage.question}</p>
 
-      <dl className="mt-4 grid gap-2 text-[15px] leading-snug">
-        <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-background-deep)]/50 px-3.5 py-2.5">
-          <dt className="text-xs text-[var(--color-text-muted)]">Your stack today</dt>
-          <dd className="mt-0.5 text-[var(--color-text-secondary)]">{stage.stackShort}</dd>
+      <dl className="mt-4 grid gap-2 text-body leading-snug">
+        <div className="rounded-xl border border-line bg-base/50 px-3.5 py-2.5">
+          <dt className="text-xs text-fg-muted">Your stack today</dt>
+          <dd className="mt-0.5 text-fg-soft">{stage.stackShort}</dd>
         </div>
         <div
-          className={`rounded-xl border px-3.5 py-2.5 ${none ? "border-dashed border-[var(--color-border-strong)]" : "border-[var(--color-accent)]/40 bg-[var(--color-accent-soft)]"}`}
+          className={`rounded-xl border px-3.5 py-2.5 ${none ? "border-dashed border-line-strong" : "border-accent/40 bg-accent-soft"}`}
         >
-          <dt className={`text-xs ${none ? "text-[var(--color-text-muted)]" : "text-[var(--color-accent)]"}`}>Nextron adds</dt>
-          <dd className={`mt-0.5 ${none ? "text-[var(--color-text-secondary)]" : "text-[var(--color-text-primary)]"}`}>{stage.addsShort}</dd>
+          <dt className={`text-xs ${none ? "text-fg-muted" : "text-accent"}`}>Nextron adds</dt>
+          <dd className={`mt-0.5 ${none ? "text-fg-soft" : "text-fg"}`}>{stage.addsShort}</dd>
           {(stage.products.length > 0 || stage.services) && (
             <dd className="mt-2.5 flex flex-wrap gap-1.5">
               {stage.products.map((id) => (
                 <Link
                   key={id}
                   href={`/products#${id}`}
-                  className="inline-flex rounded-full border border-[var(--color-accent)]/45 px-2.5 py-1 text-[13px] text-[var(--color-accent)]"
+                  className="inline-flex rounded-full border border-accent/45 px-2.5 py-1 text-caption text-accent"
                 >
                   {productName(id)}
                 </Link>
               ))}
               {stage.services?.map((service) => (
-                <span key={service} className="inline-flex rounded-full border border-[var(--color-accent)]/45 px-2.5 py-1 text-[13px] text-[var(--color-accent)]">
+                <span key={service} className="inline-flex rounded-full border border-accent/45 px-2.5 py-1 text-caption text-accent">
                   {service}
                 </span>
               ))}
@@ -387,7 +387,7 @@ function StageCard({ stage, index, active }: { stage: Stage; index: number; acti
         <ul className="mt-4 space-y-2">
           {stage.useCases.map((id) => (
             <li key={id}>
-              <a href={`#${id}`} className="group inline-flex items-center gap-2 text-[15px] leading-snug text-[var(--color-highlight)]">
+              <a href={`#${id}`} className="group inline-flex items-center gap-2 text-body leading-snug text-highlight">
                 {useCase(id).title}
                 <ArrowRight className="h-4 w-4 shrink-0" />
               </a>
@@ -412,7 +412,7 @@ function Swatch({ part }: { part: Part }) {
           rx="3"
           fill={tone.fill}
           fillOpacity={tone.opacity}
-          stroke={part === "none" ? "var(--color-border-strong)" : "var(--color-accent)"}
+          stroke={part === "none" ? "var(--color-line-strong)" : "var(--color-accent)"}
           strokeOpacity={part === "none" ? 1 : 0.45}
         />
       </svg>
@@ -523,10 +523,10 @@ export function SecurityCycle() {
 
   return (
     <figure ref={rootRef}>
-      <div className="grid items-center gap-x-14 gap-y-5 rounded-3xl border border-[var(--color-border)] bg-[var(--color-panel)]/60 px-5 py-7 sm:px-8 sm:py-9 lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:gap-y-8 lg:px-10">
+      <div className="grid items-center gap-x-14 gap-y-5 rounded-3xl border border-line bg-panel/60 px-5 py-7 sm:px-8 sm:py-9 lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:gap-y-8 lg:px-10">
         <div>
           <Ring selected={shown} onSelect={select} />
-          <p className="mt-5 hidden flex-wrap justify-center gap-x-5 gap-y-2 text-[13px] text-[var(--color-text-muted)] lg:flex">
+          <p className="mt-5 hidden flex-wrap justify-center gap-x-5 gap-y-2 text-caption text-fg-muted lg:flex">
             <span className="w-full text-center">Nextron&apos;s part</span>
             {(["core", "strong", "supporting", "none"] as const).map((part) => (
               <Swatch key={part} part={part} />
@@ -549,7 +549,7 @@ export function SecurityCycle() {
               aria-label="Previous stage"
               disabled={selected === 0}
               onClick={() => select(selected - 1)}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-border-strong)] text-[var(--color-text-primary)] transition-opacity disabled:opacity-30"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-line-strong text-fg transition-opacity disabled:opacity-30"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -558,7 +558,7 @@ export function SecurityCycle() {
                 <span
                   key={stage.number}
                   className={`h-1.5 rounded-full transition-all duration-300 ${index === selected ? "w-6" : "w-1.5"} ${
-                    stage.part === "none" ? "bg-[var(--color-text-muted)]" : "bg-[var(--color-accent)]"
+                    stage.part === "none" ? "bg-fg-muted" : "bg-accent"
                   } ${index === selected ? "opacity-100" : "opacity-40"}`}
                 />
               ))}
@@ -568,7 +568,7 @@ export function SecurityCycle() {
               aria-label="Next stage"
               disabled={selected === STAGES.length - 1}
               onClick={() => select(selected + 1)}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-border-strong)] text-[var(--color-text-primary)] transition-opacity disabled:opacity-30"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-line-strong text-fg transition-opacity disabled:opacity-30"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -589,7 +589,7 @@ export function SecurityCycle() {
           </div>
         </div>
       </div>
-      <figcaption className="mt-4 text-sm leading-relaxed text-[var(--color-text-muted)]">
+      <figcaption className="mt-4 text-sm leading-relaxed text-fg-muted">
         <span className="hidden lg:inline">Move over a stage to see what belongs to it. </span>
         <span className="lg:hidden">Swipe the cards or tap a stage in the ring. </span>
         The stack entries are typical examples. Yours may differ.
