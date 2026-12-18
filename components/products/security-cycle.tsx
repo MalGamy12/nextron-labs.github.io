@@ -227,7 +227,7 @@ function Ring({ selected, onSelect }: { selected: number; onSelect: (index: numb
         y={CENTER + 22}
         textAnchor="middle"
         fontSize="34"
-        className="font-serif"
+        className="font-display"
         fill={STAGES[selected].part === "none" ? "var(--color-text-secondary)" : "var(--color-accent)"}
       >
         {PART_LABEL[STAGES[selected].part]}
@@ -296,7 +296,7 @@ function StagePanel({ stage, active }: { stage: Stage; active: boolean }) {
       className={`col-start-1 row-start-1 transition-opacity duration-300 ${active ? "opacity-100" : "invisible opacity-0"}`}
     >
       <p className="text-sm text-[var(--color-text-muted)]">Stage {stage.number}</p>
-      <h3 className="mt-1.5 font-serif text-4xl leading-[1.05] text-[var(--color-text-primary)]">{stage.name}</h3>
+      <h3 className="mt-1.5 font-display text-4xl leading-[1.05] text-[var(--color-text-primary)]">{stage.name}</h3>
       <p className="mt-2 text-lg text-[var(--color-text-secondary)]">{stage.question}</p>
       <div className="mt-6 border-t border-[var(--color-border)] pt-5">
         <StageBody stage={stage} />
@@ -349,7 +349,7 @@ function StageCard({ stage, index, active }: { stage: Stage; index: number; acti
           </p>
         </div>
       </div>
-      <h3 className="mt-4 font-serif text-[1.875rem] leading-[1.05] text-[var(--color-text-primary)]">{stage.name}</h3>
+      <h3 className="mt-4 font-display text-[1.875rem] leading-[1.05] text-[var(--color-text-primary)]">{stage.name}</h3>
       <p className="mt-1.5 text-[16px] leading-snug text-[var(--color-text-secondary)]">{stage.question}</p>
 
       <dl className="mt-4 grid gap-2 text-[15px] leading-snug">

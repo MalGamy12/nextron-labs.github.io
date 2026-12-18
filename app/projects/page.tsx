@@ -22,10 +22,10 @@ export default function ProjectsPage() {
             Projects · {stats.count} repositories
           </p>
           <h1
-            className="rise mt-5 font-serif text-5xl leading-[0.95] tracking-tight text-[var(--color-text-primary)] sm:text-7xl"
+            className="rise mt-5 font-display text-5xl leading-[0.95] tracking-tight text-[var(--color-text-primary)] sm:text-7xl"
             style={{ "--delay": "80ms" } as React.CSSProperties}
           >
-            Tools from <span className="italic text-sheen">the lab</span>
+            Tools from <span className="text-sheen font-code">the lab</span>
           </h1>
           <p
             className="rise mt-6 max-w-2xl text-lg leading-relaxed text-[var(--color-text-secondary)]"

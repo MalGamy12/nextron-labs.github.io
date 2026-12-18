@@ -114,7 +114,7 @@ export function ProjectCover({
           x="26"
           y="222"
           fill={`url(#${uid}-mono)`}
-          style={{ fontFamily: "var(--font-instrument), Georgia, serif", fontStyle: "italic" }}
+          style={{ fontFamily: "var(--font-ibm), ui-monospace, monospace", fontWeight: 500, letterSpacing: "-0.03em" }}
           fontSize="92"
         >
           {initials(name)}

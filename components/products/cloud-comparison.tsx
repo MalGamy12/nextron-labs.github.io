@@ -30,7 +30,7 @@ const ROWS = [
 export function CloudComparison() {
   return (
     <div>
-      <h3 className="font-serif text-3xl leading-tight text-[var(--color-text-primary)] sm:text-4xl">
+      <h3 className="font-display text-3xl leading-tight text-[var(--color-text-primary)] sm:text-4xl">
         THOR Cloud or Management Center?
       </h3>
       <table role="table" className="mt-7 block w-full text-left text-[15px] leading-relaxed sm:table">

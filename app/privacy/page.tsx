@@ -7,7 +7,7 @@ export default function PrivacyPage() {
   return (
     <div className="max-w-3xl mx-auto px-6 pt-32 pb-12">
       <header className="mb-10">
-        <h1 className="font-serif text-5xl tracking-tight text-[var(--color-text-primary)]">Privacy Policy</h1>
+        <h1 className="font-display text-5xl tracking-tight text-[var(--color-text-primary)]">Privacy Policy</h1>
       </header>
 
       <div className="space-y-8 text-[var(--color-text-secondary)] text-sm leading-relaxed">

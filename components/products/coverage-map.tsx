@@ -270,7 +270,7 @@ function ProductLinks({ asset }: { asset: Asset }) {
             className="group flex h-full items-center gap-4 py-3.5 lg:rounded-2xl lg:border lg:border-[var(--color-border)] lg:bg-[var(--color-background-deep)]/60 lg:px-5 lg:py-3.5 lg:transition-colors lg:duration-300 lg:hover:border-[var(--color-highlight)]/50"
           >
             <span className="min-w-0 flex-1">
-              <span className="block font-serif text-2xl leading-tight text-[var(--color-text-primary)] transition-colors group-hover:text-[var(--color-highlight)] lg:text-[1.375rem]">
+              <span className="block font-display text-2xl leading-tight text-[var(--color-text-primary)] transition-colors group-hover:text-[var(--color-highlight)] lg:text-[1.375rem]">
                 {getProduct(id).name}
               </span>
               <span className="mt-1 block text-[15px] leading-snug text-[var(--color-text-secondary)] lg:text-sm">{how}</span>
@@ -404,7 +404,7 @@ export function CoverageMap() {
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <p className="flex items-baseline gap-2.5" aria-live="polite">
             <span
-              className={`font-serif text-5xl leading-none tabular-nums transition-colors duration-500 ${count === 0 ? "text-[var(--color-accent)]" : "text-[var(--color-text-primary)]"}`}
+              className={`font-display text-5xl leading-none tabular-nums transition-colors duration-500 ${count === 0 ? "text-[var(--color-accent)]" : "text-[var(--color-text-primary)]"}`}
             >
               {count}
             </span>
@@ -568,7 +568,7 @@ export function CoverageMap() {
             >
               <div>
                 <p className="text-sm text-[var(--color-accent)]">{asset.examples}</p>
-                <h3 className="mt-2 font-serif text-3xl leading-[1.05] text-[var(--color-text-primary)]">{asset.name}</h3>
+                <h3 className="mt-2 font-display text-3xl leading-[1.05] text-[var(--color-text-primary)]">{asset.name}</h3>
                 <p className="mt-3 max-w-md text-[15px] leading-relaxed text-[var(--color-text-secondary)]">{asset.gap}</p>
               </div>
               <div>

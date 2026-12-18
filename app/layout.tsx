@@ -14,15 +14,6 @@ const geist = localFont({
   display: "swap",
 })
 
-const instrument = localFont({
-  src: [
-    { path: "./fonts/instrument-serif-regular.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/instrument-serif-italic.woff2", weight: "400", style: "italic" },
-  ],
-  variable: "--font-instrument",
-  display: "swap",
-})
-
 const ibmPlexMono = localFont({
   src: [
     { path: "./fonts/ibm-plex-mono-400.woff2", weight: "400", style: "normal" },
@@ -57,7 +48,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`dark ${geist.variable} ${instrument.variable} ${ibmPlexMono.variable}`}>
+    <html lang="en" className={`dark ${geist.variable} ${ibmPlexMono.variable}`}>
       <body className="grain min-h-screen overflow-x-clip font-sans antialiased">
         <div className="relative flex min-h-screen flex-col">
           <Navbar />

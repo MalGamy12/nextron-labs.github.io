@@ -75,7 +75,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
               {project.org && <span className="text-[var(--color-text-muted)]"> · {project.org}</span>}
             </p>
             <h1
-              className="rise mt-4 break-words font-serif text-5xl leading-[0.95] tracking-tight text-[var(--color-text-primary)] sm:text-7xl"
+              className="rise mt-4 break-words font-display text-5xl leading-[0.95] tracking-tight text-[var(--color-text-primary)] sm:text-7xl"
               style={delay(120)}
             >
               {project.name}
@@ -224,7 +224,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
               <div className="mb-8 flex items-end justify-between border-b border-[var(--color-border)] pb-4">
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--color-highlight)]">Keep exploring</p>
-                  <h2 className="mt-2 font-serif text-3xl tracking-tight text-[var(--color-text-primary)] sm:text-4xl">
+                  <h2 className="mt-2 font-display text-3xl tracking-tight text-[var(--color-text-primary)] sm:text-4xl">
                     Related projects
                   </h2>
                 </div>

@@ -60,7 +60,7 @@ export default async function PostPage({ params }: PostPageProps) {
             {post.draft && <span className="text-[var(--color-highlight)]"> · Draft, not published</span>}
           </p>
           <h1
-            className="rise mt-4 font-serif text-4xl leading-[1.05] tracking-tight text-[var(--color-text-primary)] sm:text-6xl"
+            className="rise mt-4 font-display text-4xl leading-[1.05] tracking-tight text-[var(--color-text-primary)] sm:text-6xl"
             style={delay(120)}
           >
             {post.title}

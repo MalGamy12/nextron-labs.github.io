@@ -77,7 +77,7 @@ export function ProjectCard({ project, variant = "default", priority = false }: 
           <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-highlight)]">
             Featured
           </span>
-          <h3 className="font-serif text-4xl leading-none tracking-tight text-[var(--color-text-primary)] sm:text-5xl">
+          <h3 className="font-display text-4xl leading-none tracking-tight text-[var(--color-text-primary)] sm:text-5xl">
             {project.name}
           </h3>
           <p className="max-w-xl text-[15px] leading-relaxed text-[var(--color-text-secondary)]">{project.description}</p>

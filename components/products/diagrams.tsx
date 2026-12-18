@@ -118,7 +118,7 @@ function CloudDiagram() {
   return (
     <Panel title="The scan runs on the endpoints, the console collects the results">
       <div className="rounded-2xl border border-[var(--color-accent)]/40 bg-[var(--color-accent-soft)] px-5 py-4 text-center">
-        <p className="font-serif text-2xl text-[var(--color-text-primary)]">THOR Cloud</p>
+        <p className="font-display text-2xl text-[var(--color-text-primary)]">THOR Cloud</p>
         <p className="mt-1 text-sm text-[var(--color-text-secondary)]">Campaigns, launcher, reports, API</p>
       </div>
       <div className="flex justify-around py-3">
@@ -154,7 +154,7 @@ function ManagementDiagram() {
         <span className="text-sm text-[var(--color-text-secondary)]">No connection to Nextron needed</span>
       </figcaption>
       <div className="rounded-2xl border border-[var(--color-accent)]/40 bg-[var(--color-accent-soft)] px-5 py-4">
-        <p className="font-serif text-2xl text-[var(--color-text-primary)]">Management Center</p>
+        <p className="font-display text-2xl text-[var(--color-text-primary)]">Management Center</p>
         <p className="mt-1 text-sm text-[var(--color-text-secondary)]">Tells the agents what to do</p>
       </div>
       <div className="flex justify-center py-3">
@@ -177,7 +177,7 @@ function ManagementDiagram() {
         <Arrow label="Findings" />
       </div>
       <div className="rounded-2xl border border-[var(--color-accent)]/40 bg-[var(--color-accent-soft)] px-5 py-4">
-        <p className="font-serif text-2xl text-[var(--color-text-primary)]">Analysis Cockpit</p>
+        <p className="font-display text-2xl text-[var(--color-text-primary)]">Analysis Cockpit</p>
         <p className="mt-1 text-sm text-[var(--color-text-secondary)]">Baselines, cases and reports for all scans</p>
       </div>
     </figure>
@@ -229,7 +229,7 @@ function ThunderstormDiagram() {
         </ul>
         <Flow label="Files" />
         <div className="rounded-2xl border border-[var(--color-accent)]/45 bg-[var(--color-accent-soft)] p-6 shadow-[0_0_70px_-20px_var(--color-accent-glow)]">
-          <p className="font-serif text-3xl leading-none text-[var(--color-text-primary)]">THOR Thunderstorm</p>
+          <p className="font-display text-3xl leading-none text-[var(--color-text-primary)]">THOR Thunderstorm</p>
           <p className="mt-3 text-[15px] leading-relaxed text-[var(--color-text-secondary)]">
             THOR as a web service on your server. Scans each file with the Nextron rules and yours.
           </p>
@@ -268,7 +268,7 @@ function AuroraDiagram() {
           ))}
         </div>
         <div className="mt-5 rounded-xl border border-[var(--color-accent)]/40 bg-[var(--color-accent-soft)] px-5 py-3.5">
-          <p className="font-serif text-2xl text-[var(--color-text-primary)]">Aurora</p>
+          <p className="font-display text-2xl text-[var(--color-text-primary)]">Aurora</p>
           <p className="text-sm text-[var(--color-text-secondary)]">Matches Sigma rules and IOCs</p>
         </div>
       </div>

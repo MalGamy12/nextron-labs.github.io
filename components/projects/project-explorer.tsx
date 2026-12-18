@@ -179,7 +179,7 @@ export function ProjectExplorer({ projects, categories }: ProjectExplorerProps) 
           </div>
         ) : (
           <div className="rounded-2xl border border-dashed border-[var(--color-border-strong)] px-6 py-20 text-center">
-            <p className="font-serif text-3xl italic text-[var(--color-text-primary)]">Nothing found.</p>
+            <p className="font-display text-3xl text-[var(--color-text-primary)]">Nothing found.</p>
             <p className="mt-2 text-sm text-[var(--color-text-muted)]">Try a different search term or category.</p>
             <button
               type="button"
@@ -221,7 +221,7 @@ function SectionHeading({ id, eyebrow, title, count }: { id: string; eyebrow: st
     <div className="mb-8 flex items-end justify-between gap-4 border-b border-[var(--color-border)] pb-4">
       <div>
         <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--color-highlight)]">{eyebrow}</p>
-        <h2 id={id} className="mt-2 font-serif text-3xl tracking-tight text-[var(--color-text-primary)] sm:text-4xl">
+        <h2 id={id} className="mt-2 font-display text-3xl tracking-tight text-[var(--color-text-primary)] sm:text-4xl">
           {title}
         </h2>
       </div>

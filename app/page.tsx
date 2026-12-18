@@ -96,12 +96,13 @@ export default function HomePage() {
             </p>
 
             <h1
-              className="rise mt-8 font-serif text-[clamp(4rem,11vw,8.5rem)] leading-[0.85] tracking-[-0.02em] text-[var(--color-text-primary)]"
+              className="rise mt-8 font-display text-[clamp(4rem,11vw,8.5rem)] leading-[0.85] tracking-[-0.02em] text-[var(--color-text-primary)]"
               style={delay(120)}
             >
               Nextron
               <br />
-              <span className="text-sheen italic">Labs</span>
+              <span className="text-sheen font-code">Labs</span>
+              <span className="terminal-cursor" aria-hidden="true" />
             </h1>
 
             <p
@@ -145,7 +146,7 @@ export default function HomePage() {
                 <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--color-text-muted)] sm:tracking-[0.2em]">
                   {item.label}
                 </dt>
-                <dd className="mt-1 font-serif text-4xl text-[var(--color-text-primary)]">{item.value}</dd>
+                <dd className="mt-1 font-display text-4xl text-[var(--color-text-primary)]">{item.value}</dd>
               </div>
             ))}
           </dl>
@@ -181,10 +182,10 @@ export default function HomePage() {
           <div>
             <Reveal>
               <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--color-highlight)]">About</p>
-              <h2 className="mt-5 font-serif text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
+              <h2 className="mt-5 font-display text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
                 A workshop,
                 <br />
-                <span className="italic text-[var(--color-text-secondary)]">not a showroom.</span>
+                <span className="font-code text-[var(--color-text-secondary)]">not a showroom.</span>
               </h2>
             </Reveal>
             <Reveal delay={120}>
@@ -258,7 +259,7 @@ export default function HomePage() {
                   </div>
                   <span className="font-mono text-xs text-[var(--color-text-muted)]">0{index + 1}</span>
                 </div>
-                <h3 className="relative z-[3] mt-8 font-serif text-2xl text-[var(--color-text-primary)]">{item.title}</h3>
+                <h3 className="relative z-[3] mt-8 font-display text-2xl text-[var(--color-text-primary)]">{item.title}</h3>
                 <p className="relative z-[3] mt-3 text-[15px] leading-relaxed text-[var(--color-text-secondary)]">
                   {item.text}
                 </p>
@@ -277,7 +278,7 @@ export default function HomePage() {
                 <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--color-highlight)]">
                   What you&apos;ll find
                 </p>
-                <h2 className="mt-5 font-serif text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
+                <h2 className="mt-5 font-display text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
                   Areas of work
                 </h2>
               </div>
@@ -295,7 +296,7 @@ export default function HomePage() {
                   className="group relative flex h-full min-h-[240px] flex-col bg-[var(--color-background-deep)] p-7 transition-colors duration-500 hover:bg-[var(--color-panel)]"
                 >
                   <div className="flex items-baseline justify-between">
-                    <span className="font-serif text-5xl text-[var(--color-text-primary)] transition-colors group-hover:text-[var(--color-highlight)]">
+                    <span className="font-display text-5xl text-[var(--color-text-primary)] transition-colors group-hover:text-[var(--color-highlight)]">
                       {String(category.count).padStart(2, "0")}
                     </span>
                     <ArrowUpRight className="h-4 w-4 text-[var(--color-text-muted)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--color-highlight)]" />
@@ -318,8 +319,8 @@ export default function HomePage() {
                 <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full border border-[var(--color-accent)]/30 transition-transform duration-700 group-hover:scale-125" />
                 <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-highlight)]">Everything</span>
                 <div>
-                  <h3 className="font-serif text-3xl leading-tight text-[var(--color-text-primary)]">
-                    Browse all <span className="italic">{stats.count}</span> projects
+                  <h3 className="font-display text-3xl leading-tight text-[var(--color-text-primary)]">
+                    Browse all <span className="font-code">{stats.count}</span> projects
                   </h3>
                   <ArrowRight className="mt-4 h-5 w-5 text-[var(--color-highlight)] transition-transform duration-300 group-hover:translate-x-1.5" />
                 </div>
@@ -336,7 +337,7 @@ export default function HomePage() {
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--color-highlight)]">Spotlight</p>
-                <h2 className="mt-5 font-serif text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
+                <h2 className="mt-5 font-display text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
                   Fresh from the lab
                 </h2>
               </div>
@@ -364,7 +365,7 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-6xl items-center gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.25fr]">
           <Reveal>
             <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--color-highlight)]">Products</p>
-            <h2 className="mt-5 font-serif text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
+            <h2 className="mt-5 font-display text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
               What the lab is built around
             </h2>
             <p className="mt-7 max-w-md text-[17px] leading-relaxed text-[var(--color-text-secondary)]">
@@ -397,8 +398,8 @@ export default function HomePage() {
               className="-z-10 object-cover object-[50%_14%] opacity-70 brightness-[0.55] contrast-[1.25] saturate-[1.5]"
             />
             <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_20%,transparent_0%,rgba(8,10,10,0.75)_55%,var(--color-background-deep)_100%)]" />
-            <h2 className="mx-auto max-w-2xl font-serif text-4xl leading-[1.05] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
-              Found something useful? <span className="italic text-sheen">Make it better.</span>
+            <h2 className="mx-auto max-w-2xl font-display text-4xl leading-[1.05] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
+              Found something useful? <span className="text-sheen font-code">Make it better.</span>
             </h2>
             <p className="mx-auto mt-6 max-w-lg text-[var(--color-text-secondary)]">
               Issues, ideas and pull requests are welcome in both of our GitHub organisations.

@@ -24,10 +24,10 @@ export default function BlogPage() {
         <header className="mb-14">
           <p className="rise font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--color-highlight)]">Blog</p>
           <h1
-            className="rise mt-5 font-serif text-5xl leading-[0.95] tracking-tight text-[var(--color-text-primary)] sm:text-7xl"
+            className="rise mt-5 font-display text-5xl leading-[0.95] tracking-tight text-[var(--color-text-primary)] sm:text-7xl"
             style={{ "--delay": "80ms" } as CSSProperties}
           >
-            Notes from <span className="italic text-sheen">the lab</span>
+            Notes from <span className="text-sheen font-code">the lab</span>
           </h1>
           <div className="rise mt-6 flex flex-wrap items-end justify-between gap-6" style={{ "--delay": "160ms" } as CSSProperties}>
             <p className="max-w-xl text-lg leading-relaxed text-[var(--color-text-secondary)]">
@@ -68,7 +68,7 @@ export default function BlogPage() {
                     <time dateTime={post.date}>{formatDay(post.date)}</time> · {post.readingMinutes} min
                     {post.draft && <span className="text-[var(--color-highlight)]"> · Draft</span>}
                   </p>
-                  <h2 className="mt-3 font-serif text-3xl leading-tight text-[var(--color-text-primary)] transition-colors group-hover:text-[var(--color-highlight)]">
+                  <h2 className="mt-3 font-display text-3xl leading-tight text-[var(--color-text-primary)] transition-colors group-hover:text-[var(--color-highlight)]">
                     {post.title}
                   </h2>
                   {post.summary && (

@@ -22,7 +22,7 @@ export function ProductSection({ product, flip }: { product: Product; flip: bool
   const heading = (
     <>
       <p className="text-[15px] text-[var(--color-accent)]">{product.where}</p>
-      <h2 className="mt-3 font-serif text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
+      <h2 className="mt-3 font-display text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
         {product.name}
       </h2>
       <p className="mt-6 max-w-xl text-xl leading-snug text-[var(--color-text-primary)]">{product.essence}</p>

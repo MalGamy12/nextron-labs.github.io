@@ -34,8 +34,8 @@ export default function ProductsPage() {
       {/* ───────────── Intro and coverage map ───────────── */}
       <div className="mx-auto max-w-[75rem] px-6 pb-24 pt-32 sm:pt-36 lg:pt-40">
         <header className="grid gap-x-16 gap-y-7 lg:grid-cols-[1.15fr_1fr] lg:items-end">
-          <h1 className="rise font-serif text-5xl leading-[0.95] tracking-tight text-[var(--color-text-primary)] sm:text-7xl">
-            Find what your EDR <span className="text-sheen italic">didn&apos;t see</span>
+          <h1 className="rise font-display text-5xl leading-[0.95] tracking-tight text-[var(--color-text-primary)] sm:text-7xl">
+            Find what your EDR <span className="text-sheen font-code">didn&apos;t see</span>
           </h1>
           <p className="rise max-w-xl text-lg leading-relaxed text-[var(--color-text-secondary)]" style={delay(100)}>
             The tools in this lab are free. They grew around the products we build at Nextron Systems: scanners, an
@@ -52,7 +52,7 @@ export default function ProductsPage() {
       <section className="border-t border-[var(--color-border)] px-6 py-20 sm:py-28">
         <div className="mx-auto max-w-6xl">
           <Reveal className="grid gap-x-16 gap-y-6 lg:grid-cols-2 lg:items-end">
-            <h2 className="font-serif text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
+            <h2 className="font-display text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
               Keep your AV, EDR and SIEM
             </h2>
             <p className="max-w-xl text-[17px] leading-relaxed text-[var(--color-text-secondary)]">
@@ -70,7 +70,7 @@ export default function ProductsPage() {
       <section className="border-t border-[var(--color-border)] px-6 py-20 sm:py-28">
         <div className="mx-auto max-w-6xl">
           <Reveal className="grid gap-x-16 gap-y-6 lg:grid-cols-2 lg:items-end">
-            <h2 className="font-serif text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
+            <h2 className="font-display text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
               The stage most stacks skip
             </h2>
             <p className="max-w-xl text-[17px] leading-relaxed text-[var(--color-text-secondary)]">
@@ -89,7 +89,7 @@ export default function ProductsPage() {
       <section id="use-cases" className="scroll-mt-20 border-t border-[var(--color-border)] px-6 py-20 sm:py-28">
         <div className="mx-auto max-w-6xl">
           <Reveal className="grid gap-x-16 gap-y-6 lg:grid-cols-2 lg:items-end">
-            <h2 className="font-serif text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
+            <h2 className="font-display text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
               What people use it for
             </h2>
             <div className="max-w-xl space-y-4 text-[17px] leading-relaxed text-[var(--color-text-secondary)]">
@@ -116,7 +116,7 @@ export default function ProductsPage() {
             <UseCases />
           </div>
           <Reveal className="mt-16">
-            <p className="max-w-3xl font-serif text-3xl leading-tight text-[var(--color-text-primary)] sm:text-4xl">
+            <p className="max-w-3xl font-display text-3xl leading-tight text-[var(--color-text-primary)] sm:text-4xl">
               All products draw on the same research: more than 30,000 YARA rules, Sigma rules and IOCs, maintained by
               our own team.
             </p>
@@ -136,7 +136,7 @@ export default function ProductsPage() {
             <div className="grid gap-x-16 gap-y-6 lg:grid-cols-2">
               <div>
                 <p className="text-[15px] text-[var(--color-accent)]">In development</p>
-                <h2 className="mt-3 font-serif text-4xl leading-[1.05] tracking-tight text-[var(--color-text-primary)] sm:text-5xl">
+                <h2 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight text-[var(--color-text-primary)] sm:text-5xl">
                   Next for Valhalla: software artifacts
                 </h2>
               </div>
@@ -155,7 +155,7 @@ export default function ProductsPage() {
               {FUNNEL.map((step) => (
                 <div key={step.value} className="flex flex-col-reverse justify-end border-t border-[var(--color-accent)]/30 pt-5">
                   <dt className="mt-2 max-w-[17rem] leading-snug text-[var(--color-text-secondary)]">{step.text}</dt>
-                  <dd className="font-serif text-5xl text-[var(--color-text-primary)]">{step.value}</dd>
+                  <dd className="font-display text-5xl text-[var(--color-text-primary)]">{step.value}</dd>
                 </div>
               ))}
             </dl>
@@ -176,7 +176,7 @@ export default function ProductsPage() {
       <section className="border-t border-[var(--color-border)] px-6 pb-8 pt-20 sm:pt-28">
         <div className="mx-auto grid max-w-6xl gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.3fr]">
           <Reveal>
-            <h2 className="font-serif text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
+            <h2 className="font-display text-5xl leading-[1] tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
               Try it yourself first
             </h2>
             <p className="mt-6 max-w-md text-[17px] leading-relaxed text-[var(--color-text-secondary)]">
@@ -204,7 +204,7 @@ export default function ProductsPage() {
                     className="group flex items-center justify-between gap-6 py-6"
                   >
                     <span>
-                      <span className="block font-serif text-3xl text-[var(--color-text-primary)] transition-colors group-hover:text-[var(--color-highlight)]">
+                      <span className="block font-display text-3xl text-[var(--color-text-primary)] transition-colors group-hover:text-[var(--color-highlight)]">
                         {edition.name}
                       </span>
                       <span className="mt-1 block text-[var(--color-text-secondary)]">{edition.text}</span>

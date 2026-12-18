@@ -26,7 +26,7 @@ export function UseCases() {
             <article className="flex h-full flex-col rounded-3xl border border-[var(--color-border)] bg-[var(--color-panel)]/60 p-6 sm:p-8">
               <Art />
               <div className="mt-6 flex flex-wrap items-center gap-2">
-                <span className="mr-2 font-serif text-2xl leading-none text-[var(--color-text-muted)]">0{index + 1}</span>
+                <span className="mr-2 font-display text-2xl leading-none text-[var(--color-text-muted)]">0{index + 1}</span>
                 {useCase.products.map((id) => (
                   <Link
                     key={id}
@@ -37,7 +37,7 @@ export function UseCases() {
                   </Link>
                 ))}
               </div>
-              <h3 className="mt-5 font-serif text-4xl leading-[1.05] tracking-tight text-[var(--color-text-primary)]">
+              <h3 className="mt-5 font-display text-4xl leading-[1.05] tracking-tight text-[var(--color-text-primary)]">
                 {useCase.title}
               </h3>
               <p className="mt-4 text-[16px] leading-relaxed text-[var(--color-text-secondary)]">{useCase.text}</p>
@@ -49,7 +49,7 @@ export function UseCases() {
                       key={step.label}
                       className={`grid gap-x-5 gap-y-1 border-b border-[var(--color-border)] py-3.5 text-[15px] leading-relaxed ${numbered ? "grid-cols-[1.5rem_1fr]" : "sm:grid-cols-[9rem_1fr]"}`}
                     >
-                      <dt className={numbered ? "font-serif text-xl leading-snug text-[var(--color-accent)]" : "text-[var(--color-accent)]"}>
+                      <dt className={numbered ? "font-display text-xl leading-snug text-[var(--color-accent)]" : "text-[var(--color-accent)]"}>
                         {step.label}
                       </dt>
                       <dd className="text-[var(--color-text-primary)]">{step.text}</dd>

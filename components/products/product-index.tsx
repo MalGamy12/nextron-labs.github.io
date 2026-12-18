@@ -16,7 +16,7 @@ export function ProductIndex({ className = "" }: { className?: string }) {
           >
             <span className="grid min-w-0 flex-1 gap-x-6 gap-y-1 sm:grid-cols-[1.15fr_1fr] sm:items-baseline">
               <span className="text-[15px] leading-snug text-[var(--color-text-secondary)]">{product.where}</span>
-              <span className="font-serif text-2xl leading-tight text-[var(--color-text-primary)] transition-colors group-hover:text-[var(--color-highlight)]">
+              <span className="font-display text-2xl leading-tight text-[var(--color-text-primary)] transition-colors group-hover:text-[var(--color-highlight)]">
                 {product.name}
               </span>
             </span>

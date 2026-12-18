@@ -13,7 +13,7 @@ export function Logo({ size = 28, compactOnPhone = false }: { size?: number; com
           compactOnPhone ? "max-[479px]:hidden" : ""
         }`}
       >
-        Nextron <span className="font-serif text-[18px] italic text-[var(--color-accent)]">Labs</span>
+        Nextron <span className="font-code text-[15px] text-[var(--color-accent)]">Labs</span>
       </span>
     </div>
   )
