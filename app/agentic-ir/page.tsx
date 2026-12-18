@@ -369,7 +369,7 @@ export default function AgenticIrPage() {
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <a
-                    href={`${COMPANY_URL}/kontakt/`}
+                    href={`${COMPANY_URL}/get-started/`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group inline-flex items-center gap-2 rounded-full bg-[var(--color-highlight)] px-6 py-3.5 text-sm font-medium text-[var(--color-highlight-ink)] shadow-[0_0_50px_-8px_var(--color-highlight-glow)] transition-all duration-300 hover:shadow-[0_0_60px_0_var(--color-highlight-glow)]"
