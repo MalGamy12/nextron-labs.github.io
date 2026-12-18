@@ -22,11 +22,11 @@
   /* Highlight – a light purple. Marks what matters on a page: main buttons, links, active filters,
      section labels, the code-styled word in big headlines and hits in the product diagrams.
      Keep it to a few spots per screen. */
-  --color-highlight: #c4b1ff;
-  --color-highlight-light: #ebe4ff;
+  --color-highlight: #b094ff;
+  --color-highlight-light: #e4d9ff;
   --color-highlight-ink: #140d2b;
-  --color-highlight-glow: rgba(196, 177, 255, 0.3);
-  --color-highlight-soft: rgba(196, 177, 255, 0.08);
+  --color-highlight-glow: rgba(176, 148, 255, 0.3);
+  --color-highlight-soft: rgba(176, 148, 255, 0.08);
 
   /* Accent – the green glow from the artwork. Brand color: logo, glow, icons, surfaces */
   --color-accent: #8ee8d0;
@@ -133,7 +133,7 @@
     font-feature-settings: "ss01", "cv11";
   }
   ::selection {
-    background: rgba(196, 177, 255, 0.3);
+    background: rgba(176, 148, 255, 0.3);
     color: #fff;
   }
 
