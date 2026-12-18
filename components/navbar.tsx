@@ -7,10 +7,12 @@ import { ArrowUpRight, Github } from "lucide-react"
 import { COMPANY_URL } from "@/lib/site"
 import { Logo } from "./logo"
 
-const navLinks = [
+// `short` replaces the label below 768px, where the bar has no room for four full labels.
+const navLinks: { href: string; label: string; short?: string }[] = [
   { href: "/projects", label: "Projects" },
   { href: "/blog", label: "Blog" },
   { href: "/products", label: "Products" },
+  { href: "/agentic-ir", label: "Agentic IR", short: "IR" },
 ]
 
 export function Navbar() {
@@ -44,13 +46,21 @@ export function Navbar() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className={`relative rounded-full px-2 py-2 text-[13px] max-[349px]:px-1 sm:px-3 md:px-4 sm:text-sm transition-colors duration-300 ${
+                  aria-label={link.short ? link.label : undefined}
+                  className={`relative whitespace-nowrap rounded-full px-1.5 py-2 text-[13px] max-[349px]:px-[3px] max-[349px]:text-[12px] sm:px-3 md:px-4 sm:text-sm transition-colors duration-300 ${
                     active
                       ? "bg-[var(--color-accent-soft)] text-[var(--color-accent)]"
                       : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
                   }`}
                 >
-                  {link.label}
+                  {link.short ? (
+                    <>
+                      <span className="md:hidden">{link.short}</span>
+                      <span className="max-md:hidden">{link.label}</span>
+                    </>
+                  ) : (
+                    link.label
+                  )}
                 </Link>
               </li>
             )

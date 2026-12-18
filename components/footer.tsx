@@ -11,6 +11,7 @@ const columns = [
       { href: "/projects", label: "Projects" },
       { href: "/blog", label: "Blog" },
       { href: "/products", label: "Products" },
+      { href: "/agentic-ir", label: "Agentic IR" },
     ],
   },
   {
