@@ -3,7 +3,7 @@ import { FileText, Laptop, Link2, type LucideIcon } from "lucide-react"
 
 /*
  * One illustration per use case, in the style of the product diagrams: plain HTML, mint for the Nextron parts,
- * yellow for the one thing a reader should look at first. All of them are schematic, and their titles say so.
+ * the highlight color for the one thing a reader should look at first. All of them are schematic, and their titles say so.
  */
 
 function Frame({ title, children }: { title: string; children: ReactNode }) {

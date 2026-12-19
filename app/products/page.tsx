@@ -76,7 +76,8 @@ export default function ProductsPage() {
             <p className="max-w-xl text-body-lg leading-relaxed text-fg-soft">
               The NIST Cybersecurity Framework describes security work as a cycle: identify, protect, detect, respond
               and recover. One question has no stage of its own in it: has somebody already been here? We added that
-              stage, because it is where we work. In two of the others, we have nothing to offer.
+              stage, because it is where we work. Our products answer that question, and they also help you detect,
+              respond and recover. The ring shows what they add at each stage.
             </p>
           </Reveal>
           <Reveal className="mt-14">
