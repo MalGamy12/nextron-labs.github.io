@@ -77,6 +77,10 @@ export function ProjectExplorer({ projects, categories }: ProjectExplorerProps) 
 
   const showcase = !query && !category && sort === "featured"
   const featured = showcase ? filtered.filter((p) => p.featured) : []
+  // The first card takes four cells of the three-column grid. Whatever is missing for a full last row
+  // is filled by making the last card, and if needed the fourth one, two columns wide.
+  const gap = (3 - ((featured.length + 3) % 3)) % 3
+  const wideFeatured = new Set(featured.length > 5 ? [featured.length - 1, 3].slice(0, gap) : [])
   const rest = showcase ? filtered.filter((p) => !p.featured) : filtered
   const gridKey = `${category ?? "all"}|${query}|${sort}`
 
@@ -152,10 +156,12 @@ export function ProjectExplorer({ projects, categories }: ProjectExplorerProps) 
             {featured.map((project, index) => (
               <div
                 key={project.id}
-                className={`card-enter ${index === 0 ? "md:col-span-2 lg:row-span-2" : ""}`}
+                className={`card-enter ${
+                  index === 0 ? "md:col-span-2 lg:row-span-2" : wideFeatured.has(index) ? "lg:col-span-2" : ""
+                }`}
                 style={{ "--delay": `${index * 70}ms` } as CSSProperties}
               >
-                <ProjectCard project={project} variant={index === 0 ? "hero" : "default"} priority={index < 3} />
+                <ProjectCard project={project} variant={index === 0 ? "hero" : wideFeatured.has(index) ? "wide" : "default"} priority={index < 3} />
               </div>
             ))}
           </div>

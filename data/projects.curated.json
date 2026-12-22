@@ -3,12 +3,11 @@
   "featured": [
     "thor-lens",
     "thor-ui",
-    "kemtrail",
+    "lasr",
     "loki-rs",
     "aurora-linux",
     "thunderstorm-collector",
-    "nextron-relic",
-    "yargen-go"
+    "nextron-relic"
   ],
   "hidden": [
     "nextron-labs-website",
@@ -451,6 +450,23 @@
           "caption": "The printable one-page handout"
         }
       ]
+    },
+    "lasr": {
+      "description": "Layered Attack Surface Reduction, pronounced \"laser\": a map for finding changes that remove or limit attack paths. Walk through nine layers and ask six questions on each, with a poster and an interactive map. Working draft.",
+      "tags": [
+        "attack-surface",
+        "hardening",
+        "workshop"
+      ],
+      "docs": "https://nextron-labs.github.io/LASR/",
+      "docsLabel": "Open the map",
+      "screenshot": "/images/projects/lasr-layers.webp",
+      "gallery": [
+        {
+          "src": "/images/projects/gallery/lasr/poster.webp",
+          "caption": "The poster: nine layers with their questions and example reductions, and the six strategies"
+        }
+      ]
     }
   },
   "categories": {
@@ -500,6 +516,7 @@
       "surface-watch"
     ],
     "Guides": [
+      "lasr",
       "looks-like-work",
       "nextron-helper-scripts",
       "scanning-containers",

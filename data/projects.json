@@ -958,5 +958,21 @@
     "updatedAt": "2025-07-01T14:34:04Z",
     "license": "Apache-2.0",
     "about": "Helper scripts and configs to be used with Aurora Agent"
+  },
+  {
+    "id": "lasr",
+    "name": "LASR",
+    "description": "LASR - Layered Attack Surface Reduction - An application of Defensive Minimalism",
+    "tags": [
+      "security"
+    ],
+    "status": "active",
+    "github": "https://github.com/Nextron-Labs/LASR",
+    "org": "Nextron-Labs",
+    "stars": 79,
+    "updatedAt": "2026-12-17T08:56:27Z",
+    "language": "Python",
+    "license": "MIT",
+    "about": "LASR (say \"laser\") helps teams map their own environment and find changes that remove or limit attack paths. It is particularly useful when hardening every exposed system would take longer than the organization can afford.\n\nLASR is a map, not a standard. It gives teams questions for developing their own measures. It doesn't assign a hardening level and doesn't expect an entry in every field."
   }
 ]

@@ -9,7 +9,7 @@ import { ProjectMedia } from "./project-media"
 
 interface ProjectCardProps {
   project: ProjectSummary
-  variant?: "default" | "hero"
+  variant?: "default" | "hero" | "wide"
   priority?: boolean
 }
 
@@ -96,10 +96,21 @@ export function ProjectCard({ project, variant = "default", priority = false }: 
     )
   }
 
+  // `wide` puts the image beside the text on large screens; below that it is the default card.
+  const wide = variant === "wide"
+
   return (
-    <Spotlight className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-panel/80 transition-all duration-500 hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_24px_60px_-30px_rgba(142,232,208,0.3)]">
+    <Spotlight
+      className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-panel/80 transition-all duration-500 hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_24px_60px_-30px_rgba(142,232,208,0.3)] ${
+        wide ? "lg:flex-row" : ""
+      }`}
+    >
       <Link href={`/projects/${project.id}`} className="absolute inset-0 z-[3]" aria-label={`Learn more about ${project.name}`} />
-      <div className="relative aspect-[16/10] overflow-hidden border-b border-line">
+      <div
+        className={`relative aspect-[16/10] overflow-hidden border-b border-line ${
+          wide ? "lg:aspect-auto lg:w-[56%] lg:shrink-0 lg:border-b-0 lg:border-r" : ""
+        }`}
+      >
         <ProjectMedia project={project} priority={priority} />
         <div className="absolute inset-0 bg-gradient-to-t from-panel/70 via-transparent to-transparent" />
         <Badges project={project} />
@@ -111,7 +122,7 @@ export function ProjectCard({ project, variant = "default", priority = false }: 
           </h3>
           <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-fg-muted transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-highlight" />
         </div>
-        <p className="line-clamp-6 text-sm leading-relaxed text-fg-soft">
+        <p className={`line-clamp-6 text-sm leading-relaxed text-fg-soft ${wide ? "lg:line-clamp-none" : ""}`}>
           {project.description || "Open-source project from the Nextron Research team."}
         </p>
         <div className="mt-auto flex items-center justify-between gap-3 pt-3">
