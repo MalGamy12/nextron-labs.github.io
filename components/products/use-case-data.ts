@@ -44,7 +44,12 @@ export const USE_CASES: UseCase[] = [
         text: "Scan the live systems with THOR until the report shows no findings.",
       },
     ],
-    sources: [],
+    sources: [
+      {
+        href: `${COMPANY_URL}/2025/10/22/beyond-availability-forensic-backup-scanning-with-veeam-and-thor/`,
+        label: "Backup scanning with Veeam and THOR",
+      },
+    ],
   },
   {
     id: "use-case-agentless",
@@ -79,6 +84,11 @@ export const USE_CASES: UseCase[] = [
       { label: "2", text: "Send the launcher link." },
       { label: "3", text: "THOR scans the endpoint, and the report appears in the console." },
     ],
-    sources: [],
+    sources: [
+      {
+        href: `${COMPANY_URL}/2024/08/02/introducing-thor-cloud-next-level-automated-compromise-assessments/`,
+        label: "Introducing THOR Cloud",
+      },
+    ],
   },
 ]
