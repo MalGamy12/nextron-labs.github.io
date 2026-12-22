@@ -19,14 +19,16 @@ export function UseCases() {
     <ol className="grid gap-5 lg:grid-cols-2">
       {USE_CASES.map((useCase, index) => {
         const Art = USE_CASE_ART[useCase.id]
-        if (!Art) throw new Error(`components/products/use-cases.tsx: no illustration for "${useCase.id}"`)
+        if (!Art) throw new Error(`components/products/use-cases.tsx: no emblem for "${useCase.id}"`)
         return (
         <li key={useCase.id} id={useCase.id} className="scroll-mt-24">
           <Reveal delay={(index % 2) * 120} className="h-full">
             <article className="flex h-full flex-col rounded-3xl border border-line bg-panel/60 p-6 sm:p-8">
-              <Art />
-              <div className="mt-6 flex flex-wrap items-center gap-2">
-                <span className="mr-2 font-display text-2xl leading-none text-fg-muted">0{index + 1}</span>
+              <div className="flex items-start justify-between">
+                <Art />
+                <span className="font-display text-2xl leading-none text-fg-muted">0{index + 1}</span>
+              </div>
+              <div className="mt-8 flex flex-wrap items-center gap-2">
                 {useCase.products.map((id) => (
                   <Link
                     key={id}
