@@ -136,7 +136,7 @@ export default function ProductsPage() {
           <div className="rounded-3xl border border-line-strong bg-accent-soft p-7 sm:p-12">
             <div className="grid gap-x-16 gap-y-6 lg:grid-cols-2">
               <div>
-                <p className="eyebrow text-highlight">In development</p>
+                <p className="eyebrow text-brand">In development</p>
                 <h2 className="mt-3 heading-2">
                   Next for Valhalla: software artifacts
                 </h2>

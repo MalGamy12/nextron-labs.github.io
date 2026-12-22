@@ -72,7 +72,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
         {/* Header */}
         <header className="mt-10 grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:items-end">
           <div>
-            <p className="rise eyebrow text-highlight" style={delay(60)}>
+            <p className="rise eyebrow text-brand" style={delay(60)}>
               {project.category}
               {project.org && <span className="text-fg-muted"> · {project.org}</span>}
             </p>

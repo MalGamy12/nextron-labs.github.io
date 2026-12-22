@@ -22,7 +22,7 @@ export function SectionHeading({ eyebrow, title, aside, size = "section", id, cl
       } ${className}`}
     >
       <div>
-        <p className="eyebrow text-highlight">{eyebrow}</p>
+        <p className="eyebrow text-brand">{eyebrow}</p>
         <h2 id={id} className={group ? "mt-2 heading-3" : "mt-4 heading-2"}>
           {title}
         </h2>

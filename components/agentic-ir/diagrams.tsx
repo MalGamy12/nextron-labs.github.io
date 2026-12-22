@@ -82,7 +82,7 @@ export function ArchitectureDiagram() {
             <li>where</li>
             <li>evidence for each step</li>
           </ul>
-          <p className="mt-4 border-t border-line pt-3 text-caption text-highlight">
+          <p className="mt-4 border-t border-line pt-3 text-caption text-brand">
             Analyst reviews and signs off
           </p>
         </div>
@@ -252,7 +252,7 @@ export function CaseTimeline() {
     <figure className="rounded-[1.5rem] border border-line bg-panel/70 p-5 sm:p-8">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className={label}>One case, hours from start</p>
-        <p className="eyebrow text-highlight">Estimate</p>
+        <p className="eyebrow text-brand">Estimate</p>
       </div>
       <ol className="mt-6 space-y-4">
         {PHASES.map((phase) => (

@@ -40,7 +40,7 @@ function Badges({ project }: { project: ProjectSummary }) {
       </span>
       {stars && project.stars! > 0 && (
         <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-black/65 px-2.5 py-1 font-mono text-micro text-fg">
-          <Star className="h-3 w-3 fill-highlight text-highlight" />
+          <Star className="h-3 w-3 fill-brand text-brand" />
           {stars}
         </span>
       )}
@@ -74,7 +74,7 @@ export function ProjectCard({ project, variant = "default", priority = false }: 
         </div>
         <Badges project={project} />
         <div className="relative z-[2] flex h-full flex-col justify-end gap-4 p-6 sm:p-8">
-          <span className="eyebrow text-highlight">
+          <span className="eyebrow text-brand">
             Featured
           </span>
           <h3 className="heading-2">

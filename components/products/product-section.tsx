@@ -21,7 +21,7 @@ export function ProductSection({ product, flip }: { product: Product; flip: bool
 
   const heading = (
     <>
-      <p className="eyebrow text-highlight">{product.where}</p>
+      <p className="eyebrow text-brand">{product.where}</p>
       <h2 className="mt-3 heading-2">
         {product.name}
       </h2>
@@ -36,8 +36,8 @@ export function ProductSection({ product, flip }: { product: Product; flip: bool
           <p key={paragraph}>{paragraph}</p>
         ))}
       </div>
-      <div className="mt-7 max-w-xl border-l-2 border-highlight/70 pl-5">
-        <p className="text-sm font-medium text-highlight">Often misunderstood</p>
+      <div className="mt-7 max-w-xl border-l-2 border-brand/70 pl-5">
+        <p className="text-sm font-medium text-brand">Often misunderstood</p>
         <p className="mt-1.5 leading-relaxed text-fg-soft">{product.isNot}</p>
       </div>
     </>

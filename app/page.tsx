@@ -90,8 +90,8 @@ export default function HomePage() {
           <div className="max-w-2xl">
             <p className="rise inline-flex items-center gap-2.5 rounded-full border border-line-strong bg-black/50 px-3.5 py-1.5 eyebrow text-fg-soft">
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-highlight opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-highlight" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
               </span>
               Nextron Research Team
             </p>
@@ -318,7 +318,7 @@ export default function HomePage() {
               >
                 <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full border border-accent/20 transition-transform duration-700 group-hover:scale-110" />
                 <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full border border-accent/30 transition-transform duration-700 group-hover:scale-125" />
-                <span className="eyebrow text-highlight">Everything</span>
+                <span className="eyebrow text-brand">Everything</span>
                 <div>
                   <h3 className="heading-3">
                     Browse all {stats.count} projects

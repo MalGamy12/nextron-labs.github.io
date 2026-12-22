@@ -26,9 +26,13 @@
   --color-fg-soft: #b4b6b0;
   --color-fg-muted: #82857f;
 
-  /* Highlight – a light purple. Marks what matters on a page: main buttons, links, selected
-     controls, section labels, the code-styled word in big headlines and hits in the product
-     diagrams. Keep it to a few spots per screen. */
+  /* Brand – the green of the Nextron Labs logo, for highlighted text: the code-styled word in big
+     headlines, section labels and other short emphasis. Never for something to click. */
+  --color-brand: #70ffc3;
+  --color-brand-light: #d9ffee;
+
+  /* Highlight – a light purple for everything to click or choose: buttons, links, selected
+     controls and the focus ring. In the diagrams it marks the attacker's traces. */
   --color-highlight: #b094ff;
   --color-highlight-light: #e4d9ff;
   --color-highlight-ink: #140d2b;
@@ -110,7 +114,7 @@
    Two fonts from one family: Geist for reading and headlines, Geist Mono for the technical
    voice (labels, metadata, code and the highlighted word in a headline).
    The roles set font, size, weight and spacing, never color: headings inherit `text-fg` from
-   the body, labels are usually `eyebrow text-highlight`, metadata `meta text-fg-muted`.
+   the body, labels are usually `eyebrow text-brand`, metadata `meta text-fg-muted`.
 
    heading-hero   home hero only                64 → 136px
    heading-1      page title (h1)               48 → 72px
@@ -118,7 +122,7 @@
    heading-3      subsection, large panels      30 → 36px
    title          card and list titles          22px
    lead           intro paragraph               17 → 19px
-   eyebrow        label above a heading         Geist Mono 12px, uppercase, purple
+   eyebrow        label above a heading         Geist Mono 12px, uppercase, green
    meta           dates, counts, tags, langs    Geist Mono 12px, muted
    font-code      highlighted word in a heading Geist Mono at the heading's size  */
 
@@ -251,7 +255,7 @@
   height: 0.78em;
   margin-left: 0.08em;
   vertical-align: baseline;
-  background: var(--color-highlight);
+  background: var(--color-brand);
   animation: cursor-blink 1.1s steps(1) infinite;
 }
 @keyframes cursor-blink {
@@ -269,11 +273,11 @@
 .text-sheen {
   background: linear-gradient(
     100deg,
-    var(--color-highlight) 0%,
-    var(--color-highlight) 35%,
-    var(--color-highlight-light) 45%,
-    var(--color-highlight) 55%,
-    var(--color-highlight) 100%
+    var(--color-brand) 0%,
+    var(--color-brand) 35%,
+    var(--color-brand-light) 45%,
+    var(--color-brand) 55%,
+    var(--color-brand) 100%
   );
   background-size: 250% 100%;
   -webkit-background-clip: text;

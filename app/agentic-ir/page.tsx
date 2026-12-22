@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties
 
-const sectionLabel = "eyebrow text-highlight"
+const sectionLabel = "eyebrow text-brand"
 const h2 = "heading-2"
 const body = "text-body-lg leading-relaxed text-fg-soft"
 
@@ -356,7 +356,7 @@ export default function AgenticIrPage() {
           <div className="rounded-3xl border border-line-strong bg-accent-soft p-7 sm:p-12">
             <div className="grid gap-x-16 gap-y-8 lg:grid-cols-2 lg:items-end">
               <div>
-                <p className="eyebrow text-highlight">For IR firms and CSIRTs</p>
+                <p className="eyebrow text-brand">For IR firms and CSIRTs</p>
                 <h2 className="mt-3 heading-2">
                   Become a <span className="text-sheen font-code whitespace-nowrap">pilot partner</span>
                 </h2>

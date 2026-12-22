@@ -57,7 +57,7 @@ export default async function PostPage({ params }: PostPageProps) {
           <p className="rise meta text-fg-muted" style={delay(60)}>
             <time dateTime={post.date}>{formatDay(post.date)}</time>
             {post.author && ` · ${post.author}`} · {post.readingMinutes} min read
-            {post.draft && <span className="text-highlight"> · Draft, not published</span>}
+            {post.draft && <span className="text-brand"> · Draft, not published</span>}
           </p>
           <h1
             className="rise mt-4 heading-2"

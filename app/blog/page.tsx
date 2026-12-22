@@ -22,7 +22,7 @@ export default function BlogPage() {
       <PageBackdrop position="50% 20%" />
       <div className="mx-auto max-w-4xl px-4 pb-12 pt-36 sm:px-6">
         <header className="mb-14">
-          <p className="rise eyebrow text-highlight">Blog</p>
+          <p className="rise eyebrow text-brand">Blog</p>
           <h1
             className="rise mt-5 heading-1"
             style={{ "--delay": "80ms" } as CSSProperties}
@@ -66,7 +66,7 @@ export default function BlogPage() {
                 <div className="min-w-0 flex-1 p-6 sm:p-7">
                   <p className="meta text-fg-muted">
                     <time dateTime={post.date}>{formatDay(post.date)}</time> · {post.readingMinutes} min
-                    {post.draft && <span className="text-highlight"> · Draft</span>}
+                    {post.draft && <span className="text-brand"> · Draft</span>}
                   </p>
                   <h2 className="mt-3 heading-3 transition-colors group-hover:text-highlight">
                     {post.title}

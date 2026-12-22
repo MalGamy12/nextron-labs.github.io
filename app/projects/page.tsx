@@ -18,7 +18,7 @@ export default function ProjectsPage() {
       <PageBackdrop position="50% 20%" />
       <div className="mx-auto max-w-7xl px-4 pb-12 pt-36 sm:px-6">
         <header className="mb-14 max-w-3xl">
-          <p className="rise eyebrow text-highlight">
+          <p className="rise eyebrow text-brand">
             Projects · {stats.count} repositories
           </p>
           <h1

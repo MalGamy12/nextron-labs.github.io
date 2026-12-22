@@ -55,7 +55,7 @@ export function LabTools() {
                   <ProjectMedia project={project} sizes="(min-width: 1152px) 560px, (min-width: 768px) 50vw, 100vw" />
                 </div>
                 <div className="flex flex-1 flex-col p-6 sm:p-7">
-                  <p className="eyebrow text-highlight">{tool.step}</p>
+                  <p className="eyebrow text-brand">{tool.step}</p>
                   <p className="mt-1.5 flex items-center justify-between gap-4 heading-3">
                     {project.name}
                     <ArrowRight className="h-5 w-5 shrink-0 text-fg-muted transition-all duration-300 group-hover:translate-x-1 group-hover:text-highlight" />
