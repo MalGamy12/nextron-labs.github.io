@@ -116,9 +116,9 @@
         {
           "src": "/videos/thor-ui-tour.mp4",
           "poster": "/images/projects/gallery/thor-ui/video-tour.webp",
-          "title": "From disk image to findings",
-          "description": "A Windows 11 disk image is mounted read-only and scanned with real THOR: setting up the scan, watching it run and going through the findings. Recorded with THOR UI 0.1.",
-          "duration": "5:25"
+          "title": "A guided tour of THOR UI",
+          "description": "Files from a Windows 11 system are scanned with real THOR: setting up the scan, watching it run, going through the findings and hiding the noise. Also shows workflows (beta) and the settings. Recorded with THOR UI 0.9.1.",
+          "duration": "7:01"
         },
         {
           "src": "/videos/thor-ui-with-thor-and-thor-lite.mp4",
