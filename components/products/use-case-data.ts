@@ -17,10 +17,10 @@ export const USE_CASES: UseCase[] = [
     id: "use-case-images",
     title: "Work through a pile of disk images",
     products: ["thor-forensic-lab"],
-    text: "In a large incident in 2012, two dozen drives were waiting in a forensic lab, and each finished image pointed to as many as four more systems. Then the team began to scan every image with THOR before an analyst opened it. The reports showed which images deserved the analyst's time.",
+    text: "In a large incident in 2012, two dozen drives were waiting in a forensic lab. The team began to scan every image with THOR first, and the reports showed which ones deserved an analyst's time.",
     steps: [
-      { label: "Before", text: "Three images a day, each one analyzed by hand." },
-      { label: "After", text: "Every image on the desk scanned in a single day, and the worst ones analyzed first." },
+      { label: "Before", text: "Three images a day, each analyzed by hand." },
+      { label: "After", text: "Every image scanned in one day, and the worst ones analyzed first." },
     ],
     sources: [
       {
@@ -33,15 +33,15 @@ export const USE_CASES: UseCase[] = [
     id: "use-case-remediation",
     title: "Make sure the attacker is gone",
     products: ["thor", "thor-forensic-lab"],
-    text: "Stopping an attack is the first half of the work. One web shell, config backdoor, scheduled task or obfuscated script that survives the clean-up is enough for an attacker to come back. Agentic offensive frameworks, where AI agents run the attack, make this check more important.",
+    text: "One web shell, backdoor or scheduled task that survives the clean-up is enough for an attacker to come back. Attacks run by AI agents make this check more important.",
     steps: [
       {
         label: "Before the restore",
-        text: "Scan the backup with THOR Forensic Lab. Your antivirus finds the malware in it. THOR looks for the web shells and backdoors.",
+        text: "Scan the backup with THOR Forensic Lab for web shells and backdoors.",
       },
       {
         label: "After the clean-up",
-        text: "Scan the live systems again with THOR, until the report shows no findings.",
+        text: "Scan the live systems with THOR until the report shows no findings.",
       },
     ],
     sources: [],
@@ -50,15 +50,15 @@ export const USE_CASES: UseCase[] = [
     id: "use-case-agentless",
     title: "Check an appliance that can't run an agent",
     products: ["thor-thunderstorm", "thor-forensic-lab"],
-    text: "Citrix NetScaler, VMware ESXi and similar systems accept no security agent, and many of them face the internet. Attackers know that. There are two ways to examine their files anyway.",
+    text: "Citrix NetScaler, VMware ESXi and similar systems accept no security agent, and many of them face the internet.",
     steps: [
       {
         label: "Once, right now",
-        text: "Mount the appliance over SSH and scan the mount with THOR. This needs SSH access and the Forensic Lab license. In our tests, a NetScaler took 30 to 60 minutes.",
+        text: "Mount the appliance over SSH and scan it with THOR. This needs the Forensic Lab license.",
       },
       {
         label: "Regularly",
-        text: "A small collector on the appliance sends new and changed files to THOR Thunderstorm on your own server. Collectors exist as a Go binary and as scripts for Bash, POSIX sh, Python, Perl, PowerShell and Batch.",
+        text: "A small collector on the appliance sends new and changed files to THOR Thunderstorm on your own server.",
       },
     ],
     sources: [
@@ -73,11 +73,11 @@ export const USE_CASES: UseCase[] = [
     id: "use-case-link",
     title: "Scan an endpoint with one link",
     products: ["thor-cloud"],
-    text: "You want a second opinion on a suspicious host, and you have no scan server, no agent on that host and no time for a rollout. THOR Cloud needs none of them. It works on Windows, Linux and macOS.",
+    text: "You want a second opinion on a suspicious host, without a scan server, an agent or a rollout. THOR Cloud works on Windows, Linux and macOS.",
     steps: [
       { label: "1", text: "Create a campaign in the web console." },
-      { label: "2", text: "Send the launcher link, or hand out the launcher through your EDR or deployment tool." },
-      { label: "3", text: "The launcher fetches THOR, the scan runs on the endpoint, and the report appears in the console." },
+      { label: "2", text: "Send the launcher link." },
+      { label: "3", text: "THOR scans the endpoint, and the report appears in the console." },
     ],
     sources: [],
   },
