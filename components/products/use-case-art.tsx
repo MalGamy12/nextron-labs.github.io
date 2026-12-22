@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { Check, Laptop, Link2, Router, Search, Server, type LucideIcon } from "lucide-react"
+import { Check, Laptop, Link2, Search, Server, type LucideIcon } from "lucide-react"
 
 /*
  * One emblem per use case: the thing you examine in a neutral color, and a mint badge for what the scan does to it.
@@ -47,6 +47,30 @@ function DrivePile() {
   )
 }
 
+/** A flat rack unit seen from the front: four network ports and a status light. */
+function RackUnit() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={ICON}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={STROKE}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect x="1.5" y="7.5" width="21" height="9" rx="1.75" />
+      <g fill="currentColor" stroke="none">
+        <rect x="4.4" y="10.8" width="2.4" height="2.4" rx="0.4" />
+        <rect x="8" y="10.8" width="2.4" height="2.4" rx="0.4" />
+        <rect x="11.6" y="10.8" width="2.4" height="2.4" rx="0.4" />
+        <rect x="15.2" y="10.8" width="2.4" height="2.4" rx="0.4" />
+      </g>
+      <path d="M20 12h.01" />
+    </svg>
+  )
+}
+
 function ImagesArt() {
   return (
     <Emblem badge={Search}>
@@ -66,7 +90,7 @@ function CleanupArt() {
 function AgentlessArt() {
   return (
     <Emblem badge={Check}>
-      <Router className={ICON} strokeWidth={STROKE} />
+      <RackUnit />
     </Emblem>
   )
 }
