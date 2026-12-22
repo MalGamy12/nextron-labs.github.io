@@ -10,6 +10,7 @@ import { SectionHeading } from "@/components/section-heading"
 import { ProjectCard } from "@/components/projects/project-card"
 import { ProjectCover } from "@/components/projects/project-cover"
 import { ProjectGallery } from "@/components/projects/project-gallery"
+import { ProjectVideos } from "@/components/projects/project-videos"
 import { Reveal } from "@/components/fx/reveal"
 import { getProject, getProjects, getRelatedProjects, summarize } from "@/lib/projects"
 import { formatMonth, formatStars, languageColor } from "@/lib/format"
@@ -132,6 +133,17 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
             </div>
           </div>
         </Reveal>
+
+        {project.videos.length > 0 && (
+          <section id="videos" className="mt-16 scroll-mt-28" aria-labelledby="videos-heading">
+            <Reveal>
+              <h2 id="videos-heading" className="mb-6 eyebrow text-fg-muted">
+                {project.videos.length > 1 ? "Videos" : "Video"}
+              </h2>
+              <ProjectVideos videos={project.videos} />
+            </Reveal>
+          </section>
+        )}
 
         {project.gallery.length > 0 && (
           <section className="mt-16" aria-labelledby="screenshots-heading">

@@ -63,6 +63,15 @@
       "language": "Go",
       "github": "https://github.com/Nextron-Labs/thor-lens",
       "screenshot": "/images/projects/thor-lens-timeline.webp",
+      "videos": [
+        {
+          "src": "/videos/thor-lens-demo.mp4",
+          "poster": "/images/projects/gallery/thor-lens/video-demo.webp",
+          "title": "THOR Lens in both modes",
+          "description": "First as a service that receives scans from ten hosts while you watch them arrive. Then on a workstation: import a log, review the findings and let an AI agent continue the investigation. With captions, recorded with THOR Lens 0.10.",
+          "duration": "10:43"
+        }
+      ],
       "gallery": [
         {
           "src": "/images/projects/gallery/thor-lens/modes.svg",
@@ -103,6 +112,22 @@
       "org": "Nextron-Labs",
       "github": "https://github.com/Nextron-Labs/thor-ui",
       "screenshot": "/images/projects/thor-ui-findings.webp",
+      "videos": [
+        {
+          "src": "/videos/thor-ui-tour.mp4",
+          "poster": "/images/projects/gallery/thor-ui/video-tour.webp",
+          "title": "From disk image to findings",
+          "description": "A Windows 11 disk image is mounted read-only and scanned with real THOR: setting up the scan, watching it run and going through the findings. Recorded with THOR UI 0.1.",
+          "duration": "5:25"
+        },
+        {
+          "src": "/videos/thor-ui-with-thor-and-thor-lite.mp4",
+          "poster": "/images/projects/gallery/thor-ui/video-with-thor-and-thor-lite.webp",
+          "title": "How THOR UI, THOR and THOR Lite work together",
+          "description": "A short animation: what each program does, what a Forensic Lab license adds and what works with the free THOR Lite. The data in it is illustrative.",
+          "duration": "1:24"
+        }
+      ],
       "gallery": [
         {
           "src": "/images/projects/gallery/thor-ui/activity-charts.webp",

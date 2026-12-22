@@ -26,6 +26,19 @@ export interface Project {
   about?: string
   /** Further screenshots for the project page, set in data/projects.curated.json. */
   gallery?: { src: string; caption?: string }[]
+  /** Videos for the project page, set in data/projects.curated.json; the files are in public/videos. */
+  videos?: ProjectVideo[]
+}
+
+export interface ProjectVideo {
+  /** An MP4 (H.264) under public/, e.g. "/videos/thor-ui-tour.mp4" */
+  src: string
+  /** Still image shown until the video is played */
+  poster: string
+  title: string
+  description: string
+  /** As shown on the page, e.g. "5:25" */
+  duration: string
 }
 
 export interface ProjectMedia {
@@ -49,13 +62,19 @@ export interface ProjectView extends Project {
   featured: boolean
   media: ProjectMedia | null
   gallery: GalleryImage[]
+  videos: ProjectVideo[]
 }
 
-/** What cards and the explorer need: a ProjectView without the README text and the gallery. */
-export type ProjectSummary = Omit<ProjectView, "about" | "gallery">
+/** What cards and the explorer need: a ProjectView without the README text, gallery and videos. */
+export type ProjectSummary = Omit<ProjectView, "about" | "gallery" | "videos">
 
 /** Strip a project down to what client components render, so pages don't ship every README excerpt. */
-export function summarize({ about: _about, gallery: _gallery, ...summary }: ProjectView): ProjectSummary {
+export function summarize({
+  about: _about,
+  gallery: _gallery,
+  videos: _videos,
+  ...summary
+}: ProjectView): ProjectSummary {
   return summary
 }
 
@@ -271,6 +290,7 @@ export function getProjects(): ProjectView[] {
       featured: featuredOrder.includes(merged.id),
       media: resolveMedia(merged.screenshot),
       gallery: resolveGallery(merged.gallery),
+      videos: merged.videos ?? [],
     })
   }
 
