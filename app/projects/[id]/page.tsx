@@ -60,7 +60,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
     <div className="relative isolate">
       <PageBackdrop position="50% 10%" />
 
-      <div className="mx-auto max-w-6xl px-4 pb-12 pt-32 sm:px-6">
+      <div className="mx-auto max-w-[75rem] px-6 pb-12 pt-32">
         <Link
           href="/projects"
           className="rise group inline-flex items-center gap-2 rounded-full border border-line bg-black/40 px-3.5 py-1.5 text-sm text-fg-soft transition-colors hover:border-highlight/40 hover:text-highlight"

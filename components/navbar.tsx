@@ -27,9 +27,11 @@ export function Navbar() {
   }, [])
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-4 sm:px-4">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-2 pt-4">
+      {/* 74rem = the 72rem page content plus 1rem on each side, so the logo and the last button line up
+          with the content below and the bar's outline sits just outside it */}
       <nav
-        className={`pointer-events-auto flex w-full max-w-5xl items-center justify-between rounded-full border py-2 pl-4 pr-2 transition-all sm:pr-3 duration-500 ${
+        className={`pointer-events-auto flex w-full max-w-[74rem] items-center justify-between rounded-full border px-[15px] py-2 transition-all duration-500 ${
           scrolled
             ? "border-line-strong bg-[#0a0d0d]/70 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.8)] backdrop-blur-xl"
             : "border-transparent bg-transparent"

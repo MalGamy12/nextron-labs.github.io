@@ -86,7 +86,7 @@ export default function HomePage() {
         </div>
         <Embers className="-z-10" />
 
-        <div className="mx-auto w-full max-w-6xl px-6 pb-24 pt-36">
+        <div className="mx-auto w-full max-w-[75rem] px-6 pb-24 pt-36">
           <div className="max-w-2xl">
             <p className="rise inline-flex items-center gap-2.5 rounded-full border border-line-strong bg-black/50 px-3.5 py-1.5 eyebrow text-fg-soft">
               <span className="relative flex h-2 w-2">
@@ -96,13 +96,15 @@ export default function HomePage() {
               Nextron Research Team
             </p>
 
+            {/* The negative margins take out the space the font leaves before N and L, so both letters
+                start on the same line as the text below and the logo above */}
             <h1
-              className="rise mt-8 heading-hero"
+              className="rise -ml-[0.08em] mt-8 heading-hero"
               style={delay(120)}
             >
               Nextron
               <br />
-              <span className="text-sheen font-code">Labs</span>
+              <span className="text-sheen -ml-[0.016em] font-code">Labs</span>
               <span className="terminal-cursor" aria-hidden="true" />
             </h1>
 

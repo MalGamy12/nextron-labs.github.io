@@ -32,7 +32,7 @@ export function Footer() {
   return (
     <footer className="relative z-10 mt-24 border-t border-line bg-base">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
-      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+      <div className="mx-auto grid max-w-[75rem] gap-12 px-6 py-16 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div className="space-y-4">
           <Logo />
           <p className="max-w-xs text-sm leading-relaxed text-fg-muted">
@@ -72,7 +72,7 @@ export function Footer() {
         ))}
       </div>
       <div className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-6 text-xs text-fg-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex max-w-[75rem] flex-col gap-2 px-6 py-6 text-xs text-fg-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Nextron Systems GmbH · Nextron Labs</p>
           <p className="meta">Built by Nextron Research</p>
         </div>
