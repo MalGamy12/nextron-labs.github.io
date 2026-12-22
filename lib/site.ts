@@ -4,6 +4,9 @@ export const SITE_URL = "https://nextron-labs.github.io"
 export const HERO_ART =
   "/images/hero-art.jpg"
 
+/** Thor with the hammer: the large artwork at the top of the front page */
+export const HOME_HERO_ART = "/images/hero-thor.jpg"
+
 export const GITHUB_ORGS = [
   { name: "NextronSystems", href: "https://github.com/NextronSystems" },
   { name: "Nextron-Labs", href: "https://github.com/Nextron-Labs" },

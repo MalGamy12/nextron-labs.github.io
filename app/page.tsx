@@ -10,7 +10,7 @@ import { ProductIndex } from "@/components/products/product-index"
 import { ProjectCard } from "@/components/projects/project-card"
 import { SectionHeading } from "@/components/section-heading"
 import { getCategories, getFeaturedProjects, getProjectStats, summarize } from "@/lib/projects"
-import { GITHUB_ORGS, HERO_ART } from "@/lib/site"
+import { GITHUB_ORGS, HERO_ART, HOME_HERO_ART } from "@/lib/site"
 
 const KEYWORDS = [
   "YARA",
@@ -64,12 +64,12 @@ export default function HomePage() {
             <Parallax strength={14} className="absolute -inset-[4%]">
               <div className="absolute inset-0 animate-kenburns">
                 <Image
-                  src={HERO_ART}
+                  src={HOME_HERO_ART}
                   alt=""
                   fill
                   priority
                   sizes="(min-width: 1024px) 80vw, 120vw"
-                  className="object-cover object-[50%_30%] brightness-[0.62] contrast-[1.15] saturate-[1.4]"
+                  className="object-cover object-[24%_22%] lg:object-[50%_22%]"
                 />
               </div>
             </Parallax>
