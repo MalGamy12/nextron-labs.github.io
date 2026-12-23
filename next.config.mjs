@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url"
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Static site for GitHub Pages (https://nextron-labs.github.io/): `next build` writes everything to out/.
+  // Static site for GitHub Pages (https://labs.nextron-systems.com/): `next build` writes everything to out/.
   output: "export",
   trailingSlash: true,
   // Pin the project root; a stray lockfile in a parent directory otherwise makes Turbopack watch far too much.

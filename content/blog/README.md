@@ -2,7 +2,7 @@
 
 1. Add a Markdown file to this folder. Start from the template below.
 2. Open a pull request and merge it into `main`.
-3. A few minutes later the post is online at `https://nextron-labs.github.io/blog/<file-name>/`.
+3. A few minutes later the post is online at `https://labs.nextron-systems.com/blog/<file-name>/`.
 
 **The exception is drafts.** A file with the line `draft: true` at the top does not appear on the website, even after
 it is merged into `main`. See [Drafts](#drafts).
