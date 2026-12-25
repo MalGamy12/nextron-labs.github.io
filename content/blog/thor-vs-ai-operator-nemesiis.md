@@ -13,7 +13,7 @@ draft: true
 
 On December 22, 2026, JPCERT/CC published [an analysis by Shusei Tomonaga](https://blogs.jpcert.or.jp/en/2026/12/ai_using_nemesiis.html) of attacks in which AI agents exploit NemesIIS (CVE-2026-142748), a remote code execution vulnerability in IIS servers with ASP.NET Framework. The report reconstructs an intrusion that took less than five hours, from reconnaissance to the removal of traces. It also lists two attacker IP addresses.
 
-That report was the starting point for our research. We looked up one of the addresses, `103.213.248[.]178`, in Hunt.io and found an open directory on the server. It contained the NemesIIS exploit, post-exploitation tools, scripts and the database in which an AI agent had recorded its work. Several file names match those in the JPCERT/CC timeline.
+That report was the starting point for our research. We looked up one of the addresses, `103.213.248[.]178`, in Hunt.io and found an open directory on the server. We analyzed the copy that Hunt.io had captured. It contained the NemesIIS exploit, post-exploitation tools, scripts and the database in which an AI agent had recorded its work. Several file names match those in the JPCERT/CC timeline.
 
 According to the agent's records, it broke into a company's web server on December 10, two days after Microsoft released the patch. It gained SYSTEM rights, stole a service account password and reached production database backups.
 
@@ -55,7 +55,7 @@ The [NemesIIS rules we published on December 9](https://www.nextron-systems.com/
 
 ## Web shell and reverse shell
 
-The exploit runs code only while a request is being processed. For lasting access, the agent wrote a web shell into the website folder. It needed SYSTEM rights for this step, which the next section describes. The shell named in the records, `sh.aspx`, was exposed on port 8899 of the same server. The directory we scanned held a more capable one, `up.aspx` (Figure 3).
+The exploit runs code only while a request is being processed. For lasting access, the agent wrote a web shell into the website folder. It needed SYSTEM rights for this step, which the next section describes. The shell named in the records, `sh.aspx`, was also exposed in a second open directory on port 8899 of the attacker's server, `103.213.248[.]178`. The directory we scanned held a more capable one, `up.aspx` (Figure 3).
 
 ![Source code of up.aspx](/images/blog/thor-ai-operator-figure-03.png)
 
@@ -117,7 +117,7 @@ The agent's instructions also cover what to do after a successful break-in. They
 
 ## Attack timeline
 
-The times are in UTC and come from file timestamps on the attacker's server on December 10, 2026. They show when a file was saved there, not when it was used. Entries after 17:06 are based on the JPCERT/CC report.
+The times are in UTC and come from file timestamps on the attacker's server on December 10, 2026. They show when a file was saved there, not when it was used. The time of `dl.sh` (17:06:21) is the modification date that the server reported to Hunt.io. Entries after 17:06 are based on the JPCERT/CC report.
 
 | Time | Activity | ATT&CK |
 |---|---|---|
@@ -172,8 +172,8 @@ The first two IP addresses were published by JPCERT/CC. The other indicators com
 |---|---|
 | `95.214.181[.]14` | Published by JPCERT/CC |
 | `103.213.248[.]178` | Published by JPCERT/CC; the host with the open directory |
-| `103.213.248[.]46` | Reverse shell address |
-| `103.213.248[.]100`, `[.]154`, `[.]209` | Related servers, based on Hunt.io data |
+| `103.213.248[.]46` | Reverse shell address; exposed nearly the same directory with the same agent installation ID |
+| `103.213.248[.]100`, `[.]154`, `[.]209` | Exposed nearly the same directory with the same agent installation ID |
 | `wiki.awscloud[.]vip` | Payload host named in the agent's skill (domain `awscloud[.]vip` registered on 2026-10-26) |
 | `hxxp://wiki.awscloud[.]vip/27d621112225/httpd` | Linux payload |
 | `hxxp://wiki.awscloud[.]vip/27d621112225/agent.exe` | Windows payload |
