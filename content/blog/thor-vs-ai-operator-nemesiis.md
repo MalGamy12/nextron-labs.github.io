@@ -13,7 +13,7 @@ draft: true
 
 On December 22, 2026, JPCERT/CC published [an analysis by Shusei Tomonaga](https://blogs.jpcert.or.jp/en/2026/12/ai_using_nemesiis.html) of attacks in which AI agents exploit NemesIIS (CVE-2026-142748), a remote code execution vulnerability in IIS servers with ASP.NET Framework. The report reconstructs an intrusion that took less than five hours, from reconnaissance to the removal of traces. It also lists two attacker IP addresses.
 
-That report was the starting point for our research. We looked up one of the addresses, `103.213.248[.]178`, in Hunt.io and found an open directory on the server. We analyzed the copy that Hunt.io had captured. It contained the NemesIIS exploit, post-exploitation tools, scripts and the database in which an AI agent had recorded its work. Several file names match those in the JPCERT/CC timeline.
+That report was the starting point for our research. We looked up one of the addresses, `103.213.248[.]178`, in Hunt.io, which lists four open directories captured on this server between December 3 and 11: one on port 443, one on port 8899 and two on port 80. We analyzed Hunt.io's copy of the largest one, on port 443. It contained the NemesIIS exploit, post-exploitation tools, scripts and the database in which an AI agent had recorded its work. Several file names match those in the JPCERT/CC timeline.
 
 According to the agent's records, it broke into a company's web server on December 10, two days after Microsoft released the patch. It gained SYSTEM rights, stole a service account password and reached production database backups.
 
@@ -55,7 +55,7 @@ The [NemesIIS rules we published on December 9](https://www.nextron-systems.com/
 
 ## Web shell and reverse shell
 
-The exploit runs code only while a request is being processed. For lasting access, the agent wrote a web shell into the website folder. It needed SYSTEM rights for this step, which the next section describes. The shell named in the records, `sh.aspx`, was also exposed in a second open directory on port 8899 of the attacker's server, `103.213.248[.]178`. The directory we scanned held a more capable one, `up.aspx` (Figure 3).
+The exploit runs code only while a request is being processed. For lasting access, the agent wrote a web shell into the website folder. It needed SYSTEM rights for this step, which the next section describes. The shell named in the records, `sh.aspx`, was also exposed in the open directory on port 8899 of the attacker's server. The directory we scanned held a more capable one, `up.aspx` (Figure 3).
 
 ![Source code of up.aspx](/images/blog/thor-ai-operator-figure-03.png)
 
