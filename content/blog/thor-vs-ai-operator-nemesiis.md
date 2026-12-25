@@ -115,6 +115,26 @@ THOR flagged the download script `dl.sh` under a rule for small scripts that dow
 
 The agent's instructions also cover what to do after a successful break-in. They tell it to download a Linux or Windows payload from `wiki.awscloud[.]vip`, run it without a visible window and confirm that the new machine has connected to the operator's control server. The Windows payload consists of `agent.exe` and `pcyyb_sdk_dll.dll`, which must be in the same folder. This suggests DLL side-loading, but we could not obtain the files to confirm it. The records for this intrusion do not show that the payloads were used.
 
+## Finding related servers
+
+The agent framework stores an installation ID in the file `.dsh/.anonymous-user-id`. The ID in the attacker's directory is `70141a67-3f38-45db-bb70-5983a0ee66ac`. A random ID like this should not appear on unrelated systems, so it is a useful value for finding other servers of the same operator.
+
+Hunt.io's Code Search looks through the contents of captured open directories. We searched for the ID on December 25:
+
+```
+content:"70141a67-3f38-45db-bb70-5983a0ee66ac"
+```
+
+The search returned five files on five IP addresses (Figure 7). One is the server from the JPCERT/CC report. The other four are in the same network and are listed in the [indicators](#indicators).
+
+![Hunt.io Code Search results for the agent installation ID](/images/blog/thor-ai-operator-figure-07.png)
+
+*Figure 7. Hunt.io finds the same agent installation ID on five IP addresses*
+
+All five files have the same hash and modification time, and the directories around them are nearly identical. This suggests one server with several addresses, or copies of the same system.
+
+The quotation marks and the `content:` prefix matter. Without them, Hunt.io splits the ID at the hyphens and returns thousands of unrelated files.
+
 ## Attack timeline
 
 The times are in UTC and come from file timestamps on the attacker's server on December 10, 2026. They show when a file was saved there, not when it was used. The time of `dl.sh` (17:06:21) is the modification date that the server reported to Hunt.io. Entries after 17:06 are based on the JPCERT/CC report.
