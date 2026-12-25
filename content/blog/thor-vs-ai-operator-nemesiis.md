@@ -117,23 +117,21 @@ The agent's instructions also cover what to do after a successful break-in. They
 
 ## Finding related servers
 
-The agent framework stores an installation ID in the file `.dsh/.anonymous-user-id`. The ID in the attacker's directory is `70141a67-3f38-45db-bb70-5983a0ee66ac`. A random ID like this should not appear on unrelated systems, so it is a useful value for finding other servers of the same operator.
-
-Hunt.io's Code Search looks through the contents of captured open directories. We searched for the ID on December 25:
+The agent framework stores a random installation ID in the file `.dsh/.anonymous-user-id`. The same ID should not appear on unrelated systems, so we used it to look for other open directories of this operator. In Hunt.io, Code Search looks through the contents of captured open directories:
 
 ```
 content:"70141a67-3f38-45db-bb70-5983a0ee66ac"
 ```
 
-The search returned five files on five IP addresses (Figure 7). One is the server from the JPCERT/CC report. The other four are in the same network and are listed in the [indicators](#indicators).
+On December 25, the search returned open directories on five IP addresses:
 
-![Hunt.io Code Search results for the agent installation ID](/images/blog/thor-ai-operator-figure-07.png)
+- `103.213.248[.]178`, the server from the JPCERT/CC report
+- `103.213.248[.]46`, which is also the reverse shell address
+- `103.213.248[.]100`
+- `103.213.248[.]154`
+- `103.213.248[.]209`
 
-*Figure 7. Hunt.io finds the same agent installation ID on five IP addresses*
-
-All five files have the same hash and modification time, and the directories around them are nearly identical. This suggests one server with several addresses, or copies of the same system.
-
-The quotation marks and the `content:` prefix matter. Without them, Hunt.io splits the ID at the hyphens and returns thousands of unrelated files.
+The ID file has the same hash and modification time on all five, and the directories are nearly identical. This suggests one server with several addresses, or copies of the same system.
 
 ## Attack timeline
 
