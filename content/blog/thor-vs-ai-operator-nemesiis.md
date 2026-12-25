@@ -173,7 +173,9 @@ The first two IP addresses were published by JPCERT/CC. The other indicators com
 | `95.214.181[.]14` | Published by JPCERT/CC |
 | `103.213.248[.]178` | Published by JPCERT/CC; the host with the open directory |
 | `103.213.248[.]46` | Reverse shell address; exposed nearly the same directory with the same agent installation ID |
-| `103.213.248[.]100`, `[.]154`, `[.]209` | Exposed nearly the same directory with the same agent installation ID |
+| `103.213.248[.]100` | Exposed nearly the same directory with the same agent installation ID |
+| `103.213.248[.]154` | Exposed nearly the same directory with the same agent installation ID |
+| `103.213.248[.]209` | Exposed nearly the same directory with the same agent installation ID |
 | `wiki.awscloud[.]vip` | Payload host named in the agent's skill (domain `awscloud[.]vip` registered on 2026-10-26) |
 | `hxxp://wiki.awscloud[.]vip/27d621112225/httpd` | Linux payload |
 | `hxxp://wiki.awscloud[.]vip/27d621112225/agent.exe` | Windows payload |
