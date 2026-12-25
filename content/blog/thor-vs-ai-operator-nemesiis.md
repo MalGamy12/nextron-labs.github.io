@@ -13,7 +13,7 @@ draft: true
 
 On December 22, 2026, JPCERT/CC published [an analysis by Shusei Tomonaga](https://blogs.jpcert.or.jp/en/2026/12/ai_using_nemesiis.html) of attacks in which AI agents exploit NemesIIS (CVE-2026-142748), a remote code execution vulnerability in IIS servers with ASP.NET Framework. The report reconstructs an intrusion that took less than five hours, from reconnaissance to the removal of traces. It also lists two attacker IP addresses.
 
-That report was the starting point for our research. We looked up one of the addresses, `103.213.248[.]178`, in Hunt.io, which lists four open directories captured on this server between December 3 and 11: one on port 443, one on port 8899 and two on port 80. We analyzed Hunt.io's copy of the largest one, on port 443. It contained the NemesIIS exploit, post-exploitation tools, scripts and the database in which an AI agent had recorded its work. Several file names match those in the JPCERT/CC timeline.
+That report was the starting point for our research. We looked up one of the addresses, `103.213.248[.]178`, in Hunt.io, which lists four open directories captured on this server between December 3 and 11: one on port 443, one on port 8899 and two on port 80. We analyzed Hunt.io's copy of the largest one, on port 443. It contained the NemesIIS exploit, post-exploitation tools, scripts and the database in which an AI agent had recorded its work. Several file names match those in the JPCERT/CC timeline. Hunt.io also led us to [four related IP addresses](#finding-related-servers-with-huntio).
 
 According to the agent's records, it broke into a company's web server on December 10, two days after Microsoft released the patch. It gained SYSTEM rights, stole a service account password and reached production database backups.
 
@@ -115,15 +115,17 @@ THOR flagged the download script `dl.sh` under a rule for small scripts that dow
 
 The agent's instructions also cover what to do after a successful break-in. They tell it to download a Linux or Windows payload from `wiki.awscloud[.]vip`, run it without a visible window and confirm that the new machine has connected to the operator's control server. The Windows payload consists of `agent.exe` and `pcyyb_sdk_dll.dll`, which must be in the same folder. This suggests DLL side-loading, but we could not obtain the files to confirm it. The records for this intrusion do not show that the payloads were used.
 
-## Finding related servers
+## Finding related servers with Hunt.io
 
-The agent framework stores a random installation ID in the file `.dsh/.anonymous-user-id`. The same ID should not appear on unrelated systems, so we used it to look for other open directories of this operator. In Hunt.io, Code Search looks through the contents of captured open directories:
+The agent framework stores a random installation ID in the file `.dsh/.anonymous-user-id`. The same ID should not appear on unrelated systems, so it can link other servers to this operator.
+
+We relied on [Hunt.io](https://hunt.io) to find them. Its AttackCapture feature collects open directories from the internet and keeps copies of their files, and Code Search looks through the contents of those copies. We searched for the ID:
 
 ```
 content:"70141a67-3f38-45db-bb70-5983a0ee66ac"
 ```
 
-On December 25, the search returned open directories on five IP addresses:
+On December 25, Hunt.io returned open directories on five IP addresses:
 
 - `103.213.248[.]178`, the server from the JPCERT/CC report
 - `103.213.248[.]46`, which is also the reverse shell address
@@ -190,10 +192,10 @@ The first two IP addresses were published by JPCERT/CC. The other indicators com
 |---|---|
 | `95.214.181[.]14` | Published by JPCERT/CC |
 | `103.213.248[.]178` | Published by JPCERT/CC; the host with the open directory |
-| `103.213.248[.]46` | Reverse shell address; exposed nearly the same directory with the same agent installation ID |
-| `103.213.248[.]100` | Exposed nearly the same directory with the same agent installation ID |
-| `103.213.248[.]154` | Exposed nearly the same directory with the same agent installation ID |
-| `103.213.248[.]209` | Exposed nearly the same directory with the same agent installation ID |
+| `103.213.248[.]46` | Reverse shell address; also found through Hunt.io, same agent installation ID |
+| `103.213.248[.]100` | Found through Hunt.io, same agent installation ID |
+| `103.213.248[.]154` | Found through Hunt.io, same agent installation ID |
+| `103.213.248[.]209` | Found through Hunt.io, same agent installation ID |
 | `wiki.awscloud[.]vip` | Payload host named in the agent's skill (domain `awscloud[.]vip` registered on 2026-10-26) |
 | `hxxp://wiki.awscloud[.]vip/27d621112225/httpd` | Linux payload |
 | `hxxp://wiki.awscloud[.]vip/27d621112225/agent.exe` | Windows payload |
