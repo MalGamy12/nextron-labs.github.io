@@ -4,6 +4,7 @@ date: 2026-12-27
 summary: "Starting from a report by 360, we found nine more Kimsuky-linked shortcut files on VirusTotal, reverse engineered the loader behind them and checked how THOR's existing rules held up against the delivery chain."
 author: "Gameel Ali"
 tags: [thor, kimsuky, apt, lnk, malware-analysis, threat-hunting]
+titleImage: /images/blog/kimsuky-thor-title.png
 draft: true
 ---
 
@@ -27,15 +28,17 @@ The strongest link came from the timestamps. The health insurance and pension lu
 
 In all three ZIP archives, the local time is also nine hours ahead of the UTC time stored in the LNK. That fits a computer set to UTC+9, the time zone of Korea and Japan. Timestamps can be forged, so we treat both details as support for the shared code and infrastructure and not as proof on their own.
 
+The attribution to Kimsuky is 360's. Our evidence links these files to each other and to the samples 360 published, but it does not show who is behind them.
+
 With the set complete, we did two things. We scanned it with THOR to see what our rules made of it, and we reverse engineered the scripts and the loader to understand what the attackers had built.
 
 ## Seven weeks, many disguises
 
 The 12 LNK files we link to this campaign were first submitted to VirusTotal between 8 September and 25 October 2026. Figure 1 puts them in order.
 
-![Timeline of the 12 LNK lures and the infrastructure behind them](/images/blog/kimsuky-thor-figure-01.png)
+![Timeline of the 12 LNK lures, coloured by where their PowerShell script was hosted](/images/blog/kimsuky-thor-figure-01.png)
 
-*Figure 1. The 12 LNK lures by first submission date, coloured by the infrastructure they used.*
+*Figure 1. The 12 LNK lures by first submission date, coloured by where their PowerShell script was hosted.*
 
 The lures are mundane, which is why they work. The first one opens a local tax notice. Bank transactions came next, followed by court and health insurance documents, pension letters, traffic fines, gift cards and electric vehicle subsidies. People in South Korea get messages like these all the time and might open one without thinking twice.
 
@@ -107,21 +110,27 @@ Last, the loader drops a small batch file in the temp folder that keeps trying t
 
 Two questions remain open. The PowerShell script passes the argument `f7Kp2Qa9Xc4Lm8Rt` to the loader, but we found no code in this sample that checks it. We also did not have the encrypted payload, so the description of the final remote control tool is 360's.
 
+### Does THOR detect the loader?
+
+Not yet. We scanned the loader with the same signatures as the other files, and no rule matched. THOR's coverage in this campaign ends at the scripts that download it. On a machine where only the loader is left, rely on the host and network indicators at the end of this article.
+
 ## Was THOR ready?
 
 Detecting a file months later proves little. What matters is whether the rules were there when the attack happened.
 
-THOR posts its matches publicly on VirusTotal, so anyone can check. Every one of the 12 LNK files has at least one THOR match there. For eight of them, the match is stamped within about an hour of the file's first submission.
+THOR posts its matches publicly on VirusTotal, so anyone can check. Every one of the 12 LNK files has at least one THOR match there. For nine of them, the first match is stamped within about an hour of the file's first submission.
 
 ![THOR comment on VirusTotal for the earliest LNK file](/images/blog/kimsuky-thor-figure-02.png)
 
 *Figure 2. THOR's match on the first LNK in the campaign, stamped the same morning it was submitted.*
 
-THOR was not alone. Between 15 and 32 antivirus engines were flagging these files at the time of the THOR matches we reviewed. What an analyst gets from THOR on top of that is the reason: each match names the rule and says what looked wrong, which is what you need when you have to decide whether an alert is worth waking someone up for.
+THOR was not alone. Between 15 and 34 antivirus engines were flagging these LNK files at the time of the THOR matches we reviewed. What an analyst gets from THOR on top of that is the reason: each match names the rule and says what looked wrong, which is what you need when you have to decide whether an alert is worth waking someone up for.
+
+The PowerShell scripts are the clearest example. The first reached VirusTotal on 18 September and the second on 21 September, and THOR flagged each of them about an hour later. At that point, one of 62 antivirus engines detected the first script and two of 62 detected the second.
 
 We then looked up when each rule was written and compared that with the files it caught.
 
-![Rule dates compared with the LNK files each rule matched](/images/blog/kimsuky-thor-figure-03.png)
+![Rule dates compared with the LNK files each rule matched; every LNK rule existed before the files it caught](/images/blog/kimsuky-thor-figure-03.png)
 
 *Figure 3. When each rule was created and last updated, against the LNK files it matched.*
 
@@ -147,7 +156,7 @@ All three ZIP archives were flagged, and THOR also looked inside them and report
 
 The three VBScript files were all caught by [`SUSP_OBFUSC_VBS_Object_Creation_Sep26`](https://valhalla.nextron-systems.com/info/rule/SUSP_OBFUSC_VBS_Object_Creation_Sep26), and two of them by a second rule. The first was written on 30 September, after the campaign had started, and is the only one of the 17 rules in this article that did not exist beforehand. The second, [`SUSP_OBFUSC_ChrW_Feb19_1`](https://valhalla.nextron-systems.com/info/rule/SUSP_OBFUSC_ChrW_Feb19_1), goes back to 2019.
 
-Both PowerShell downloaders were caught by the same two rules, despite their different keys. [`SUSP_PS1_OFBUSC_XOR_Encryption_Aug23`](https://valhalla.nextron-systems.com/info/rule/SUSP_PS1_OFBUSC_XOR_Encryption_Aug23) was written in 2023 and [`HKTL_PS1_Loader_Characteristics_Sep25_2`](https://valhalla.nextron-systems.com/info/rule/HKTL_PS1_Loader_Characteristics_Sep25_2) in 2025. Both have been updated since the campaign began, so our scan shows what the current versions catch.
+Both PowerShell downloaders were caught by the same two rules, despite their different keys. [`SUSP_PS1_OFBUSC_XOR_Encryption_Aug23`](https://valhalla.nextron-systems.com/info/rule/SUSP_PS1_OFBUSC_XOR_Encryption_Aug23) was written in 2023 and [`HKTL_PS1_Loader_Characteristics_Sep25_2`](https://valhalla.nextron-systems.com/info/rule/HKTL_PS1_Loader_Characteristics_Sep25_2) in 2025. Both have been updated since the campaign began, so our scan shows what the current versions catch. The matches on VirusTotal show that at least one of them already flagged each script in September.
 
 There is a practical side to this. The scripts and the loader delete themselves, but nothing in the chain removes the ZIP or the shortcut the victim opened. Those often sit in a download folder long after the attack, and they are the files with the most THOR coverage. A scan weeks later can still find where the intrusion began.
 
@@ -161,7 +170,7 @@ These are the 17 rules that matched, with links to their Valhalla pages:
 | [`SUSP_PS1_Command_Rare_CmdLine_Arguments_Jan20`](https://valhalla.nextron-systems.com/info/rule/SUSP_PS1_Command_Rare_CmdLine_Arguments_Jan20) | LNK | 2 Jan 2020 | 30 Mar 2026 | 4 |
 | [`SUSP_LNK_ScriptContent_Apr21_1`](https://valhalla.nextron-systems.com/info/rule/SUSP_LNK_ScriptContent_Apr21_1) | LNK | 12 Apr 2021 | 9 Sep 2026 | 4 |
 | [`SUSP_Encoded_IWR_Jun22`](https://valhalla.nextron-systems.com/info/rule/SUSP_Encoded_IWR_Jun22) | LNK | 10 Jun 2022 | 12 Nov 2026 | 2 |
-| [`SUSP_PS1_JAB_Pattern_Jun22_1`](https://valhalla.nextron-systems.com/info/rule/SUSP_PS1_JAB_Pattern_Jun22_1) | LNK | 10 Jun 2022 | 4 Mar 2023 | 2 |
+| [`SUSP_PS1_JAB_Pattern_Jun22_1`](https://valhalla.nextron-systems.com/info/rule/SUSP_PS1_JAB_Pattern_Jun22_1) | LNK | 10 Jun 2022 | 30 Nov 2022 | 2 |
 | [`SUSP_LNK_OBFUSC_Indicators_Dec22`](https://valhalla.nextron-systems.com/info/rule/SUSP_LNK_OBFUSC_Indicators_Dec22) | LNK | 5 Dec 2022 | 19 Mar 2026 | 7 |
 | [`SUSP_LNK_Script_Indicators_Dec22`](https://valhalla.nextron-systems.com/info/rule/SUSP_LNK_Script_Indicators_Dec22) | LNK | 5 Dec 2022 | 19 Mar 2026 | 8 |
 | [`SUSP_LNK_SuspiciousCommands_Curl_Flags_Jan23_1`](https://valhalla.nextron-systems.com/info/rule/SUSP_LNK_SuspiciousCommands_Curl_Flags_Jan23_1) | LNK | 20 Jan 2023 | – | 2 |
@@ -189,6 +198,14 @@ And here is how each LNK file scored:
 | 8 Oct | Unnamed; opens an overdue transit card notice | No | Alert | 88 | 2 |
 | 20 Oct | 기프트카드정보.pdf.lnk (gift cards) | No | Warning | 85 | 5 |
 | 25 Oct | EV충전_지원금_정산_2026Q3.pdf.lnk (EV charging subsidy) | No | Warning | 85 | 5 |
+
+## What to check
+
+- **Scheduled task:** look for one named exactly `MicrosoftEdgeUpdateTaskMachine` that starts PowerShell. The genuine Edge tasks have `Core` or `UA` after that name.
+- **Temp folder:** look for `OneDriverUpdate.exe` and the `.log` file listed below. Remove the task and the `.log` file together, or the loader comes back at the next logon.
+- **Proxy logs:** search for the user agent `MyDownloader/1.0` and the domains below.
+- **Downloads and mail attachments:** scan for ZIP files that contain an LNK. Nothing in the chain deletes them.
+- **If you find a match:** isolate the machine and capture its memory before rebooting, because the final payload runs inside Edge.
 
 ## Indicators of compromise
 
@@ -226,9 +243,9 @@ And here is how each LNK file scored:
 | `efine-post[.]com` | Script hosting | No |
 | `willis[.]click` | PowerShell hosting | No |
 | `aegisbuilder[.]com` | Decoy documents | No |
-| `168.93.224[.]185` | Contacted by the 8 September LNK; may be a shared or compromised host. The address is not in the LNK itself, whose download links both point to Dropbox | No |
+| `168.93.224[.]185` | Context only. The 8 September LNK contacted `/temporary/tmp22` on this address in VirusTotal's sandbox. The address is not in the LNK itself and may be a shared or compromised host | No |
 
-These are the full addresses we recovered from the samples:
+These are the full addresses we recovered from the samples, starting with the payloads and scripts:
 
 | URL | Used for |
 | --- | --- |
@@ -240,6 +257,24 @@ These are the full addresses we recovered from the samples:
 | `hxxps://efine-post[.]com/d/xgPk1vEJjlmAstSkZuYwLg` | PowerShell script, both 1 October lures |
 | `hxxps://efine-post[.]com/d/mdqehmDZHZdFSf4R0gHBJg` | PowerShell script |
 | `hxxps://willis[.]click/d/vD5aMC2t3_AbAVstRRD-dg` | PowerShell script, both late-October lures |
+| `hxxps://www.dropbox[.]com/scl/fi/0g8vljs8dzyunsp6g8vwx/jquery22.js?rlkey=bsti72lvyhf4ulsk1s4oou1f9&st=3d6r6bit&raw=1` | PowerShell script, 8 September lure |
+
+The decoy documents came from these addresses. Dropbox itself is a legitimate service, so match on the full link and not on the domain:
+
+| URL | Used for |
+| --- | --- |
+| `hxxps://www.dropbox[.]com/scl/fi/63zvwhzdtxjh3znzj1jr3/_-_.pdf?rlkey=af6vawg9miocw0yy7ph9hla0s&st=ci77y2zh&raw=1` | Decoy, tax notice lure |
+| `hxxps://www.dropbox[.]com/scl/fi/0cselapa3obrzmia8e1nl/sinhan_mail.pdf?rlkey=pnlnl3pcnnwgai7r3l1jqcq0i&st=klu62vyh&raw=1` | Decoy, abnormal transactions lure |
+| `hxxps://www.dropbox[.]com/scl/fi/eiy657ap3ncis7liuklvj/.html?rlkey=3epkpzh4t1y8zapwf87xfcn1x&st=hxqht8jp&raw=1` | Decoy, financial transactions lure |
+| `hxxps://www.dropbox[.]com/scl/fi/sls2ikh3bttew1ul5hv2f/Scourt.pdf?rlkey=o03bq19iomgac2327q5vzw0l5&st=opx7voou&raw=1` | Decoy, Scourt lure |
+| `hxxps://www.dropbox[.]com/scl/fi/kpj24ilqwva3kmknn8hps/KB_-_.pdf?rlkey=ihe5i7qhy97ypil5shwzt9myy&st=xstm6z5c&raw=1` | Decoy, KB service change lure |
+| `hxxps://www.dropbox[.]com/scl/fi/r2ycgasbbu5fqml3r7kcp/NHIS.pdf?rlkey=0e32tvamp38qhe1at4nozg7r7&st=2zz6c223&raw=1` | Decoy, NHIS lure |
+| `hxxps://www.dropbox[.]com/scl/fi/g2h0v9ws9tfuzbigyscuo/_-_.pdf?rlkey=12m2oloigoy5k1mq92jkzdz4b&raw=1` | Decoy, national pension lure |
+| `hxxps://www.dropbox[.]com/scl/fi/eu1n1nm7k9y6s8c727kwe/_.pdf?rlkey=y61frfbpehp8pemaklm38xso6&st=6x401bav&raw=1` | Decoy, traffic fine lure |
+| `hxxps://www.dropbox[.]com/scl/fi/3pmjkrer4g436g9rcidbf/_-_.pdf?rlkey=bg5atc41e68zzpbkeys2dvmw3&st=ih0i8uvv&raw=1` | Decoy, lane-change fine lure |
+| `hxxps://www.dropbox[.]com/scl/fi/n7ezbjml6b82lbdc10al8/.pdf?rlkey=pe8hizu3gn6wuebuiru0tfj0w&st=3mzxulo6&raw=1` | Decoy, transit card lure |
+| `hxxps://aegisbuilder[.]com/v2/dl-pdf/cc4fa46a6418346b7b37b7f7d5c163e2` | Decoy, gift cards lure |
+| `hxxps://aegisbuilder[.]com/v2/dl-pdf/959d412c805840402ff725dea7d3631c` | Decoy, EV charging subsidy lure |
 
 The loader's user agent is `MyDownloader/1.0`.
 
@@ -252,6 +287,13 @@ The loader's user agent is `MyDownloader/1.0`.
 | `%TEMP%\2b3c3663-6272-44fb-a490-886c06aa86f2.log` | Stored copy of the loader |
 | `%TEMP%\edg93BD.vbs` | VBScript stage |
 | `%TEMP%\adprep.vbs` | VBScript stage, 8 October lure |
-| `%TEMP%\tmp8C07.ps1` | PowerShell stage |
+| `%TEMP%\1.ps1` | PowerShell stage; tax notice, Scourt, KB, NHIS and pension lures. The name is too generic to use alone |
+| `%TEMP%\tmp8C07.ps1` | PowerShell stage; abnormal and financial transactions lures |
+| `%TEMP%\a092f102.ps1` | PowerShell stage, traffic fine lure |
+| `%TEMP%\4e22bf11.ps1` | PowerShell stage, lane-change fine lure |
+| `%TEMP%\Get-WindowsAutoPilotInfo.ps1` | PowerShell stage, 8 October lure. A genuine Microsoft script has the same name, so check the folder |
+| `%TEMP%\6d87ff50.ps1` | PowerShell stage, gift card lure |
+| `%TEMP%\0d7706c8.ps1` | PowerShell stage, EV charging lure |
+| `%TEMP%\~RF*.bat` | Batch file that deletes the loader |
 | `f7Kp2Qa9Xc4Lm8Rt` | Command-line argument passed to the loader |
 | `4a7f3cd291be560fa372e81dc6459b28f46e1783da5c30af640e97b12f8c51e7` | RC4 key for the payload, in hex |
