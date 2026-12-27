@@ -17,7 +17,7 @@ That report was the starting point for our research. We looked up one of the add
 
 According to the agent's records, it broke into a company's web server on December 10, two days after Microsoft released the patch. It gained SYSTEM rights, stole a service account password and reached production database backups.
 
-The directory allowed us to test THOR against the toolkit of a real AI-driven attack. It isn't complete: it holds the attack files up to 17:06 UTC, but not the later scripts from the JPCERT/CC timeline. This article follows the attack through six stages and shows what THOR detected along the way. The attack steps come from the agent's own records and the JPCERT/CC timeline and were not verified on a victim system. Victim details are redacted.
+The directory allowed us to test THOR against the toolkit of a real AI-driven attack. Our copy of the directory is an early snapshot and does not contain the later scripts. Hunt.io's captures do: they include the scripts used to split the database backup, download it in parts, restore it and clean up afterwards. These files were not part of our THOR scan. This article follows the attack through six stages and shows what THOR detected along the way. The attack steps come from the agent's own records and the JPCERT/CC timeline and were not verified on a victim system. Victim details are redacted.
 
 ## THOR coverage at a glance
 
