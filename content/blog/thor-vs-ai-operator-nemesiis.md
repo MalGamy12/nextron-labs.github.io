@@ -133,7 +133,7 @@ On December 25, Hunt.io returned open directories on five IP addresses:
 - `103.213.248[.]154`
 - `103.213.248[.]209`
 
-The ID file has the same hash and modification time on all five, and the directories are nearly identical. This suggests one server with several addresses, or copies of the same system.
+The ID file has the same hash and modification time on all five, and the directories are nearly identical. The agent's records explain why. They describe `.178` and `.154` as secondary addresses of the agent's own machine, `.46` as its default address for outgoing connections and `.100` as another local source address. These four addresses therefore belong to one server. `.209` does not appear in the records, but the matching ID suggests that it belongs to the same server.
 
 ## Attack timeline
 
@@ -192,9 +192,9 @@ The first two IP addresses were published by JPCERT/CC. The other indicators com
 |---|---|
 | `95.214.181[.]14` | Published by JPCERT/CC |
 | `103.213.248[.]178` | Published by JPCERT/CC; the host with the open directory |
-| `103.213.248[.]46` | Reverse shell address; also found through Hunt.io, same agent installation ID |
-| `103.213.248[.]100` | Found through Hunt.io, same agent installation ID |
-| `103.213.248[.]154` | Found through Hunt.io, same agent installation ID |
+| `103.213.248[.]46` | Reverse shell address and default outgoing address of the same server |
+| `103.213.248[.]100` | Another address of the same server, confirmed by the agent's records |
+| `103.213.248[.]154` | Another address of the same server, confirmed by the agent's records |
 | `103.213.248[.]209` | Found through Hunt.io, same agent installation ID |
 | `wiki.awscloud[.]vip` | Payload host named in the agent's skill (domain `awscloud[.]vip` registered on 2026-10-26) |
 | `hxxp://wiki.awscloud[.]vip/27d621112225/httpd` | Linux payload |
