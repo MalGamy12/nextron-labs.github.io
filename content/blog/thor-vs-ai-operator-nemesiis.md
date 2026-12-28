@@ -13,21 +13,21 @@ draft: true
 
 On December 22, 2026, JPCERT/CC published [an analysis by Shusei Tomonaga](https://blogs.jpcert.or.jp/en/2026/12/ai_using_nemesiis.html) of attacks in which AI agents exploit NemesIIS (CVE-2026-142748), a remote code execution vulnerability in IIS servers with ASP.NET Framework. The report reconstructs an intrusion that took less than five hours, from reconnaissance to the removal of traces. It also lists two attacker IP addresses.
 
-That report was the starting point for our research. We looked up one of the addresses, `103.213.248[.]178`, in Hunt.io, which lists four open directories captured on this server between December 3 and 11: one on port 443, one on port 8899 and two on port 80. We analyzed Hunt.io's copy of the largest one, on port 443. Hunt.io lists 357 files there, but its download contains only 259. Our results cover those 259 files. The directory contained the NemesIIS exploit, post-exploitation tools, scripts and the database in which an AI agent had recorded its work. Several file names match those in the JPCERT/CC timeline. Hunt.io also led us to [four related IP addresses](#finding-related-servers-with-huntio).
+That report was the starting point for our research. We looked up one of the addresses, `103.213.248[.]178`, in Hunt.io, which lists four open directories captured on this server between December 3 and 11: one on port 443, one on port 8899 and two on port 80. We analyzed Hunt.io's copy of the largest one, on port 443. Hunt.io lists 357 files there, but its download contains only 259. We exported the missing files from Hunt.io one by one, so our results cover 316 files. The rest are mostly files that Hunt.io had unpacked from archives, which we did not count separately; six have no content. The directory contained the NemesIIS exploit, post-exploitation tools, scripts and the database in which an AI agent had recorded its work. Several file names match those in the JPCERT/CC timeline. Hunt.io also led us to [four related IP addresses](#finding-related-servers-with-huntio).
 
 According to the agent's records, it broke into a company's web server on December 10, two days after Microsoft released the patch. It gained SYSTEM rights, stole a service account password and reached production database backups.
 
-The directory allowed us to test THOR against the toolkit of a real AI-driven attack. Our copy of the directory is an early snapshot and does not contain the later scripts. Hunt.io's captures do: they include the scripts used to split the database backup, download it in parts, restore it and clean up afterwards. These files were not part of our THOR scan. This article follows the attack through six stages and shows what THOR detected along the way. The attack steps come from the agent's own records and the JPCERT/CC timeline and were not verified on a victim system. Victim details are redacted.
+The directory allowed us to test THOR against the toolkit of a real AI-driven attack. The download is an early snapshot and does not contain the later scripts. The files we exported separately do: they include the scripts used to split the database backup, download it in parts, restore it and clean up afterwards. This article follows the attack through seven stages and shows what THOR detected along the way. The attack steps come from the agent's own records and the JPCERT/CC timeline and were not verified on a victim system. Victim details are redacted.
 
 ## THOR coverage at a glance
 
-We ran a deep scan with THOR 11. It reported 46 findings from 102 different rules, with detections in all six stages. THOR flagged 25 of the 45 files in the attack kit and 33 files in the directory as a whole. A second scan with signatures from December 10, the day of the attack, already detected 29 of those 33. The other four are side files in the exploit folder, such as the license, which now match on the folder name.
+We ran two deep scans with THOR 11 and the same signatures: one of the 259 files in the download and one of the files it lacks. Together they reported 69 findings from 108 different rules, with detections in all seven stages. THOR flagged 48 of the 98 files in the attack kit and 56 of the 316 files as a whole. We also scanned the download with signatures from December 10, the day of the attack. They already detected 29 of the 33 files flagged there. The other four are side files in the exploit folder, such as the license, which now match on the folder name.
 
-THOR detected the exploit, the shells and the credential theft tools completely. The gap was in the discovery stage, where it flagged only 3 of 15 files. Figure 1 shows the results by stage.
+THOR detected the exploit, the shells and the credential theft tools completely. The gaps were in the later stages: it flagged 15 of 35 files in discovery, 9 of 23 in exfiltration and 3 of 12 in cleanup. The 23 later scripts that THOR flagged are all warnings, and 13 of them matched only generic rules for suspicious file paths. Figure 1 shows the results by stage.
 
 ![THOR findings in the open directory, grouped by attack stage](/images/blog/thor-ai-operator-figure-01.png)
 
-*Figure 1. THOR findings by attack stage, from the NemesIIS exploit to data exfiltration*
+*Figure 1. THOR findings by attack stage, from the NemesIIS exploit to cleanup*
 
 ## The operator and the agent
 
@@ -95,21 +95,31 @@ According to the records, administrative access was denied, and the SQL servers 
 
 One share contained production PostgreSQL backups. The agent read the backup logs and manifest, then searched a schema export for roles and passwords. By the end of this stage, it knew which file to take, where it was stored and how large it was.
 
-This is the stage in which THOR missed the most. It flagged 3 of the 15 files: `smb2.bat`, which starts a PowerShell script, `run_pgc.bat`, which runs the search for backups, and `noPac.exe`, a failed download that matched only on its file name. It did not flag `smb.bat` from Figure 5 or nine other batch files. They consist of built-in commands such as `net use`, `dir` and `type`, which administrators use in their own scripts. The remaining two files are `plink.exe`, a legitimate SSH client, and a small text file that marks the target as reachable.
+This is the stage in which THOR missed the most files. In the download, it flagged 3 of the 15: `smb2.bat`, which starts a PowerShell script, `run_pgc.bat`, which runs the search for backups, and `noPac.exe`, a failed download that matched only on its file name. It did not flag `smb.bat` from Figure 5 or nine other batch files. They consist of built-in commands such as `net use`, `dir` and `type`, which administrators use in their own scripts. The remaining two files are `plink.exe`, a legitimate SSH client, and a small text file that marks the target as reachable.
 
-We have written new rules based on these scripts. In a test scan of the same directory, they flagged all ten batch files that THOR had missed.
+We have written new rules based on these scripts. In a test scan of the download, they flagged all ten batch files that THOR had missed.
+
+Another 20 scripts for this stage are among the files we exported separately. They list the domain's user accounts, look for database servers and test logins on internal PostgreSQL servers. For this, the agent wrote its own PostgreSQL login client in PowerShell. THOR flagged 12 of the 20, including all versions of that client and the login tests. The rule that matched the first login tests, `SUSP_PS1_Reverse_Shell_Jun22`, describes reverse shells, but these scripts only connect to databases. One more file, `chk.bat`, matched only on its name.
 
 ## Exfiltration
 
-The agent exported two database schema files and began copying a full database backup. It did this through the web shell, in 8 MB parts, so the data left over ordinary web requests to the victim's own website. One script (Figure 6) reads a range of the backup file on the server; a second, on the attacker's side, requests each range and reassembles it. The agent's records end while the copy is still running.
+The agent exported two database schema files and began copying a full database backup. It did this through the web shell, in 8 MB parts, so the data left over ordinary web requests to the victim's own website. One script (Figure 6) reads a range of the backup file on the server; a second, on the attacker's side, requests each range and reassembles it. The agent's records describe the copy as still running and do not say whether it was completed.
 
-The JPCERT/CC timeline covers the hours that followed. It lists a script for restoring the backup on the attacker's server, large-scale data exfiltration, the extraction of specific database tables and, finally, cleanup scripts. JPCERT/CC notes that it is unclear whether every file was used. Even so, the full database should be considered exposed.
+The JPCERT/CC timeline covers the hours that followed. It lists a script for restoring the backup on the attacker's server, large-scale data exfiltration, the extraction of specific database tables and, finally, cleanup scripts. JPCERT/CC notes that it is unclear whether every file was used.
+
+The files we exported separately include these scripts. They show that the agent changed its method: instead of reading the backup through the web shell, it copied the file to the folder of a public website, first as a whole and then in eight slices for the attacker's server to download. Other scripts restore the backup on the attacker's server and extract individual table files from it. The scripts show what the agent prepared, not that every step succeeded. Even so, the full database should be considered exposed.
 
 ![PowerShell script that reads the backup in parts](/images/blog/thor-ai-operator-figure-06.png)
 
 *Figure 6. `chunk.ps1` reads the backup in parts (path redacted). `dl.sh` sets the part size to 8 MB instead of the default 5 MB*
 
-THOR flagged the download script `dl.sh` under a rule for small scripts that download and decode data. It did not flag `chunk.ps1`.
+THOR flagged the download script `dl.sh` under a rule for small scripts that download and decode data. It did not flag `chunk.ps1`. Of the 21 later scripts for this stage, it flagged eight: the four download scripts and four batch files that start other scripts. It missed the scripts that do the work on the victim's server, such as `slice.ps1` and `cpbig.ps1`.
+
+## Cleanup
+
+Twelve scripts stop running copies and delete the files left on the server: the copied backup, its slices and the extracted tables. The first dates from 17:12 UTC, when the agent was still changing its method, and the last from 19:56.
+
+THOR flagged three of them, all batch files that only start another script. The other nine use built-in commands such as `del` and `taskkill`, which are also common in legitimate scripts.
 
 ## Follow-on malware
 
@@ -137,7 +147,7 @@ The ID file has the same hash and modification time on all five, and the directo
 
 ## Attack timeline
 
-The times are in UTC and come from file timestamps on the attacker's server on December 10, 2026. They show when a file was saved there, not when it was used. The time of `dl.sh` (17:06:21) is the modification date that the server reported to Hunt.io. Entries after 17:06 are based on the JPCERT/CC report.
+The times are in UTC and come from file timestamps on the attacker's server on December 10, 2026. They show when a file was saved there, not when it was used. The time of `dl.sh` (17:06:21) is the modification date that the server reported to Hunt.io. Entries after 17:06 are based on the JPCERT/CC report; the scripts we exported from Hunt.io have matching dates.
 
 | Time | Activity | ATT&CK |
 |---|---|---|
@@ -172,7 +182,9 @@ The times are in UTC and come from file timestamps on the attacker's server on D
 | Credential theft | `SUSP_Mimikatz_Commands_Gen1` | Scripts that contain Mimikatz commands |
 | Credential theft | `HKTL_Rubeus` | Rubeus |
 | Lateral movement | `SUSP_BAT_PS1_Combo_Jan23_2` | Batch files that start PowerShell |
+| Discovery | `HKTL_PS1_Loader_Characteristics_Sep25_2` | Characteristics of PowerShell loaders |
 | Exfiltration | `SUSP_Small_Downloader_Script_Aug26_3` | Small scripts that download and decode data |
+| Exfiltration, cleanup | `SUSP_FilePath_ProgramData_Oct21_1` | Suspicious file paths in scripts |
 
 Rule names describe shared code or strings and do not attribute the attack.
 
