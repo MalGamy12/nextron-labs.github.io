@@ -97,7 +97,7 @@ One share contained production PostgreSQL backups. The agent read the backup log
 
 This is the stage in which THOR missed the most files. In the download, it flagged 3 of the 15: `smb2.bat`, which starts a PowerShell script, `run_pgc.bat`, which runs the search for backups, and `noPac.exe`, a failed download that matched only on its file name. It did not flag `smb.bat` from Figure 5 or nine other batch files. They consist of built-in commands such as `net use`, `dir` and `type`, which administrators use in their own scripts. The remaining two files are `plink.exe`, a legitimate SSH client, and a small text file that marks the target as reachable.
 
-We have written new rules based on these scripts. In test scans, they flagged all ten batch files that THOR had missed in the download, and 16 more of the later scripts.
+We have since written new rules based on these scripts. They are not included in the results in this article.
 
 Another 20 scripts for this stage are among the files we exported separately. They list the domain's user accounts, look for database servers and test logins on internal PostgreSQL servers. For this, the agent wrote its own PostgreSQL login client in PowerShell. According to the agent's records, no login succeeded. THOR flagged 12 of the 20, including all versions of that client and the login tests. One of the 12, `chk.bat`, matched only on its name. The rule that matched the first login tests, `SUSP_PS1_Reverse_Shell_Jun22`, describes reverse shells, but these scripts only connect to databases.
 
