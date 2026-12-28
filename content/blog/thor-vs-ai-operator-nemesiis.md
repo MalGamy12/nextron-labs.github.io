@@ -21,7 +21,7 @@ The directory allowed us to test THOR against the toolkit of a real AI-driven at
 
 ## THOR coverage at a glance
 
-We ran two deep scans with THOR 11 and the same signatures: one of the 259 files in the download and one of the files it lacks. Together they reported 69 findings from 108 different rules, with detections in all seven stages. THOR flagged 48 of the 98 files in the attack kit and 56 of the 316 files as a whole. We also scanned the download with signatures from December 10, the day of the attack. They already detected 29 of the 33 files flagged there. The other four are side files in the exploit folder, such as the license, which now match on the folder name.
+We ran two deep scans with THOR 11 and the same signatures: one of the 259 files in the download and one of the files it lacks. Together they reported 69 findings from 108 different rules, with detections in all seven stages. THOR flagged 48 of the 98 files in the attack kit and 56 of the 316 files as a whole. We repeated both scans with signatures from December 10, the day of the attack. They already detected 52 of the 56 files. The other four are side files in the exploit folder, such as the license, which now match on the folder name.
 
 THOR detected the exploit, the shells and the credential theft tools completely. The gaps were in the later stages: it flagged 15 of 35 files in discovery, 9 of 23 in exfiltration and 3 of 12 in cleanup. The 23 later scripts that THOR flagged are all warnings, and 13 of them matched only generic rules for suspicious file paths. Figure 1 shows the results by stage.
 
@@ -33,7 +33,7 @@ THOR detected the exploit, the shells and the credential theft tools completely.
 
 The operator used DeepSeek Harness (`dsh`), an agent framework, with a penetration testing plugin. JPCERT/CC names a different tool, Strix with DeepSeek V4 Pro. Strix was installed on this server too, but the two Strix runs in our copy date from December 8 and had other targets. The records of this intrusion are in the database of the `dsh` plugin.
 
-That database covers 15 targets between December 8 and 10. Each target has an objective, typically a web shell followed by data export, and an authorization field that is empty in every case. A main agent splits each target into tasks and passes them to sub-agents, which write their results back to the database. Its instructions forbid dictionary attacks and bulk scanning, although JPCERT/CC lists scripts for brute-force attacks on database servers later that day. The agent can switch between a direct connection, residential proxies and Tor when a target blocks it.
+That database covers 15 targets between December 8 and 10. Each target has an objective, typically a web shell followed by data export, and an authorization field that is empty in every case. A main agent splits each target into tasks and passes them to sub-agents, which write their results back to the database. Its instructions forbid dictionary attacks and bulk scanning. JPCERT/CC describes two later scripts, `scram.ps1` and `scram2.ps1`, as brute-force attacks on database servers. Both try only three logins on each of six servers, and the agent's records say that all of them were rejected. The agent can switch between a direct connection, residential proxies and Tor when a target blocks it.
 
 The task for the NemesIIS attack shows how the work was divided. The operator supplied the exploit and the agent planned the rest (translated from Chinese, shortened and redacted):
 
@@ -97,9 +97,9 @@ One share contained production PostgreSQL backups. The agent read the backup log
 
 This is the stage in which THOR missed the most files. In the download, it flagged 3 of the 15: `smb2.bat`, which starts a PowerShell script, `run_pgc.bat`, which runs the search for backups, and `noPac.exe`, a failed download that matched only on its file name. It did not flag `smb.bat` from Figure 5 or nine other batch files. They consist of built-in commands such as `net use`, `dir` and `type`, which administrators use in their own scripts. The remaining two files are `plink.exe`, a legitimate SSH client, and a small text file that marks the target as reachable.
 
-We have written new rules based on these scripts. In a test scan of the download, they flagged all ten batch files that THOR had missed.
+We have written new rules based on these scripts. In test scans, they flagged all ten batch files that THOR had missed in the download, and 15 more of the later scripts.
 
-Another 20 scripts for this stage are among the files we exported separately. They list the domain's user accounts, look for database servers and test logins on internal PostgreSQL servers. For this, the agent wrote its own PostgreSQL login client in PowerShell. THOR flagged 12 of the 20, including all versions of that client and the login tests. The rule that matched the first login tests, `SUSP_PS1_Reverse_Shell_Jun22`, describes reverse shells, but these scripts only connect to databases. One more file, `chk.bat`, matched only on its name.
+Another 20 scripts for this stage are among the files we exported separately. They list the domain's user accounts, look for database servers and test logins on internal PostgreSQL servers. For this, the agent wrote its own PostgreSQL login client in PowerShell. According to the agent's records, no login succeeded. THOR flagged 12 of the 20, including all versions of that client and the login tests. One of the 12, `chk.bat`, matched only on its name. The rule that matched the first login tests, `SUSP_PS1_Reverse_Shell_Jun22`, describes reverse shells, but these scripts only connect to databases.
 
 ## Exfiltration
 
@@ -147,7 +147,7 @@ The ID file has the same hash and modification time on all five, and the directo
 
 ## Attack timeline
 
-The times are in UTC and come from file timestamps on the attacker's server on December 10, 2026. They show when a file was saved there, not when it was used. The time of `dl.sh` (17:06:21) is the modification date that the server reported to Hunt.io. Entries after 17:06 are based on the JPCERT/CC report; the scripts we exported from Hunt.io have matching dates.
+The times are in UTC and come from file timestamps on the attacker's server on December 10, 2026. They show when a file was saved there, not when it was used. The time of `dl.sh` (17:06:21) is the modification date that the server reported to Hunt.io. Entries after 17:06 are based on the JPCERT/CC report and on the scripts we exported from Hunt.io, whose dates match the report.
 
 | Time | Activity | ATT&CK |
 |---|---|---|
@@ -164,8 +164,10 @@ The times are in UTC and come from file timestamps on the attacker's server on D
 | 17:06 | `chunk.ps1` and `dl.sh` created to copy the backup | T1030, T1041 |
 | 17:19 | Script for restoring the backup created | - |
 | 17:32 to 18:02 | Large-scale data exfiltration | T1041 |
+| 18:03 to 18:38 | Search for database servers and domain accounts, login tests on PostgreSQL servers | T1046, T1087.002 |
 | 19:01 to 19:47 | Scripts for extracting specific database tables created | - |
 | 19:52 | Cleanup scripts created | T1070 |
+| 19:55 | Another extraction script created (`ext3.bat`) | - |
 
 ## Key rules by stage
 
@@ -184,7 +186,7 @@ The times are in UTC and come from file timestamps on the attacker's server on D
 | Lateral movement | `SUSP_BAT_PS1_Combo_Jan23_2` | Batch files that start PowerShell |
 | Discovery | `HKTL_PS1_Loader_Characteristics_Sep25_2` | Characteristics of PowerShell loaders |
 | Exfiltration | `SUSP_Small_Downloader_Script_Aug26_3` | Small scripts that download and decode data |
-| Exfiltration, cleanup | `SUSP_FilePath_ProgramData_Oct21_1` | Suspicious file paths in scripts |
+| Discovery, exfiltration, cleanup | `SUSP_FilePath_ProgramData_Oct21_1` | Suspicious file paths in scripts |
 
 Rule names describe shared code or strings and do not attribute the attack.
 
