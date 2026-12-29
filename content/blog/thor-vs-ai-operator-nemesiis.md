@@ -1,10 +1,10 @@
 ---
 title: "THOR vs. an AI Operator: Detection Across a NemesIIS Attack Chain"
-date: 2026-12-23
+date: 2026-12-29
 summary: "An AI agent used NemesIIS to break into a company network, and its toolkit was exposed in an open directory. We follow the attack step by step and show what THOR detected at each stage."
 author: "Gameel Ali"
 tags: [thor, nemesiis, ai, open-directory, hunt-io, threat-hunting]
-draft: true
+draft: false
 ---
 
 # THOR vs. an AI Operator: Detection Across a NemesIIS Attack Chain
