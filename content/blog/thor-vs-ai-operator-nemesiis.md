@@ -97,7 +97,7 @@ One share contained production PostgreSQL backups. The agent read the backup log
 
 This is the stage in which THOR missed the most files. In the download, it flagged 3 of the 15: `smb2.bat`, which starts a PowerShell script, `run_pgc.bat`, which runs the search for backups, and `noPac.exe`, a failed download that matched only on its file name. It did not flag `smb.bat` from Figure 5 or nine other batch files. They consist of built-in commands such as `net use`, `dir` and `type`, which administrators use in their own scripts. The remaining two files are `plink.exe`, a legitimate SSH client, and a small text file that marks the target as reachable.
 
-We have since written new rules based on these scripts. They are not included in the results in this article.
+We have since written [new rules](#new-rules) based on these scripts. They are not included in the results in this article.
 
 Another 20 scripts for this stage are among the files we exported separately. They list the domain's user accounts, look for database servers and test logins on internal PostgreSQL servers. For this, the agent wrote its own PostgreSQL login client in PowerShell. According to the agent's records, no login succeeded. THOR flagged 12 of the 20, including all versions of that client and the login tests. One of the 12, `chk.bat`, matched only on its name. The rule that matched the first login tests, `SUSP_PS1_Reverse_Shell_Jun22`, describes reverse shells, but these scripts only connect to databases.
 
@@ -189,6 +189,21 @@ The times are in UTC and come from file timestamps on the attacker's server on D
 | Discovery, exfiltration, cleanup | `SUSP_FilePath_ProgramData_Oct21_1` | Suspicious file paths in scripts |
 
 Rule names describe shared code or strings and do not attribute the attack.
+
+## New rules
+
+We wrote these rules based on the agent's scripts. They are newer than the signatures used in our scans, so none of the results in this article include them. The links lead to the rule pages in Valhalla.
+
+| Stage | Rule | Purpose |
+|---|---|---|
+| Discovery | [`SUSP_BAT_Network_Discovery_Output_Dec26`](https://valhalla.nextron-systems.com/info/rule/SUSP_BAT_Network_Discovery_Output_Dec26) | Batch files that save command output for later retrieval |
+| Discovery | [`SUSP_PS1_Discovery_Output_Dec26`](https://valhalla.nextron-systems.com/info/rule/SUSP_PS1_Discovery_Output_Dec26) | PowerShell scripts that save results for later retrieval |
+| Discovery | [`SUSP_BAT_GPP_Password_File_Search_Dec26`](https://valhalla.nextron-systems.com/info/rule/SUSP_BAT_GPP_Password_File_Search_Dec26) | Batch files that search domain controllers for passwords in Group Policy files |
+| Discovery | [`SUSP_PS1_Domain_User_Export_Dec26`](https://valhalla.nextron-systems.com/info/rule/SUSP_PS1_Domain_User_Export_Dec26) | Small PowerShell scripts that export all domain users |
+| Discovery | [`SUSP_PS1_Port_Scan_Dec26`](https://valhalla.nextron-systems.com/info/rule/SUSP_PS1_Port_Scan_Dec26) | Small PowerShell port scanners |
+| Lateral movement | [`SUSP_BAT_Remote_Share_Access_Creds_Dec26`](https://valhalla.nextron-systems.com/info/rule/SUSP_BAT_Remote_Share_Access_Creds_Dec26) | Batch files that access remote shares with embedded credentials |
+| Lateral movement | [`SUSP_PS1_PostgreSQL_Login_Client_Dec26`](https://valhalla.nextron-systems.com/info/rule/SUSP_PS1_PostgreSQL_Login_Client_Dec26) | PowerShell scripts with their own PostgreSQL login client |
+| Exfiltration | [`SUSP_PS1_Remote_Share_File_Copy_Dec26`](https://valhalla.nextron-systems.com/info/rule/SUSP_PS1_Remote_Share_File_Copy_Dec26) | PowerShell scripts that copy files from remote shares |
 
 ## Conclusion
 
